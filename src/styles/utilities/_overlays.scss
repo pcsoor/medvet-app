@@ -1,0 +1,19 @@
+@use "../base/variables" as *;
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  &--hero {
+    background: $overlay-hero;
+  }
+
+  &--dark {
+    background: rgba($primary-blue-dark-1, 0.6);
+  }
+
+  &--light {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}

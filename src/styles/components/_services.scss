@@ -1,0 +1,227 @@
+@use "../base/variables" as *;
+@use "../base/typography" as *;
+
+.services {
+  padding: 80px 0;
+  background: linear-gradient(180deg, $background-light-gray 0%, white 100%);
+  width: 100%;
+
+  & .container {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+
+    @media (min-width: $breakpoint-2xl) {
+      padding: 0;
+    }
+  }
+
+  &__card-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 32px;
+
+    @media (min-width: $breakpoint-md) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: $breakpoint-lg) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+}
+
+.services-card {
+  position: relative;
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid rgba($border-gray, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: 150ms;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 12px 40px rgba($primary-blue, 0.06),
+      0 4px 12px rgba($primary-blue, 0.02);
+
+    .services-card__icon {
+      transform: scale(1.05);
+      box-shadow: 0 8px 24px rgba($primary-blue, 0.3);
+    }
+
+    .services-card__arrow {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .services-card__content h3 {
+      color: $primary-blue-dark-1;
+    }
+  }
+
+  &__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__icon {
+    position: relative;
+    background: linear-gradient(135deg, $primary-blue 0%, $primary-blue-dark-1 100%);
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform 300ms ease,
+      box-shadow 300ms ease;
+    box-shadow: 0 4px 12px rgba($primary-blue, 0.2);
+
+    // Subtle inner glow
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(white, 0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    img {
+      filter: brightness(0) invert(1);
+    }
+  }
+
+  &__arrow {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba($primary-gold, 0.1);
+    color: $primary-gold;
+    opacity: 0;
+    transform: translateX(-12px);
+    transition:
+      opacity 300ms ease,
+      transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      background 200ms ease;
+
+    &:hover {
+      background: rgba($primary-gold, 0.2);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+
+    h3 {
+      font-size: 20px;
+      font-family: $font-primary;
+      font-weight: 600;
+      color: $primary-blue;
+      transition: color 200ms ease;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      color: $body-light-gray;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+  }
+}
+
+.service-content {
+  padding: 64px 0;
+
+  .container {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    @media (min-width: $breakpoint-lg) {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    @media (min-width: $breakpoint-2xl) {
+      padding: 0;
+    }
+
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      flex: 2;
+      min-width: 0;
+    }
+
+    .right-col {
+      flex: 1;
+      min-width: 280px;
+
+      @media (min-width: $breakpoint-lg) {
+        position: sticky;
+        top: 100px; // Account for header height
+      }
+    }
+
+    // Shared section card styles
+    .section-card {
+      background: #fff;
+      padding: 24px;
+      border: 1px solid $border-gray;
+      border-radius: 16px;
+
+      .label {
+        display: block;
+        margin-bottom: 24px;
+      }
+    }
+
+    // Section-specific content styles
+    .about-section {
+      &__content {
+        color: $body-gray;
+      }
+    }
+
+    .info-block {
+      background-color: $primary-blue;
+      width: 100%;
+      color: white;
+      border-radius: 16px;
+      padding: 24px;
+
+      h3 {
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 16px;
+      }
+
+      p {
+        font-size: 15px;
+        line-height: 1.6;
+        opacity: 0.9;
+
+        & + p {
+          margin-top: 8px;
+        }
+      }
+    }
+  }
+}

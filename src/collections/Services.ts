@@ -1,0 +1,212 @@
+import { CollectionConfig, slugField } from "payload"
+
+import { Hero } from "@/heros/config"
+
+export const Services: CollectionConfig = {
+  slug: "services",
+  admin: {
+    useAsTitle: "title",
+    defaultColumns: ["title", "sortOrder", "isVisible", "updatedAt"],
+  },
+  defaultSort: "sortOrder",
+  access: {
+    read: () => true,
+  },
+  fields: [
+    {
+      type: "tabs",
+      tabs: [
+        // Tab 1: General Information
+        {
+          label: "Általános",
+          description: "A szolgáltatás alapvető információi",
+          fields: [
+            {
+              name: "title",
+              type: "text",
+              label: "Szolgáltatás neve",
+              required: true,
+            },
+            slugField(),
+            {
+              type: "row",
+              fields: [
+                {
+                  name: "sortOrder",
+                  type: "number",
+                  label: "Sorrend",
+                  defaultValue: 0,
+                  admin: {
+                    width: "25%",
+                    description: "Kisebb szám = előrébb jelenik meg",
+                  },
+                },
+                {
+                  name: "isVisible",
+                  type: "checkbox",
+                  label: "Látható a weboldalon",
+                  defaultValue: true,
+                  admin: {
+                    width: "75%",
+                    description: "Ha nincs bejelölve, a szolgáltatás nem jelenik meg a weboldalon",
+                  },
+                },
+              ],
+            },
+            {
+              type: "row",
+              fields: [
+                {
+                  name: "icon",
+                  type: "upload",
+                  relationTo: "media",
+                  label: "Ikon",
+                  required: true,
+                  admin: {
+                    width: "50%",
+                    description: "A szolgáltatás ikonja (kártyákon jelenik meg)",
+                  },
+                },
+              ],
+            },
+            {
+              name: "shortDescription",
+              type: "textarea",
+              label: "Rövid leírás",
+              required: true,
+              admin: {
+                description: "Rövid bemutató szöveg, ami a szolgáltatás kártyákon jelenik meg",
+              },
+            },
+          ],
+        },
+        // Tab 2: Hero Section
+        {
+          label: "Hero",
+          description: "A szolgáltatás oldal fejléce és bemutató képe",
+          fields: [Hero],
+        },
+        // Tab 3: Page Content
+        {
+          label: "Oldal tartalma",
+          description: "A szolgáltatás részletes leírása és tartalmi elemei",
+          fields: [
+            // Description Section
+            {
+              name: "descriptionSection",
+              type: "group",
+              label: "Áttekintés szekció",
+              admin: {
+                description: "A szolgáltatás részletes bemutatása",
+              },
+              fields: [
+                {
+                  name: "sectionLabel",
+                  type: "text",
+                  label: "Szekció címe",
+                  defaultValue: "Áttekintés",
+                  required: true,
+                  admin: {
+                    description: "A szekció fejléce (pl. 'Áttekintés', 'A szolgáltatásról')",
+                  },
+                },
+                {
+                  name: "longDescription",
+                  type: "textarea",
+                  label: "Részletes leírás",
+                  admin: {
+                    rows: 6,
+                  },
+                },
+              ],
+            },
+            // Process Section
+            {
+              name: "processSection",
+              type: "group",
+              label: "Folyamat szekció",
+              admin: {
+                description: "A szolgáltatás lépéseinek bemutatása",
+              },
+              fields: [
+                {
+                  name: "sectionLabel",
+                  type: "text",
+                  label: "Szekció címe",
+                  defaultValue: "Mire számíthat?",
+                  required: true,
+                },
+                {
+                  name: "steps",
+                  type: "array",
+                  label: "Lépések",
+                  admin: {
+                    description: "A folyamat egyes lépéseinek leírása sorrendben",
+                    initCollapsed: false,
+                  },
+                  fields: [
+                    {
+                      name: "stepDescription",
+                      type: "textarea",
+                      label: "Lépés leírása",
+                      admin: {
+                        rows: 3,
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+            // FAQ Section
+            {
+              name: "faqSection",
+              type: "group",
+              label: "GYIK szekció",
+              admin: {
+                description: "Gyakran ismételt kérdések a szolgáltatásról",
+              },
+              fields: [
+                {
+                  name: "sectionLabel",
+                  type: "text",
+                  label: "Szekció címe",
+                  defaultValue: "Gyakran ismételt kérdések",
+                  required: true,
+                },
+                {
+                  name: "questions",
+                  type: "array",
+                  label: "Kérdések",
+                  admin: {
+                    initCollapsed: false,
+                  },
+                  labels: {
+                    singular: "Kérdés",
+                    plural: "Kérdések",
+                  },
+                  fields: [
+                    {
+                      name: "question",
+                      type: "text",
+                      label: "Kérdés",
+                      required: true,
+                    },
+                    {
+                      name: "answer",
+                      type: "textarea",
+                      label: "Válasz",
+                      required: true,
+                      admin: {
+                        rows: 4,
+                      },
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
+}

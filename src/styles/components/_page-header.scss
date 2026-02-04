@@ -1,0 +1,47 @@
+@use "../base/variables" as *;
+@use "../base/typography" as *;
+
+.page-header {
+  padding: 3rem 0 2rem;
+  background-color: white;
+
+  .container {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+
+    @media (min-width: $breakpoint-2xl) {
+      padding: 0;
+    }
+  }
+
+  &--centered {
+    text-align: center;
+
+    .page-header__subheading {
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  }
+
+  &__heading {
+    @include text-h3;
+    color: $primary-blue;
+    margin: 0 0 0.75rem;
+
+    @media (min-width: $breakpoint-md) {
+      @include text-h2;
+    }
+  }
+
+  &__subheading {
+    @include text-body;
+    color: $body-light-gray;
+    margin: 0;
+
+    @media (min-width: $breakpoint-md) {
+      @include text-body-lg;
+    }
+  }
+}

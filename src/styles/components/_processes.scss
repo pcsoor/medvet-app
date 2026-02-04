@@ -1,0 +1,59 @@
+@use "../base/variables" as *;
+@use "../base/typography" as *;
+
+.processs {
+  &__title {
+    @include text-section-label;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    background: white;
+    border: 1px solid rgba($border-gray, 0.7);
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgba($primary-blue, 0.06);
+    }
+
+    @media (max-width: $breakpoint-sm) {
+      padding: 14px 16px;
+      gap: 14px;
+    }
+  }
+
+  &__number {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: $primary-blue;
+    color: white;
+    border-radius: 10px;
+    font-family: $font-primary;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    flex: 1;
+  }
+
+  &__text {
+    @include text-body;
+    color: $body-gray;
+    line-height: 1.6;
+  }
+}

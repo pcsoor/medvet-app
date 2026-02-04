@@ -1,0 +1,38 @@
+@use "sass:color";
+
+// Breakpoints
+$breakpoint-sm: 640px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1280px;
+$breakpoint-2xl: 1440px;
+
+// Container
+$container-max-width: 1400px;
+$container-padding: 16px;
+
+// Colors
+$primary-blue: #19364d;
+$primary-blue-dark-1: #142c3e;
+$primary-blue-dark-2: #14333e;
+$primary-gold: #bfbb9b;
+$body-gray: #374151;
+$body-light-gray: #607e96;
+$background-light-gray: #f9fafb;
+$border-gray: #e2e7ec;
+
+// Overlay gradients
+$overlay-hero: linear-gradient(
+  to right,
+  rgba($primary-blue-dark-1, 0.95) 0%,
+  rgba($primary-blue-dark-2, 0.65) 100%
+);
+
+// Color utility functions
+@function darken-color($color, $amount) {
+  @return color.adjust($color, $lightness: -$amount);
+}
+
+@function lighten-color($color, $amount) {
+  @return color.adjust($color, $lightness: $amount);
+}

@@ -1,0 +1,82 @@
+import { CollectionConfig, slugField } from "payload"
+
+import { List } from "@/blocks/List"
+import { Hero } from "@/heros/config"
+import { Calendar } from "@/blocks/Calendar"
+
+export const Pages: CollectionConfig = {
+  slug: "pages",
+  admin: {
+    useAsTitle: "title",
+  },
+  access: {
+    read: () => true,
+  },
+  fields: [
+    {
+      type: "row",
+      fields: [
+        {
+          name: "title",
+          type: "text",
+          label: "Oldal neve",
+          admin: {
+            description: "Belső használatra (admin felületen jelenik meg)",
+          },
+        },
+        slugField(),
+      ],
+    },
+    Hero,
+    {
+      name: "pageHeader",
+      type: "group",
+      label: "Oldal fejléc",
+      admin: {
+        description: "Opcionális fejléc a hero és a tartalom között",
+      },
+      fields: [
+        {
+          name: "enabled",
+          type: "checkbox",
+          label: "Fejléc megjelenítése",
+          defaultValue: false,
+        },
+        {
+          name: "heading",
+          type: "text",
+          label: "Címsor",
+          admin: {
+            condition: (_, siblingData) => siblingData?.enabled,
+          },
+        },
+        {
+          name: "subheading",
+          type: "textarea",
+          label: "Alcím",
+          admin: {
+            condition: (_, siblingData) => siblingData?.enabled,
+          },
+        },
+        {
+          name: "centered",
+          type: "checkbox",
+          label: "Középre igazítás",
+          defaultValue: true,
+          admin: {
+            condition: (_, siblingData) => siblingData?.enabled,
+          },
+        },
+      ],
+    },
+    {
+      name: "layout",
+      type: "blocks",
+      required: true,
+      admin: {
+        initCollapsed: true,
+      },
+      blocks: [List, Calendar],
+    },
+  ],
+}

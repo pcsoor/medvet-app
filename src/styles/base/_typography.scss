@@ -1,0 +1,142 @@
+@use "../base/variables" as *;
+
+// Typography System
+
+// Font Families (using CSS variables from Next.js font loading)
+$font-primary: var(--font-poppins), "Poppins", sans-serif;
+$font-body: var(--font-inter), "Inter", sans-serif;
+
+// Font Weights
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Font Sizes
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-base: 16px;
+$font-size-md: 18px;
+$font-size-lg: 20px;
+$font-size-xl: 24px;
+$font-size-2xl: 32px;
+$font-size-3xl: 40px;
+$font-size-4xl: 48px;
+$font-size-6xl: 64px;
+
+// Line Heights
+$line-height-tight: 1.1;
+$line-height-snug: 1.2;
+$line-height-normal: 1.5;
+
+// Typography Mixins
+
+@mixin text-display {
+  font-family: $font-primary;
+  font-size: $font-size-6xl;
+  font-weight: $font-weight-medium;
+  line-height: 72px;
+}
+
+@mixin text-h1 {
+  font-family: $font-primary;
+  font-size: $font-size-4xl;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-tight;
+}
+
+@mixin text-h2 {
+  font-family: $font-primary;
+  font-size: $font-size-3xl;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-snug;
+}
+
+@mixin text-h3 {
+  font-family: $font-primary;
+  font-size: $font-size-2xl;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-snug;
+}
+
+@mixin text-h4 {
+  font-family: $font-primary;
+  font-size: $font-size-xl;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-snug;
+}
+
+@mixin text-h5 {
+  font-family: $font-primary;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-snug;
+}
+
+@mixin text-body-lg {
+  font-family: $font-body;
+  font-size: $font-size-lg;
+  font-weight: $font-weight-light;
+  line-height: 32px;
+}
+
+@mixin text-body-md {
+  font-family: $font-body;
+  font-size: $font-size-md;
+  font-weight: $font-weight-light;
+  line-height: 32px;
+}
+
+@mixin text-body {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+}
+
+@mixin text-body-sm {
+  font-family: $font-body;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+}
+
+@mixin text-caption {
+  font-family: $font-body;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+}
+
+@mixin text-button {
+  font-family: $font-primary;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-normal;
+}
+
+@mixin text-nav {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+}
+
+@mixin text-section-label {
+  @include text-h4;
+  color: $primary-blue;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  &::before {
+    content: "";
+    display: block;
+    width: 4px;
+    height: 24px;
+    background: linear-gradient(180deg, $primary-gold 0%, darken-color($primary-gold, 10%) 100%);
+    border-radius: 2px;
+  }
+}

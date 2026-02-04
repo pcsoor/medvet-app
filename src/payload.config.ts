@@ -1,12 +1,24 @@
-import { lexicalEditor } from '@payloadcms/richtext-lexical'
-import path from 'path'
-import { buildConfig } from 'payload'
-import { fileURLToPath } from 'url'
-import sharp from 'sharp'
+import path from "path"
+import { fileURLToPath } from "url"
 
-import { Users } from './collections/Users'
-import { Media } from './collections/Media'
-import { mongooseAdapter } from "@payloadcms/db-mongodb";
+import { mongooseAdapter } from "@payloadcms/db-mongodb"
+import { seoPlugin } from "@payloadcms/plugin-seo"
+import { BlocksFeature, lexicalEditor } from "@payloadcms/richtext-lexical"
+import { buildConfig } from "payload"
+import sharp from "sharp"
+
+import { MediaBlock } from "@/blocks/MediaBlock/config"
+import { Doctors } from "@/collections/Doctors"
+import { Media } from "@/collections/Media"
+import { Services } from "@/collections/Services"
+import { Users } from "@/collections/Users"
+import { BusinessHours } from "@/globals/BusinessHours/config"
+import { Contact } from "@/globals/Contact/config"
+import { Footer } from "@/globals/Footer/config"
+import { Header } from "@/globals/Header/config"
+import { TopBar } from "@/globals/TopBar/config"
+
+import { Pages } from "./collections/Pages"
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -18,15 +30,33 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
-  editor: lexicalEditor(),
-  secret: process.env.PAYLOAD_SECRET || '',
+  globals: [Header, Footer, TopBar, BusinessHours, Contact],
+  collections: [Users, Media, Pages, Services, Doctors],
+  editor: lexicalEditor({
+    features: ({ rootFeatures }) => {
+      return [
+        ...rootFeatures,
+        BlocksFeature({
+          blocks: [MediaBlock],
+        }),
+      ]
+    },
+  }),
+  secret: process.env.PAYLOAD_SECRET || "",
   typescript: {
-    outputFile: path.resolve(dirname, 'payload-types.ts'),
+    outputFile: path.resolve(dirname, "payload-types.ts"),
   },
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || "",
   }),
   sharp,
-  plugins: [],
+  plugins: [
+    seoPlugin({
+      collections: ["pages"],
+      uploadsCollection: "media",
+      generateTitle: ({ doc }) => `${doc.title || "Med.Vet. Állatklinika"}`,
+      generateDescription: ({ doc }) => doc.title || "",
+      tabbedUI: true,
+    }),
+  ],
 })

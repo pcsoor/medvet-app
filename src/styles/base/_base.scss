@@ -1,0 +1,70 @@
+@use "./variables" as *;
+@use "./typography" as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font-body;
+  font-size: $font-size-base;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-normal;
+  color: $body-gray;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+// Base heading styles - all headings use Poppins
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: $font-primary;
+  font-weight: $font-weight-medium;
+  line-height: $line-height-snug;
+  margin: 0;
+}
+
+h1 {
+  @include text-h1;
+}
+
+h2 {
+  @include text-h2;
+}
+
+h3 {
+  @include text-h3;
+}
+
+h4 {
+  @include text-h4;
+}
+
+h5 {
+  @include text-h5;
+}
+
+.bg-light-1 {
+  background-color: #fff;
+}
+.bg-light-2 {
+  background-color: #f9fafb;
+}
+.body-gray {
+  color: $body-gray;
+}
+
+// Reusable section label class
+.section-label {
+  @include text-section-label;
+}

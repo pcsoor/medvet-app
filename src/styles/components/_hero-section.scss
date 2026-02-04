@@ -1,0 +1,238 @@
+@use "../base/variables" as *;
+@use "../base/typography" as *;
+
+.hero-highimpact {
+  position: relative;
+  width: 100%;
+  min-height: auto;
+  overflow: hidden;
+  padding: 64px 0;
+
+  @media (min-width: $breakpoint-md) {
+    padding: 96px 0;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    padding: 136px 0;
+    max-height: 692px;
+  }
+
+  & .container {
+    width: 100%;
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+
+    @media (min-width: $breakpoint-2xl) {
+      padding: 0;
+    }
+  }
+
+  &__background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    inset: 0;
+
+    img {
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  &__content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @media (min-width: $breakpoint-md) {
+      width: 75%;
+      gap: 28px;
+    }
+
+    @media (min-width: $breakpoint-lg) {
+      width: 60%;
+      gap: 32px;
+    }
+
+    @media (min-width: $breakpoint-xl) {
+      width: 50%;
+    }
+
+    & .heading-display {
+      @include text-h2;
+      color: white;
+
+      @media (min-width: $breakpoint-md) {
+        @include text-h1;
+        font-size: $font-size-4xl;
+        line-height: 56px;
+      }
+
+      @media (min-width: $breakpoint-lg) {
+        @include text-display;
+      }
+    }
+
+    & .heading-h1 {
+      @include text-h3;
+      color: white;
+
+      @media (min-width: $breakpoint-md) {
+        @include text-h2;
+        font-size: $font-size-4xl;
+        line-height: 56px;
+      }
+
+      @media (min-width: $breakpoint-lg) {
+        @include text-h1;
+      }
+    }
+
+    & .subheading {
+      @include text-body;
+      color: white;
+      opacity: 0.8;
+
+      @media (min-width: $breakpoint-md) {
+        @include text-body-lg;
+      }
+    }
+
+    & .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      & .btn {
+        width: 100%;
+      }
+
+      @media (min-width: $breakpoint-sm) {
+        flex-direction: row;
+      }
+    }
+  }
+}
+
+.hero-lowimpact {
+  position: relative;
+  width: 100%;
+  min-height: auto;
+  overflow: hidden;
+  padding: 48px 0;
+
+  @media (min-width: $breakpoint-md) {
+    padding: 86px 0;
+  }
+
+  @media (min-width: $breakpoint-lg) {
+    padding: 100px 0;
+    max-height: 692px;
+  }
+
+  & .container {
+    width: 100%;
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+
+    @media (min-width: $breakpoint-2xl) {
+      padding: 0;
+    }
+  }
+
+  &__background-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    inset: 0;
+
+    img {
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  &__content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    @media (min-width: $breakpoint-md) {
+      width: 75%;
+      gap: 28px;
+    }
+
+    @media (min-width: $breakpoint-lg) {
+      width: 60%;
+      gap: 32px;
+    }
+
+    @media (min-width: $breakpoint-xl) {
+      width: 50%;
+    }
+
+    & .heading-display {
+      @include text-h2;
+      color: white;
+
+      @media (min-width: $breakpoint-md) {
+        @include text-h1;
+        font-size: $font-size-4xl;
+        line-height: 56px;
+      }
+
+      @media (min-width: $breakpoint-lg) {
+        @include text-display;
+      }
+    }
+
+    & .heading-h1 {
+      @include text-h3;
+      color: white;
+
+      @media (min-width: $breakpoint-md) {
+        @include text-h2;
+        font-size: $font-size-4xl;
+        line-height: 56px;
+      }
+
+      @media (min-width: $breakpoint-lg) {
+        @include text-h1;
+      }
+    }
+
+    & .subheading {
+      @include text-body;
+      color: white;
+      opacity: 0.8;
+
+      @media (min-width: $breakpoint-md) {
+        @include text-body-lg;
+      }
+    }
+
+    & .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+
+      & .btn {
+        width: 100%;
+      }
+
+      @media (min-width: $breakpoint-sm) {
+        flex-direction: row;
+      }
+    }
+  }
+}
