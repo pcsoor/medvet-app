@@ -1,3 +1,5 @@
+import path from "path"
+
 import {
   FixedToolbarFeature,
   InlineToolbarFeature,
@@ -5,7 +7,6 @@ import {
 } from "@payloadcms/richtext-lexical"
 
 import type { CollectionConfig } from "payload"
-import path from "path"
 
 export const Media: CollectionConfig = {
   slug: "media",
