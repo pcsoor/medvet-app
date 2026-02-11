@@ -1,11 +1,10 @@
 import { notFound } from "next/navigation"
 import { getPayload } from "payload"
 
-import configPromise from "@payload-config"
-import { RenderHero } from "@/heros/RenderHero"
-import { FaqItem } from "@/components/FaqItem"
 import { FaqSection } from "@/components/blocks/FaqSection"
 import { ProcessesSection } from "@/components/blocks/ProcessesSection"
+import { RenderHero } from "@/heros/RenderHero"
+import configPromise from "@payload-config"
 
 type ServicePageProps = {
   params: Promise<{ slug: string }>

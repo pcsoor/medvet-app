@@ -1,8 +1,8 @@
 import { Fragment } from "react"
 
+import { MediaBlock } from "@/blocks/MediaBlock/Component"
 import CalendarBlock from "@/components/blocks/CalendarBlock/Component"
 import { ListBlock } from "@/components/blocks/ListBlock"
-import { MediaBlock } from "@/blocks/MediaBlock/Component"
 
 import type { Page } from "@/payload-types"
 

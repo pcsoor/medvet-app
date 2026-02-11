@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation"
 import { getPayload } from "payload"
-import configPromise from "@payload-config"
+
 import { ImageMedia } from "@/components/Media/ImageMedia"
+import configPromise from "@payload-config"
 
 type DoctorsPageProps = {
   params: Promise<{ slug: string }>

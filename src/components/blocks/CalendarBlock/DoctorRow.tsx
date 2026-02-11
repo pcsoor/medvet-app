@@ -1,7 +1,7 @@
 import { DoctorScheduleEntry } from "@/types/calendar"
 
 export const DoctorRow = ({ entry }: { entry: DoctorScheduleEntry }) => {
-  const { fullProfile, isMorning, isAfternoon, isCurrentlyIn, displayTime } = entry
+  const { fullProfile } = entry
 
   return (
     <div>

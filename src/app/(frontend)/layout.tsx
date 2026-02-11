@@ -1,11 +1,11 @@
-import React from "react"
 import { Poppins, Inter } from "next/font/google"
+import React from "react"
 
 import "@/styles/theme.css"
 import "@/styles/main.scss"
+import { Footer } from "@/globals/Footer/Component"
 import { Header } from "@/globals/Header/Component"
 import { TopBar } from "@/globals/TopBar/Component"
-import { Footer } from "@/globals/Footer/Component"
 
 const poppins = Poppins({
   subsets: ["latin"],

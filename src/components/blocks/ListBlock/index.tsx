@@ -17,7 +17,6 @@ export const ListBlock = async ({
   heading,
   subheading,
   collectionToDisplay,
-  limit,
   blockIndex = 0,
 }: ListBlockProps) => {
   const payload = await getPayload({ config: configPromise })

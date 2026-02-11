@@ -5,6 +5,7 @@ import React from "react"
 
 import { Media } from "@/components/Media"
 import configPromise from "@payload-config"
+
 import type { Contact, TopBar as TopBarType } from "@/payload-types"
 
 export async function TopBar() {
@@ -17,7 +18,8 @@ export async function TopBar() {
 
   if (!topBarData?.isEnabled) return null
 
-  const mapsUrl = contactData.googleMapsUrl || 
+  const mapsUrl =
+    contactData.googleMapsUrl ||
     `https://maps.google.com/?q=${encodeURIComponent(contactData.address)}`
 
   return (
@@ -25,11 +27,7 @@ export async function TopBar() {
       <div className="topbar__container">
         <div className="topbar__info">
           {contactData.address && (
-            <a
-              href={mapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
               <MapPin className="h-4 w-4" />
               <span className="hidden sm:inline text-sm">{contactData.address}</span>
             </a>

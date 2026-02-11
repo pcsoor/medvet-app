@@ -1,9 +1,9 @@
+import { Calendar } from "lucide-react"
 import Link from "next/link"
 import { FunctionComponent } from "react"
-import { Calendar } from "lucide-react"
 
-import { Button } from "@/components/ui/Button"
 import { Media } from "@/components/Media"
+import { Button } from "@/components/ui/Button"
 import { Page } from "@/payload-types"
 
 export const HighImpactHero: FunctionComponent<Page["hero"]> = ({

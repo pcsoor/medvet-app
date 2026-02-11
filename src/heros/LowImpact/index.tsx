@@ -1,10 +1,10 @@
+import { Calendar } from "lucide-react"
 import Link from "next/link"
 import { FunctionComponent } from "react"
-import { Calendar } from "lucide-react"
 
+import { Media } from "@/components/Media"
 import { BackButton } from "@/components/ui/BackButton"
 import { Button } from "@/components/ui/Button"
-import { Media } from "@/components/Media"
 import { Page } from "@/payload-types"
 
 export const LowImpactHero: FunctionComponent<Page["hero"]> = ({

@@ -3,8 +3,8 @@ import Image from "next/image"
 import Link from "next/link"
 import React from "react"
 
-import { isMediaObject } from "@/utilities/media"
 import { Service } from "@/payload-types"
+import { isMediaObject } from "@/utilities/media"
 
 export const ServiceCard = ({ icon, title, shortDescription, slug }: Service) => {
   const iconData =

@@ -1,8 +1,8 @@
 import { CollectionConfig, slugField } from "payload"
 
+import { Calendar } from "@/blocks/Calendar"
 import { List } from "@/blocks/List"
 import { Hero } from "@/heros/config"
-import { Calendar } from "@/blocks/Calendar"
 
 export const Pages: CollectionConfig = {
   slug: "pages",

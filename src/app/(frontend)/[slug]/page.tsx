@@ -5,8 +5,8 @@ import { getPayload } from "payload"
 import { cache } from "react"
 
 import { RenderBlocks } from "@/blocks/RenderBlocks"
-import { RenderHero } from "@/heros/RenderHero"
 import { PageHeader } from "@/components/PageHeader"
+import { RenderHero } from "@/heros/RenderHero"
 import { generateMeta } from "@/utilities/generateMeta"
 import configPromise from "@payload-config"
 
@@ -19,7 +19,10 @@ type Args = {
   }>
 }
 
-export default async function Page({ params: paramsPromise, searchParams: searchParamsPromise }: Args) {
+export default async function Page({
+  params: paramsPromise,
+  searchParams: searchParamsPromise,
+}: Args) {
   const { slug = "home" } = await paramsPromise
   const searchParams = await searchParamsPromise
   const decodedSlug = decodeURIComponent(slug)

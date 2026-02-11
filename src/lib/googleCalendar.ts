@@ -1,5 +1,6 @@
-import { ParsedShift } from "@/types/calendar"
 import { google, calendar_v3 } from "googleapis"
+
+import { ParsedShift } from "@/types/calendar"
 
 const SCOPES = ["https://www.googleapis.com/auth/calendar.readonly"]
 

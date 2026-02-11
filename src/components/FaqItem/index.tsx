@@ -1,6 +1,6 @@
-'use client'
+"use client"
 
-import { useState } from 'react'
+import { useState } from "react"
 
 type FaqItemProps = {
   question?: string | null
@@ -17,7 +17,7 @@ export function FaqItem({ question, answer }: FaqItemProps) {
   if (!question) return null
 
   return (
-    <div className={`faq ${isOpen ? 'faq--open' : ''}`} onClick={handleClick}>
+    <div className={`faq ${isOpen ? "faq--open" : ""}`} onClick={handleClick}>
       <div className="faq__header">
         <h4 className="faq__question">{question}</h4>
         <span className="faq__icon" aria-hidden="true">
@@ -39,9 +39,7 @@ export function FaqItem({ question, answer }: FaqItemProps) {
         </span>
       </div>
 
-      <div className="faq__answer-wrapper">
-        {answer && <p className="faq__answer">{answer}</p>}
-      </div>
+      <div className="faq__answer-wrapper">{answer && <p className="faq__answer">{answer}</p>}</div>
     </div>
   )
 }

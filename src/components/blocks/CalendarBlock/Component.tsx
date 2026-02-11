@@ -1,15 +1,17 @@
+import { Clock, CalendarDays } from "lucide-react"
+import Link from "next/link"
+import { getPayload } from "payload"
+
 import {
   getCalendarEventsForWeek,
   parseClinicShift,
   getWeekRange,
   formatWeekRange,
 } from "@/lib/googleCalendar"
-import { getPayload } from "payload"
-import configPromise from "@payload-config"
-import { Clock, CalendarDays } from "lucide-react"
-import Link from "next/link"
-import { WeekNavigation } from "./WeekNavigation"
 import { DaySchedule, SlotWithDoctors, TimeSlot, DoctorInSlot } from "@/types/calendar"
+import configPromise from "@payload-config"
+
+import { WeekNavigation } from "./WeekNavigation"
 
 interface CalendarBlockProps {
   weekOffset?: number
@@ -180,7 +182,7 @@ export default async function CalendarBlock({ weekOffset = 0 }: CalendarBlockPro
                 <span>Zárva</span>
               </div>
             ) : (
-              day.slots.map(({ slot, doctors }, slotIndex) => (
+              day.slots.map(({ slot, doctors }) => (
                 <div
                   key={slot.id}
                   className={`calendar-slot-card ${day.isToday ? "is-today" : ""}`}
@@ -229,10 +231,10 @@ export default async function CalendarBlock({ weekOffset = 0 }: CalendarBlockPro
       </div>
 
       <div className="calendar-footer">
-        <a href="/kapcsolat" className="calendar-booking-button">
+        <Link href="/kapcsolat" className="calendar-booking-button">
           <CalendarDays size={20} />
           Időpontfoglalás
-        </a>
+        </Link>
       </div>
     </section>
   )

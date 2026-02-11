@@ -1,7 +1,7 @@
-'use client'
+"use client"
 
-import * as Accordion from '@radix-ui/react-accordion'
-import { ChevronDown } from 'lucide-react'
+import * as Accordion from "@radix-ui/react-accordion"
+import { ChevronDown } from "lucide-react"
 
 type FAQ = {
   question?: string | null
@@ -20,18 +20,9 @@ export function FaqSection({ sectionLabel, faqs }: Readonly<FaqSectionProps>) {
   return (
     <div className="faq">
       <h3 className="faq__title">{sectionLabel}</h3>
-      <Accordion.Root
-        type="single"
-        defaultValue="item-0"
-        collapsible
-        className="faq__list"
-      >
+      <Accordion.Root type="single" defaultValue="item-0" collapsible className="faq__list">
         {faqs.map((item, index) => (
-          <Accordion.Item
-            key={item.id || index}
-            value={`item-${index}`}
-            className="faq__item"
-          >
+          <Accordion.Item key={item.id || index} value={`item-${index}`} className="faq__item">
             <Accordion.Trigger className="faq__question">
               <span>{item.question}</span>
               <div className="faq__icon-wrapper">

@@ -8,10 +8,7 @@ type ProcessesSectionProps = {
   processes?: Process[] | null
 }
 
-export function ProcessesSection({
-  sectionLabel,
-  processes,
-}: Readonly<ProcessesSectionProps>) {
+export function ProcessesSection({ sectionLabel, processes }: Readonly<ProcessesSectionProps>) {
   if (!processes || processes.length === 0) return null
 
   return (

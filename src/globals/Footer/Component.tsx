@@ -1,10 +1,12 @@
-import { getPayload } from "payload"
-import configPromise from "@payload-config"
-import Link from "next/link"
 import { Mail, MapPin, Phone } from "lucide-react"
-import { getHref } from "@/utilities/formatLink"
-import type { BusinessHour, Contact, Footer as FooterType } from "@/payload-types"
+import Link from "next/link"
+import { getPayload } from "payload"
+
 import { mergeBusinessHours, type MergedHoursEntry } from "@/lib/hours"
+import { getHref } from "@/utilities/formatLink"
+import configPromise from "@payload-config"
+
+import type { BusinessHour, Contact, Footer as FooterType } from "@/payload-types"
 
 const dayTranslations: Record<string, string> = {
   Monday: "Hétfő",
