@@ -11,8 +11,9 @@
       transform: scale(1.03);
     }
 
-    .doctors-card__link-icon {
-      transform: translateX(6px);
+    .doctors-card__link {
+      color: $primary-blue;
+      gap: 8px;
     }
   }
 
@@ -58,15 +59,18 @@
   &__link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: $primary-blue;
+    gap: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: $primary-gold;
+    transition:
+      color 200ms ease,
+      gap 200ms ease;
+    margin-top: 4px;
 
     &-icon {
-      width: 20px;
-      height: 20px;
-      transition: transform 0.25s ease;
+      width: 16px;
+      height: 16px;
     }
   }
 }

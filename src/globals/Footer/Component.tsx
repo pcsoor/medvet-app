@@ -76,7 +76,7 @@ export async function Footer() {
   ])
 
   const { copyrightText, links } = footerData
-  const { address, phoneNumber, email, googleMapsUrl } = contactData
+  const { companyName, address, phoneNumber, email, googleMapsUrl } = contactData
   const mergedHours = mergeBusinessHours(businessHoursData)
 
   const mapsUrl = googleMapsUrl || `https://maps.google.com/?q=${encodeURIComponent(address)}`
@@ -86,7 +86,7 @@ export async function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div className="footer__column">
-            <h3 className="footer__brand">Med.Vet. Állatklinika</h3>
+            <h3 className="footer__brand">{companyName}</h3>
             <p className="footer__description">
               Ut enim ad minim veniam, quis nostrud exercitation ullamco
             </p>

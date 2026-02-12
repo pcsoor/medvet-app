@@ -8,6 +8,16 @@ export const Contact: GlobalConfig = {
   },
   fields: [
     {
+      name: "companyName",
+      type: "text",
+      label: "Cég neve",
+      required: true,
+      defaultValue: "Med.Vet. Állatorvosi Rendelő",
+      admin: {
+        description: "Megjelenik a footerben, az oldal címében és a meta adatokban",
+      },
+    },
+    {
       type: "row",
       fields: [
         {

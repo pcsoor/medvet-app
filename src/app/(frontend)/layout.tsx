@@ -1,11 +1,14 @@
 import { Poppins, Inter } from "next/font/google"
 import React from "react"
 
+import { getPayload } from "payload"
+
 import "@/styles/theme.css"
 import "@/styles/main.scss"
 import { Footer } from "@/globals/Footer/Component"
 import { Header } from "@/globals/Header/Component"
 import { TopBar } from "@/globals/TopBar/Component"
+import configPromise from "@payload-config"
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -21,9 +24,14 @@ const inter = Inter({
   display: "swap",
 })
 
-export const metadata = {
-  description: "A blank template using Payload in a Next.js app.",
-  title: "Med.Vet. Állatklinika",
+export async function generateMetadata() {
+  const payload = await getPayload({ config: configPromise })
+  const contact = await payload.findGlobal({ slug: "contact" })
+
+  return {
+    description: contact.companyName || "Med.Vet. Állatklinika",
+    title: contact.companyName || "Med.Vet. Állatklinika",
+  }
 }
 
 export default async function RootLayout(props: { children: React.ReactNode }) {

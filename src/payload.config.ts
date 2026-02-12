@@ -55,7 +55,7 @@ export default buildConfig({
     seoPlugin({
       collections: ["pages"],
       uploadsCollection: "media",
-      generateTitle: ({ doc }) => `${doc.title || "Med.Vet. Állatklinika"}`,
+      generateTitle: ({ doc }) => `${doc.title || ""}`,
       generateDescription: ({ doc }) => doc.title || "",
       tabbedUI: true,
     }),

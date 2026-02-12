@@ -1,4 +1,4 @@
-import { ArrowRight, Calendar } from "lucide-react"
+import { MoveRight, Calendar } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import React from "react"
@@ -46,7 +46,7 @@ export const BlogCard = ({ title, slug, thumbnail, excerpt, publishedAt }: Blog)
 
         <span className="blog-card__link">
           Tovább olvasom
-          <ArrowRight size={16} />
+          <MoveRight size={16} />
         </span>
       </div>
     </Link>
