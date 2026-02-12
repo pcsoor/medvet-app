@@ -17,7 +17,7 @@ const blockComponents = {
 }
 
 interface RenderBlocksProps {
-  blocks: Page["layout"][0][]
+  blocks: NonNullable<Page["layout"]>
   searchParams?: {
     week?: string
   }
@@ -33,7 +33,7 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
           const { blockType } = block
 
           if (blockType && blockType in blockComponents) {
-            const Block = blockComponents[blockType]
+            const Block = blockComponents[blockType] as React.ElementType
 
             if (Block) {
               // Pass weekOffset to calendar blocks
@@ -51,7 +51,6 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
                       </div>
                     }
                   >
-                    {/* @ts-expect-error there may be some mismatch between the expected types here */}
                     <Block {...block} {...extraProps} blockIndex={index} disableInnerContainer />
                   </Suspense>
                 </div>

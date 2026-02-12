@@ -47,7 +47,7 @@ export default async function Page({
           centered={pageHeader.centered}
         />
       )}
-      <RenderBlocks blocks={layout} searchParams={searchParams} />
+      <RenderBlocks blocks={layout || []} searchParams={searchParams} />
     </article>
   )
 }
