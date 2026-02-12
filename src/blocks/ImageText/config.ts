@@ -1,5 +1,5 @@
-import { Block } from "payload"
 import { lexicalEditor } from "@payloadcms/richtext-lexical"
+import { Block } from "payload"
 
 export const ImageText: Block = {
   slug: "imageText",

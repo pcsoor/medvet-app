@@ -18,10 +18,6 @@ const dayTranslations: Record<string, string> = {
   Sunday: "Vasárnap",
 }
 
-/**
- * Translates day range string from English to Hungarian
- * e.g., "Monday - Friday" -> "Hétfő - Péntek"
- */
 function translateDayRange(days: string): string {
   // Check if it's a range (contains " - ")
   if (days.includes(" - ")) {
@@ -129,7 +125,7 @@ export async function Footer() {
             <h5 className="footer__title">Nyitvatartás</h5>
             <div className="footer__hours">
               {mergedHours.map((entry, index) => (
-                <div className="footer__hours-wrapper">
+                <div className="footer__hours-wrapper" key={index}>
                   <MergedHoursRow key={index} entry={entry} />
                 </div>
               ))}
