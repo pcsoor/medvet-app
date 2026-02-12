@@ -10,6 +10,7 @@ import sharp from "sharp"
 import { MediaBlock } from "@/blocks/MediaBlock/config"
 import { Doctors } from "@/collections/Doctors"
 import { Media } from "@/collections/Media"
+import { Blog } from "@/collections/Blog"
 import { Services } from "@/collections/Services"
 import { Users } from "@/collections/Users"
 import { BusinessHours } from "@/globals/BusinessHours/config"
@@ -31,7 +32,7 @@ export default buildConfig({
     },
   },
   globals: [Header, Footer, TopBar, BusinessHours, Contact],
-  collections: [Users, Media, Pages, Services, Doctors],
+  collections: [Users, Media, Pages, Services, Doctors, Blog],
   editor: lexicalEditor({
     features: ({ rootFeatures }) => {
       return [

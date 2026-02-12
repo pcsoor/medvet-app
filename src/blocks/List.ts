@@ -24,6 +24,7 @@ export const List: Block = {
       options: [
         { label: "Doctors", value: "doctors" },
         { label: "Services", value: "services" },
+        { label: "Blog", value: "blog" },
       ],
     },
     {

@@ -4,6 +4,7 @@ import configPromise from "@payload-config"
 
 import { SectionHeading } from "../../ui/SectionHeading"
 
+import { BlogCard } from "./BlogCard"
 import { DoctorCard } from "./DoctorCard"
 import { ServiceCard } from "./ServiceCard"
 
@@ -22,10 +23,15 @@ export const ListBlock = async ({
   const payload = await getPayload({ config: configPromise })
 
   const { docs } = await payload.find({
-    collection: collectionToDisplay as "services" | "doctors",
-    sort: collectionToDisplay === "services" ? "sortOrder" : undefined,
-    where:
+    collection: collectionToDisplay as "services" | "doctors" | "blog",
+    sort:
       collectionToDisplay === "services"
+        ? "sortOrder"
+        : collectionToDisplay === "blog"
+          ? "-publishedAt"
+          : undefined,
+    where:
+      collectionToDisplay === "services" || collectionToDisplay === "blog"
         ? {
             or: [
               {
@@ -47,20 +53,24 @@ export const ListBlock = async ({
 
   return (
     <section
-      className={`lists lists--${collectionToDisplay} ${isOdd ? "" : "lists--gray"}`}
+      className={`lists lists--${collectionToDisplay} ${isOdd || collectionToDisplay == "blog" ? "" : "lists--gray"}`}
       id={collectionToDisplay || ""}
     >
       <div className="container">
         {heading && <SectionHeading heading={heading} subheading={subheading} />}
 
         <div className="lists__cards">
-          {docs.map((doc: DataFromCollectionSlug<"doctors" | "services">) => {
+          {docs.map((doc: DataFromCollectionSlug<"doctors" | "services" | "blog">) => {
             if (collectionToDisplay === "doctors") {
               return <DoctorCard key={doc.id} doc={doc as DataFromCollectionSlug<"doctors">} />
             }
 
             if (collectionToDisplay === "services") {
               return <ServiceCard key={doc.id} {...(doc as DataFromCollectionSlug<"services">)} />
+            }
+
+            if (collectionToDisplay === "blog") {
+              return <BlogCard key={doc.id} {...(doc as DataFromCollectionSlug<"blog">)} />
             }
 
             return null

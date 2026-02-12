@@ -72,6 +72,7 @@ export interface Config {
     pages: Page;
     services: Service;
     doctors: Doctor;
+    blog: Blog;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -84,6 +85,7 @@ export interface Config {
     pages: PagesSelect<false> | PagesSelect<true>;
     services: ServicesSelect<false> | ServicesSelect<true>;
     doctors: DoctorsSelect<false> | DoctorsSelect<true>;
+    blog: BlogSelect<false> | BlogSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -254,7 +256,7 @@ export interface Page {
         | {
             heading?: string | null;
             subheading?: string | null;
-            collectionToDisplay?: ('doctors' | 'services') | null;
+            collectionToDisplay?: ('doctors' | 'services' | 'blog') | null;
             limit?: number | null;
             id?: string | null;
             blockName?: string | null;
@@ -459,6 +461,83 @@ export interface Doctor {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog".
+ */
+export interface Blog {
+  id: string;
+  title: string;
+  /**
+   * When enabled, the slug will auto-generate from the title field on save and autosave.
+   */
+  generateSlug?: boolean | null;
+  slug: string;
+  /**
+   * Kisebb szám = előrébb jelenik meg
+   */
+  sortOrder?: number | null;
+  /**
+   * Ha nincs bejelölve, a bejegyzés nem jelenik meg a weboldalon
+   */
+  isVisible?: boolean | null;
+  publishedAt: string;
+  /**
+   * A bejegyzés borítóképe (kártyákon jelenik meg)
+   */
+  thumbnail: string | Media;
+  /**
+   * Rövid bemutató szöveg, ami a blog kártyákon jelenik meg
+   */
+  excerpt?: string | null;
+  hero: {
+    type: 'none' | 'lowImpact' | 'highImpact';
+    heading?: string | null;
+    subheading?: string | null;
+    image?: (string | null) | Media;
+    links?:
+      | {
+          link: {
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
+            reference?: {
+              relationTo: 'pages';
+              value: string | Page;
+            } | null;
+            url?: string | null;
+            label: string;
+            /**
+             * Choose how the link should be rendered.
+             */
+            appearance?: ('default' | 'outline') | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
+    backButton?: {
+      enabled?: boolean | null;
+      label?: string | null;
+      url?: string | null;
+    };
+  };
+  content: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -500,6 +579,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'doctors';
         value: string | Doctor;
+      } | null)
+    | ({
+        relationTo: 'blog';
+        value: string | Blog;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -779,6 +862,53 @@ export interface DoctorsSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "blog_select".
+ */
+export interface BlogSelect<T extends boolean = true> {
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  sortOrder?: T;
+  isVisible?: T;
+  publishedAt?: T;
+  thumbnail?: T;
+  excerpt?: T;
+  hero?:
+    | T
+    | {
+        type?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
+        links?:
+          | T
+          | {
+              link?:
+                | T
+                | {
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+            };
+        backButton?:
+          | T
+          | {
+              enabled?: T;
+              label?: T;
+              url?: T;
+            };
+      };
+  content?: T;
   updatedAt?: T;
   createdAt?: T;
 }
