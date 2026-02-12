@@ -82,17 +82,7 @@ export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<
     throw new Error("Missing Google Calendar Environment Variables")
   }
 
-  if (key.startsWith('"') && key.endsWith('"')) {
-    key = key.slice(1, -1)
-  }
-
-  key = key.replace(/\\n/g, "\n")
-
-  console.log("Key length:", key.length)
-  console.log("Starts with:", key.substring(0, 30))
-  console.log("Ends with:", key.substring(key.length - 30))
-  console.log("Has literal \\n?", key.includes("\\n"))
-  console.log("Has real newline?", key.includes("\n"))
+  key = key.split(String.raw`\n`).join("\n")
 
   const auth = new google.auth.JWT({
     email: email,
