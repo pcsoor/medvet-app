@@ -46,20 +46,15 @@ function formatLocalDate(date: Date): string {
 export default async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
   const payload = await getPayload({ config: configPromise })
 
-  // Fetch business hours
   const businessHours = await payload.findGlobal({ slug: "business-hours" })
-
-  // Fetch calendar events for the week
   const events = await getCalendarEventsForWeek(weekOffset)
 
-  // Fetch doctor profiles (sorted by sortOrder)
   const { docs: doctorProfiles } = await payload.find({
     collection: "doctors",
     limit: 50,
     sort: "sortOrder",
   })
 
-  // Get week range info
   const { start: weekStart, end: weekEnd } = getWeekRange(weekOffset)
   const weekRange = formatWeekRange(weekStart, weekEnd)
   const isCurrentWeek = weekOffset === 0
@@ -102,7 +97,6 @@ export default async function CalendarBlock({ weekOffset = 0 }: CalendarBlockPro
         for (const event of dayEvents) {
           const parsed = parseClinicShift(event.summary)
 
-          // Skip events without a valid time pattern (e.g., "Pisti szabadság")
           if (!parsed) continue
 
           // Check if any of the doctor's time ranges overlap with this slot
@@ -128,7 +122,6 @@ export default async function CalendarBlock({ weekOffset = 0 }: CalendarBlockPro
           }
         }
 
-        // Sort doctors by their sortOrder
         doctorsInSlot.sort((a, b) => a.sortOrder - b.sortOrder)
 
         slots.push({ slot, doctors: doctorsInSlot })

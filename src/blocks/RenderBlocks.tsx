@@ -1,4 +1,4 @@
-import { Fragment } from "react"
+import { Fragment, Suspense } from "react"
 
 import { MediaBlock } from "@/blocks/MediaBlock/Component"
 import CalendarBlock from "@/components/blocks/CalendarBlock/Component"
@@ -40,8 +40,16 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
 
               return (
                 <div key={index}>
-                  {/* @ts-expect-error there may be some mismatch between the expected types here */}
-                  <Block {...block} {...extraProps} blockIndex={index} disableInnerContainer />
+                  <Suspense
+                    fallback={
+                      <div className="loading-spinner">
+                        <div className="loading-spinner__icon" />
+                      </div>
+                    }
+                  >
+                    {/* @ts-expect-error there may be some mismatch between the expected types here */}
+                    <Block {...block} {...extraProps} blockIndex={index} disableInnerContainer />
+                  </Suspense>
                 </div>
               )
             }

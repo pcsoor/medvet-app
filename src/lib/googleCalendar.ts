@@ -1,4 +1,5 @@
 import { google, calendar_v3 } from "googleapis"
+import { unstable_cache } from "next/cache"
 
 import { ParsedShift } from "@/types/calendar"
 
@@ -62,7 +63,7 @@ export interface CalendarEvent {
   end: Date
 }
 
-export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<CalendarEvent[]> {
+async function fetchCalendarEventsForWeek(weekOffset: number = 0): Promise<CalendarEvent[]> {
   const base64EncodedServiceAccount = process.env.GOOGLE_SERVICE_ACCOUNT
   const calendarId = process.env.GOOGLE_CALENDAR_ID
 
@@ -121,6 +122,12 @@ export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<
     return []
   }
 }
+
+export const getCalendarEventsForWeek = unstable_cache(
+  fetchCalendarEventsForWeek,
+  ["google-calendar-events"],
+  { revalidate: 300 },
+)
 
 export async function getCalendarEvents() {
   const events = await getCalendarEventsForWeek(0)
