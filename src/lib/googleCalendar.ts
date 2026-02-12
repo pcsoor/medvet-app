@@ -74,19 +74,19 @@ export interface CalendarEvent {
 }
 
 export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<CalendarEvent[]> {
-  const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL
-  let key = process.env.GOOGLE_PRIVATE_KEY
+  const base64EncodedServiceAccount = process.env.GOOGLE_SERVICE_ACCOUNT
   const calendarId = process.env.GOOGLE_CALENDAR_ID
 
-  if (!email || !key || !calendarId) {
+  if (!base64EncodedServiceAccount || !calendarId) {
     throw new Error("Missing Google Calendar Environment Variables")
   }
 
-  key = key.split(String.raw`\n`).join("\n")
+  const decodedServiceAccount = Buffer.from(base64EncodedServiceAccount, "base64").toString("utf-8")
+  const credentials = JSON.parse(decodedServiceAccount)
 
   const auth = new google.auth.JWT({
-    email: email,
-    key: key,
+    email: credentials.client_email,
+    key: credentials.private_key,
     scopes: SCOPES,
   })
 
