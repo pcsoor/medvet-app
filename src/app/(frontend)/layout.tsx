@@ -1,7 +1,6 @@
 import { Poppins, Inter } from "next/font/google"
-import React from "react"
-
 import { getPayload } from "payload"
+import React from "react"
 
 import "@/styles/theme.css"
 import "@/styles/main.scss"
