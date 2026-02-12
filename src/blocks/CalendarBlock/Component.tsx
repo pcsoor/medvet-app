@@ -11,6 +11,7 @@ import {
 import { DaySchedule, SlotWithDoctors, TimeSlot, DoctorInSlot } from "@/types/calendar"
 import configPromise from "@payload-config"
 
+import { CalendarGrid } from "./CalendarGrid"
 import { WeekNavigation } from "./WeekNavigation"
 
 interface CalendarBlockProps {
@@ -43,7 +44,7 @@ function formatLocalDate(date: Date): string {
   return `${year}-${month}-${day}`
 }
 
-export default async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
+export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
   const payload = await getPayload({ config: configPromise })
 
   const businessHours = await payload.findGlobal({ slug: "business-hours" })
@@ -142,16 +143,8 @@ export default async function CalendarBlock({ weekOffset = 0 }: CalendarBlockPro
   // Get the maximum number of slots across all days to determine grid rows
   const maxSlots = Math.max(...days.map((day) => (day.isClosed ? 1 : day.slots.length)), 1)
 
-  // Build a unified slot structure for row-based rendering
-  // Each row contains the slot for all 7 days at that slot index
-  const slotRows: Array<Array<{ day: DaySchedule; slotData: SlotWithDoctors | null }>> = []
-  for (let slotIndex = 0; slotIndex < maxSlots; slotIndex++) {
-    const row = days.map((day) => ({
-      day,
-      slotData: day.isClosed ? null : day.slots[slotIndex] || null,
-    }))
-    slotRows.push(row)
-  }
+  // Find today's index (0-based, Monday=0) for mobile scroll-to-today
+  const todayIndex = days.findIndex((day) => day.isToday)
 
   return (
     <section className="calendar-section">
@@ -161,7 +154,7 @@ export default async function CalendarBlock({ weekOffset = 0 }: CalendarBlockPro
         currentOffset={weekOffset}
       />
 
-      <div className="calendar-grid" style={{ "--slot-rows": maxSlots } as React.CSSProperties}>
+      <CalendarGrid todayIndex={todayIndex >= 0 ? todayIndex : null} slotRows={maxSlots}>
         {days.map((day) => (
           <div key={day.dateString} className="calendar-day-column">
             {/* Day header with name and date */}
@@ -222,7 +215,7 @@ export default async function CalendarBlock({ weekOffset = 0 }: CalendarBlockPro
             )}
           </div>
         ))}
-      </div>
+      </CalendarGrid>
 
       <div className="calendar-footer">
         <Link href="/kapcsolat" className="calendar-booking-button">

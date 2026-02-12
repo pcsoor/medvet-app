@@ -1,8 +1,7 @@
 import { DataFromCollectionSlug, getPayload } from "payload"
 
+import { SectionHeading } from "@/components/ui/SectionHeading"
 import configPromise from "@payload-config"
-
-import { SectionHeading } from "../../ui/SectionHeading"
 
 import { BlogCard } from "./BlogCard"
 import { DoctorCard } from "./DoctorCard"

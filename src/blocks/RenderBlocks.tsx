@@ -1,10 +1,10 @@
 import { Fragment, Suspense } from "react"
 
+import { CalendarBlock } from "@/blocks/CalendarBlock/Component"
 import { ContentBlock } from "@/blocks/ContentBlock/Component"
-import { ImageTextBlock } from "@/blocks/ImageText/Component"
+import { ImageTextBlock } from "@/blocks/ImageTextBlock/Component"
+import { ListBlock } from "@/blocks/ListBlock/Component"
 import { MediaBlock } from "@/blocks/MediaBlock/Component"
-import CalendarBlock from "@/components/blocks/CalendarBlock/Component"
-import { ListBlock } from "@/components/blocks/ListBlock"
 
 import type { Page } from "@/payload-types"
 

@@ -1,9 +1,9 @@
 import { CollectionConfig, slugField } from "payload"
 
-import { Calendar } from "@/blocks/Calendar"
+import { Calendar } from "@/blocks/CalendarBlock/config"
 import { Content } from "@/blocks/ContentBlock/config"
-import { ImageText } from "@/blocks/ImageText/config"
-import { List } from "@/blocks/List"
+import { ImageText } from "@/blocks/ImageTextBlock/config"
+import { List } from "@/blocks/ListBlock/config"
 import { Hero } from "@/heros/config"
 
 export const Pages: CollectionConfig = {
