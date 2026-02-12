@@ -1,6 +1,6 @@
+import { RichText } from "@payloadcms/richtext-lexical/react"
 import { notFound } from "next/navigation"
 import { getPayload } from "payload"
-import { RichText } from "@payloadcms/richtext-lexical/react"
 
 import { RenderHero } from "@/heros/RenderHero"
 import configPromise from "@payload-config"
@@ -43,9 +43,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
     <>
       <RenderHero {...post.hero} />
       <div className="blog-content bg-light-2">
-        <div className="container">
-          {post.content && <RichText data={post.content} />}
-        </div>
+        <div className="container">{post.content && <RichText data={post.content} />}</div>
       </div>
     </>
   )

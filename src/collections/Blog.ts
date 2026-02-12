@@ -1,5 +1,5 @@
-import { CollectionConfig, slugField } from "payload"
 import { lexicalEditor } from "@payloadcms/richtext-lexical"
+import { CollectionConfig, slugField } from "payload"
 
 import { Hero } from "@/heros/config"
 
