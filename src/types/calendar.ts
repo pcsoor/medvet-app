@@ -7,6 +7,7 @@ export interface ParsedShift {
   isMorning: boolean
   isAfternoon: boolean
   displayTime: string
+  timeRanges: { startHour: number; endHour: number }[]
 }
 
 export interface DoctorScheduleEntry extends ParsedShift {

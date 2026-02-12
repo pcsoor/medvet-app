@@ -4,9 +4,6 @@ import { ParsedShift } from "@/types/calendar"
 
 const SCOPES = ["https://www.googleapis.com/auth/calendar.readonly"]
 
-/**
- * Format date as YYYY-MM-DD in local timezone (not UTC)
- */
 function formatLocalDate(date: Date): string {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, "0")
@@ -14,14 +11,9 @@ function formatLocalDate(date: Date): string {
   return `${year}-${month}-${day}`
 }
 
-/**
- * Get the start and end dates for a week based on offset from current week
- * @param weekOffset 0 = current week, -1 = previous week, 1 = next week
- */
 export function getWeekRange(weekOffset: number = 0): { start: Date; end: Date } {
   const now = new Date()
   const currentDay = now.getDay()
-  // Adjust for Monday as first day of week (0 = Sunday in JS)
   const mondayOffset = currentDay === 0 ? -6 : 1 - currentDay
 
   const startOfWeek = new Date(now)
@@ -35,9 +27,6 @@ export function getWeekRange(weekOffset: number = 0): { start: Date; end: Date }
   return { start: startOfWeek, end: endOfWeek }
 }
 
-/**
- * Format a date range for display (e.g., "Jan. 13 - 19")
- */
 export function formatWeekRange(start: Date, end: Date): string {
   const months = [
     "Jan",
@@ -106,15 +95,10 @@ export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<
     const items = response.data.items || []
 
     return items.map((item: calendar_v3.Schema$Event) => {
-      // Handle all-day events (date) vs timed events (dateTime)
-      // For all-day events, Google returns date in YYYY-MM-DD format (local)
-      // For timed events, parse the dateTime and format in local timezone
       let startDate: string
       if (item.start?.date) {
-        // All-day event - date is already in YYYY-MM-DD local format
         startDate = item.start.date
       } else if (item.start?.dateTime) {
-        // Timed event - parse and format in local timezone
         const eventDate = new Date(item.start.dateTime)
         startDate = formatLocalDate(eventDate)
       } else {
@@ -138,43 +122,36 @@ export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<
   }
 }
 
-// Keep the old function for backward compatibility
 export async function getCalendarEvents() {
   const events = await getCalendarEventsForWeek(0)
-  // Filter to today only for backward compatibility
   const today = formatLocalDate(new Date())
   return events.filter((e) => e.date === today)
 }
 
-/**
- * Parse a clinic shift from a calendar event summary
- * Returns null if the event doesn't contain a valid time pattern (e.g., "9-14")
- * This filters out non-shift events like "Pisti szabadság"
- */
 export function parseClinicShift(summary: string): ParsedShift | null {
   const cleanSummary = summary.trim()
 
-  const timeRegex = /(\d{1,2})\s*-\s*(\d{1,2})/
-  const match = cleanSummary.match(timeRegex)
+  const timeRegex = /(\d{1,2})\s*-\s*(\d{1,2})/g
+  const matches = [...cleanSummary.matchAll(timeRegex)]
 
-  // If no time pattern found, skip this event entirely
-  if (!match) {
+  if (matches.length === 0) {
     return null
   }
 
-  // Extract the name (everything before the time pattern)
-  let name = cleanSummary.substring(0, match.index).trim()
-
-  // Strip trailing dashes, parentheses, and whitespace
-  name = name.replace(/[-()]+$/, "").trim()
-  // Also remove any remaining parentheses
+  let name = cleanSummary.substring(0, matches[0].index).trim()
+  name = name.replace(/[-();]+$/, "").trim()
   name = name.replace(/[()]/g, "").trim()
 
-  const startHour = parseInt(match[1], 10)
-  const endHour = parseInt(match[2], 10)
+  const startHour = parseInt(matches[0][1], 10)
+  const endHour = parseInt(matches[matches.length - 1][2], 10)
 
-  const isMorning = startHour < 13
-  const isAfternoon = endHour > 15
+  const isMorning = matches.some((m) => parseInt(m[1], 10) < 13)
+  const isAfternoon = matches.some((m) => parseInt(m[2], 10) > 15)
+
+  const timeRanges = matches.map((m) => ({
+    startHour: parseInt(m[1], 10),
+    endHour: parseInt(m[2], 10),
+  }))
 
   return {
     name,
@@ -182,6 +159,7 @@ export function parseClinicShift(summary: string): ParsedShift | null {
     endHour,
     isMorning,
     isAfternoon,
-    displayTime: `${startHour}:00 - ${endHour}:00`,
+    displayTime: timeRanges.map((r) => `${r.startHour}:00 - ${r.endHour}:00`).join(", "),
+    timeRanges,
   }
 }

@@ -105,9 +105,10 @@ export default async function CalendarBlock({ weekOffset = 0 }: CalendarBlockPro
           // Skip events without a valid time pattern (e.g., "Pisti szabadság")
           if (!parsed) continue
 
-          // Check if doctor's shift overlaps with this slot
-          const shiftOverlapsSlot =
-            parsed.startHour < slot.closingHour && parsed.endHour > slot.openingHour
+          // Check if any of the doctor's time ranges overlap with this slot
+          const shiftOverlapsSlot = parsed.timeRanges.some(
+            (range) => range.startHour < slot.closingHour && range.endHour > slot.openingHour,
+          )
 
           if (shiftOverlapsSlot) {
             const profile = doctorProfiles.find(
