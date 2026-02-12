@@ -10,12 +10,14 @@ export const Header: GlobalConfig = {
   fields: [
     {
       name: "logo",
+      label: "Logó",
       type: "upload",
       relationTo: "media",
       required: true,
     },
     {
       name: "links",
+      label: "Linkek",
       type: "array",
       fields: navLinkFields,
       minRows: 1,
@@ -23,7 +25,7 @@ export const Header: GlobalConfig = {
     },
     {
       name: "cta",
-      label: "Call to Action",
+      label: "Gomb",
       type: "group",
       fields: navLinkFields,
     },

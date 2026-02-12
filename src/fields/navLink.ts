@@ -3,6 +3,7 @@ import { Field } from "payload"
 export const navLinkFields: Field[] = [
   {
     name: "label",
+    label: "Felirat",
     type: "text",
     required: true,
   },
@@ -12,11 +13,11 @@ export const navLinkFields: Field[] = [
     defaultValue: "reference",
     options: [
       {
-        label: "Internal link",
+        label: "Belső link",
         value: "reference",
       },
       {
-        label: "Custom URL",
+        label: "Egyéni URL",
         value: "custom",
       },
     ],
@@ -28,6 +29,7 @@ export const navLinkFields: Field[] = [
     name: "destination",
     type: "relationship",
     relationTo: "pages",
+    label: "Hivatkozott oldal",
     admin: {
       condition: (_, siblingData) => siblingData?.linkType === "reference",
     },
@@ -42,6 +44,7 @@ export const navLinkFields: Field[] = [
   },
   {
     name: "newTab",
+    label: "Megnyitás új lapon",
     type: "checkbox",
     defaultValue: false,
   },

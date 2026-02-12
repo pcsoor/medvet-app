@@ -14,12 +14,12 @@ const timeValidate: Validate = (val) => {
 
 export const BusinessHours: GlobalConfig = {
   slug: "business-hours",
-  label: "Business Hours",
+  label: "Nyitvatartás",
   fields: [
     {
       name: "days",
       type: "array",
-      label: "Operating hours",
+      label: "Nyitvatartási idők",
       minRows: 1,
       maxRows: 7,
       fields: [
@@ -32,7 +32,7 @@ export const BusinessHours: GlobalConfig = {
         {
           name: "closed",
           type: "checkbox",
-          label: "Closed for the day",
+          label: "Zárva",
           defaultValue: false,
           admin: { width: "20%" },
         },
@@ -48,6 +48,7 @@ export const BusinessHours: GlobalConfig = {
               fields: [
                 {
                   name: "openingTime",
+                  label: "Nyitás",
                   type: "text",
                   validate: timeValidate,
                   admin: {
@@ -58,6 +59,7 @@ export const BusinessHours: GlobalConfig = {
                 },
                 {
                   name: "closingTime",
+                  label: "Zárás",
                   type: "text",
                   validate: timeValidate,
                   admin: {

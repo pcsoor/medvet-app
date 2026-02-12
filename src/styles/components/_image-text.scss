@@ -1,0 +1,79 @@
+@use "../base/variables" as *;
+
+.image-text {
+  padding: 80px 0;
+  width: 100%;
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    align-items: center;
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+
+    @media (min-width: $breakpoint-lg) {
+      flex-direction: row;
+    }
+
+    @media (min-width: $breakpoint-2xl) {
+      padding: 0;
+    }
+
+    &--reversed {
+      @media (min-width: $breakpoint-lg) {
+        flex-direction: row-reverse;
+      }
+    }
+  }
+
+  &__image {
+    flex: 0 0 100%;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+
+    @media (min-width: $breakpoint-md) {
+      flex: 0 0 45%;
+      width: 45%;
+      border-radius: 16px;
+    }
+  }
+
+  &__img {
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+    object-fit: cover;
+  }
+
+  &__content {
+    flex: 1;
+
+    h2,
+    h3,
+    h4 {
+      color: $primary-blue;
+      margin-bottom: 16px;
+    }
+
+    p {
+      color: $body-gray;
+      line-height: 1.7;
+      margin-bottom: 12px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    ul,
+    ol {
+      color: $body-gray;
+      line-height: 1.7;
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+  }
+}

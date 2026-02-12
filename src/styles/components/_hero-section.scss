@@ -126,15 +126,6 @@
   overflow: hidden;
   padding: 48px 0;
 
-  @media (min-width: $breakpoint-md) {
-    padding: 86px 0;
-  }
-
-  @media (min-width: $breakpoint-lg) {
-    padding: 100px 0;
-    max-height: 692px;
-  }
-
   & .container {
     width: 100%;
     max-width: $container-max-width;
@@ -173,27 +164,12 @@
     }
 
     @media (min-width: $breakpoint-lg) {
-      width: 60%;
+      width: 70%;
       gap: 32px;
     }
 
     @media (min-width: $breakpoint-xl) {
-      width: 50%;
-    }
-
-    & .heading-display {
-      @include text-h2;
-      color: white;
-
-      @media (min-width: $breakpoint-md) {
-        @include text-h1;
-        font-size: $font-size-4xl;
-        line-height: 56px;
-      }
-
-      @media (min-width: $breakpoint-lg) {
-        @include text-display;
-      }
+      width: 70%;
     }
 
     & .heading-h1 {
@@ -201,23 +177,22 @@
       color: white;
 
       @media (min-width: $breakpoint-md) {
-        @include text-h2;
-        font-size: $font-size-4xl;
+        @include text-h3;
         line-height: 56px;
       }
 
       @media (min-width: $breakpoint-lg) {
-        @include text-h1;
+        @include text-h2;
       }
     }
 
     & .subheading {
       @include text-body;
       color: white;
-      opacity: 0.8;
+      opacity: 0.7;
 
       @media (min-width: $breakpoint-md) {
-        @include text-body-lg;
+        @include text-body-md;
       }
     }
 

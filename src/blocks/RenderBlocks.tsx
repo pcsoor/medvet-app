@@ -1,5 +1,7 @@
 import { Fragment, Suspense } from "react"
 
+import { ContentBlock } from "@/blocks/ContentBlock/Component"
+import { ImageTextBlock } from "@/blocks/ImageText/Component"
 import { MediaBlock } from "@/blocks/MediaBlock/Component"
 import CalendarBlock from "@/components/blocks/CalendarBlock/Component"
 import { ListBlock } from "@/components/blocks/ListBlock"
@@ -8,6 +10,8 @@ import type { Page } from "@/payload-types"
 
 const blockComponents = {
   calendar: CalendarBlock,
+  content: ContentBlock,
+  imageText: ImageTextBlock,
   list: ListBlock,
   mediaBlock: MediaBlock,
 }

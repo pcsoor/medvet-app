@@ -2,7 +2,7 @@ import { GlobalConfig } from "payload"
 
 export const Contact: GlobalConfig = {
   slug: "contact",
-  label: "Contact Information",
+  label: "Elérhetőség",
   access: {
     read: () => true,
   },
@@ -13,14 +13,14 @@ export const Contact: GlobalConfig = {
         {
           name: "phoneNumber",
           type: "text",
-          label: "Phone Number",
+          label: "Telefonszám",
           required: true,
           admin: { width: "50%" },
         },
         {
           name: "email",
           type: "email",
-          label: "Email Address",
+          label: "Email cím",
           required: true,
           admin: { width: "50%" },
         },
@@ -29,15 +29,15 @@ export const Contact: GlobalConfig = {
     {
       name: "address",
       type: "text",
-      label: "Address",
+      label: "Lakcím",
       required: true,
     },
     {
       name: "googleMapsUrl",
       type: "text",
-      label: "Google Maps URL (optional)",
+      label: "Google Maps URL (opcionális)",
       admin: {
-        description: "Leave empty to auto-generate from address",
+        description: "Hagyd üresen ha azt szeretnéd, hogy a lakcím mezőből generálja ki",
       },
     },
   ],

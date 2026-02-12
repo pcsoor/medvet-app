@@ -1,11 +1,17 @@
 import { CollectionConfig, slugField } from "payload"
 
 import { Calendar } from "@/blocks/Calendar"
+import { Content } from "@/blocks/ContentBlock/config"
+import { ImageText } from "@/blocks/ImageText/config"
 import { List } from "@/blocks/List"
 import { Hero } from "@/heros/config"
 
 export const Pages: CollectionConfig = {
   slug: "pages",
+  labels: {
+    singular: "Oldal",
+    plural: "Oldalak",
+  },
   admin: {
     useAsTitle: "title",
   },
@@ -72,11 +78,11 @@ export const Pages: CollectionConfig = {
     {
       name: "layout",
       type: "blocks",
-      required: true,
+      required: false,
       admin: {
         initCollapsed: true,
       },
-      blocks: [List, Calendar],
+      blocks: [List, Calendar, Content, ImageText],
     },
   ],
 }

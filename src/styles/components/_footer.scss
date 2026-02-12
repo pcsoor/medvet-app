@@ -94,7 +94,12 @@ $footer-text-color: #d1d5dc;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    width: 100%;
+    width: 90%;
+  }
+
+  &__hours-wrapper:not(:last-child) {
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba($footer-text-color, 0.2);
   }
 
   &__hours-entry {
@@ -103,9 +108,8 @@ $footer-text-color: #d1d5dc;
   }
 
   &__hours-row {
-    display: grid;
-    grid-template-columns: 130px 1fr;
-    gap: 16px;
+    display: flex;
+    justify-content: space-between;
     @include text-body-sm;
   }
 

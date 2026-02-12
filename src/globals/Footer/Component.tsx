@@ -129,7 +129,9 @@ export async function Footer() {
             <h5 className="footer__title">Nyitvatartás</h5>
             <div className="footer__hours">
               {mergedHours.map((entry, index) => (
-                <MergedHoursRow key={index} entry={entry} />
+                <div className="footer__hours-wrapper">
+                  <MergedHoursRow key={index} entry={entry} />
+                </div>
               ))}
             </div>
           </div>

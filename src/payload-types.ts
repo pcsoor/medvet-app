@@ -164,6 +164,9 @@ export interface User {
  */
 export interface Media {
   id: string;
+  /**
+   * Képernyőolvasók és SEO számára
+   */
   alt: string;
   caption?: {
     root: {
@@ -234,9 +237,6 @@ export interface Page {
     backButton?: {
       enabled?: boolean | null;
       label?: string | null;
-      /**
-       * Leave empty to use browser back navigation
-       */
       url?: string | null;
     };
   };
@@ -249,22 +249,66 @@ export interface Page {
     subheading?: string | null;
     centered?: boolean | null;
   };
-  layout: (
-    | {
-        heading?: string | null;
-        subheading?: string | null;
-        collectionToDisplay?: ('doctors' | 'services') | null;
-        limit?: number | null;
-        id?: string | null;
-        blockName?: string | null;
-        blockType: 'list';
-      }
-    | {
-        id?: string | null;
-        blockName?: string | null;
-        blockType: 'calendar';
-      }
-  )[];
+  layout?:
+    | (
+        | {
+            heading?: string | null;
+            subheading?: string | null;
+            collectionToDisplay?: ('doctors' | 'services') | null;
+            limit?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'list';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'calendar';
+          }
+        | {
+            richText: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'content';
+          }
+        | {
+            orientation: 'imageLeft' | 'imageRight';
+            image: string | Media;
+            richText: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'imageText';
+          }
+      )[]
+    | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -331,9 +375,6 @@ export interface Service {
     backButton?: {
       enabled?: boolean | null;
       label?: string | null;
-      /**
-       * Leave empty to use browser back navigation
-       */
       url?: string | null;
     };
   };
@@ -608,6 +649,22 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        content?:
+          | T
+          | {
+              richText?: T;
+              id?: T;
+              blockName?: T;
+            };
+        imageText?:
+          | T
+          | {
+              orientation?: T;
+              image?: T;
+              richText?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   meta?:
     | T
@@ -863,7 +920,7 @@ export interface Contact {
   email: string;
   address: string;
   /**
-   * Leave empty to auto-generate from address
+   * Hagyd üresen ha azt szeretnéd, hogy a lakcím mezőből generálja ki
    */
   googleMapsUrl?: string | null;
   updatedAt?: string | null;

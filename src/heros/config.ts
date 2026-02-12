@@ -10,18 +10,18 @@ export const Hero: Field = {
       name: "type",
       type: "select",
       defaultValue: "lowImpact",
-      label: "Type",
+      label: "Típus",
       options: [
         {
-          label: "None",
+          label: "Nincs",
           value: "none",
         },
         {
-          label: "Low Impact",
+          label: "Egyszerű",
           value: "lowImpact",
         },
         {
-          label: "High Impact",
+          label: "Kiemelt",
           value: "highImpact",
         },
       ],
@@ -29,6 +29,7 @@ export const Hero: Field = {
     },
     {
       name: "heading",
+      label: "Címsor",
       type: "text",
       admin: {
         condition: (_, siblingData) => siblingData?.type !== "none",
@@ -45,6 +46,7 @@ export const Hero: Field = {
     },
     {
       name: "subheading",
+      label: "Alcím",
       type: "text",
       admin: {
         condition: (_, siblingData) => siblingData?.type !== "none",
@@ -52,6 +54,7 @@ export const Hero: Field = {
     },
     {
       name: "image",
+      label: "Kép",
       type: "upload",
       relationTo: "media",
       admin: {
@@ -76,7 +79,7 @@ export const Hero: Field = {
     {
       name: "backButton",
       type: "group",
-      label: "Back Button",
+      label: "Vissza gomb",
       admin: {
         condition: (_, siblingData) => siblingData?.type === "lowImpact",
       },
@@ -84,13 +87,13 @@ export const Hero: Field = {
         {
           name: "enabled",
           type: "checkbox",
-          label: "Show Back Button",
+          label: "Vissza gomb megjelenítése",
           defaultValue: false,
         },
         {
           name: "label",
           type: "text",
-          label: "Button Label",
+          label: "Gomb felirata",
           defaultValue: "Vissza",
           admin: {
             condition: (_, siblingData) => siblingData?.enabled,
@@ -99,9 +102,8 @@ export const Hero: Field = {
         {
           name: "url",
           type: "text",
-          label: "Custom URL (optional)",
+          label: "Egyedi URL (opcionális)",
           admin: {
-            description: "Leave empty to use browser back navigation",
             condition: (_, siblingData) => siblingData?.enabled,
           },
         },

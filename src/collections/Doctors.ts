@@ -2,6 +2,10 @@ import { CollectionConfig, slugField } from "payload"
 
 export const Doctors: CollectionConfig = {
   slug: "doctors",
+  labels: {
+    singular: "Orvos",
+    plural: "Orvosok",
+  },
   admin: {
     useAsTitle: "fullName",
     defaultColumns: ["fullName", "position", "sortOrder", "updatedAt"],
@@ -64,7 +68,7 @@ export const Doctors: CollectionConfig = {
     },
     {
       name: "introductionSection",
-      label: "Introduction",
+      label: "Bemutatkozás",
       type: "group",
       fields: [
         {
@@ -83,7 +87,7 @@ export const Doctors: CollectionConfig = {
     {
       name: "qualificationsSection",
       type: "group",
-      label: "Qualifications",
+      label: "Képesítések",
       fields: [
         {
           name: "sectionLabel",

@@ -3,20 +3,23 @@ import { Block } from "payload"
 export const List: Block = {
   slug: "list",
   labels: {
-    singular: "List",
-    plural: "Lists",
+    singular: "Lista",
+    plural: "Listák",
   },
   fields: [
     {
       name: "heading",
+      label: "Címsor",
       type: "text",
     },
     {
       name: "subheading",
+      label: "Alcím",
       type: "textarea",
     },
     {
       name: "collectionToDisplay",
+      label: "Megjleneítendő gyűjtemény",
       type: "select",
       options: [
         { label: "Doctors", value: "doctors" },
@@ -25,8 +28,9 @@ export const List: Block = {
     },
     {
       name: "limit",
+      label: "Darabszám",
       type: "number",
-      defaultValue: 3,
+      defaultValue: 5,
     },
   ],
 }

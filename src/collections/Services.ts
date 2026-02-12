@@ -4,6 +4,10 @@ import { Hero } from "@/heros/config"
 
 export const Services: CollectionConfig = {
   slug: "services",
+  labels: {
+    singular: "Szolgáltatás",
+    plural: "Szolgáltatások",
+  },
   admin: {
     useAsTitle: "title",
     defaultColumns: ["title", "sortOrder", "isVisible", "updatedAt"],
