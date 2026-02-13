@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { CalendarCheck, ChevronLeft, ChevronRight } from "lucide-react"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useCallback } from "react"
 
@@ -39,9 +39,22 @@ export function WeekNavigation({ weekRange, isCurrentWeek, currentOffset }: Week
         <span>Előző hét</span>
       </button>
 
-      <div className="calendar-week-indicator">
-        <span className="calendar-week-range">{weekRange}</span>
-        {isCurrentWeek && <span className="calendar-week-current">• Aktuális</span>}
+      <div className="calendar-week-center">
+        <div className="calendar-week-indicator">
+          <span className="calendar-week-range">{weekRange}</span>
+          {isCurrentWeek && <span className="calendar-week-current">• Aktuális</span>}
+        </div>
+
+        {!isCurrentWeek && (
+          <button
+            className="calendar-today-button"
+            onClick={() => navigateToWeek(0)}
+            aria-label="Ugrás a mai napra"
+          >
+            <CalendarCheck size={13} />
+            <span>Ma</span>
+          </button>
+        )}
       </div>
 
       <button

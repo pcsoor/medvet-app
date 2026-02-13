@@ -5,6 +5,7 @@ import { useEffect, useRef } from "react"
 interface CalendarGridProps {
   dateStrings: string[]
   slotRows: number
+  weekOffset: number
   children: React.ReactNode
 }
 
@@ -16,9 +17,48 @@ function getLocalTodayString(): string {
   return `${year}-${month}-${day}`
 }
 
-export function CalendarGrid({ dateStrings, slotRows, children }: CalendarGridProps) {
+export function CalendarGrid({ dateStrings, slotRows, weekOffset, children }: CalendarGridProps) {
   const gridRef = useRef<HTMLDivElement>(null)
+  const prevOffsetRef = useRef(weekOffset)
 
+  // Slide transition on week change
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return
+
+    const prevOffset = prevOffsetRef.current
+    prevOffsetRef.current = weekOffset
+
+    // Skip animation on initial mount
+    if (prevOffset === weekOffset) return
+
+    const direction = weekOffset > prevOffset ? 1 : -1
+    const slideDistance = direction * 40
+
+    // Start: offset + transparent
+    grid.style.transition = "none"
+    grid.style.opacity = "0"
+    grid.style.transform = `translateX(${slideDistance}px)`
+
+    // Force reflow so the starting state applies before the transition
+    grid.getBoundingClientRect()
+
+    // Animate to final position
+    grid.style.transition = "opacity 0.35s ease, transform 0.35s ease"
+    grid.style.opacity = "1"
+    grid.style.transform = "translateX(0)"
+
+    const handleEnd = () => {
+      grid.style.transition = ""
+      grid.style.opacity = ""
+      grid.style.transform = ""
+    }
+
+    grid.addEventListener("transitionend", handleEnd, { once: true })
+    return () => grid.removeEventListener("transitionend", handleEnd)
+  }, [weekOffset])
+
+  // Highlight today + scroll to today on mobile
   useEffect(() => {
     if (!gridRef.current) return
 

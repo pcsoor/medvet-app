@@ -149,7 +149,7 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
         currentOffset={weekOffset}
       />
 
-      <CalendarGrid dateStrings={dateStrings} slotRows={maxSlots}>
+      <CalendarGrid dateStrings={dateStrings} slotRows={maxSlots} weekOffset={weekOffset}>
         {days.map((day) => (
           <div key={day.dateString} className="calendar-day-column">
             {/* Day header with name and date */}
