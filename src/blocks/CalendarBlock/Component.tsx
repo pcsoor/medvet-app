@@ -1,4 +1,4 @@
-import { Clock, CalendarDays } from "lucide-react"
+import { Clock } from "lucide-react"
 import Link from "next/link"
 import { getPayload } from "payload"
 
@@ -59,10 +59,6 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
   const { start: weekStart, end: weekEnd } = getWeekRange(weekOffset)
   const weekRange = formatWeekRange(weekStart, weekEnd)
   const isCurrentWeek = weekOffset === 0
-
-  // Get today's date string for comparison (using local timezone)
-  const today = new Date()
-  const todayString = formatLocalDate(today)
 
   // Build the weekly schedule
   const days: DaySchedule[] = DAY_NAMES.map((dayName, index) => {
@@ -134,7 +130,6 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
       dayNameShort: dayName.slice(0, 3),
       date,
       dateString,
-      isToday: dateString === todayString,
       isClosed,
       slots,
     }
@@ -143,8 +138,8 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
   // Get the maximum number of slots across all days to determine grid rows
   const maxSlots = Math.max(...days.map((day) => (day.isClosed ? 1 : day.slots.length)), 1)
 
-  // Find today's index (0-based, Monday=0) for mobile scroll-to-today
-  const todayIndex = days.findIndex((day) => day.isToday)
+  // Pass date strings to the client so it can determine "today" in the user's timezone
+  const dateStrings = days.map((day) => day.dateString)
 
   return (
     <section className="calendar-section">
@@ -154,11 +149,11 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
         currentOffset={weekOffset}
       />
 
-      <CalendarGrid todayIndex={todayIndex >= 0 ? todayIndex : null} slotRows={maxSlots}>
+      <CalendarGrid dateStrings={dateStrings} slotRows={maxSlots}>
         {days.map((day) => (
           <div key={day.dateString} className="calendar-day-column">
             {/* Day header with name and date */}
-            <div className={`calendar-day-header ${day.isToday ? "is-today" : ""}`}>
+            <div className="calendar-day-header">
               <span className="calendar-day-name">{day.dayName}</span>
               <span className="calendar-day-date">{day.date.getDate()}</span>
             </div>
@@ -170,10 +165,7 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
               </div>
             ) : (
               day.slots.map(({ slot, doctors }) => (
-                <div
-                  key={slot.id}
-                  className={`calendar-slot-card ${day.isToday ? "is-today" : ""}`}
-                >
+                <div key={slot.id} className="calendar-slot-card">
                   <div className="calendar-slot-time">
                     <Clock size={15} className="calendar-slot-time-icon" />
                     {slot.openingTime} - {slot.closingTime}
@@ -216,13 +208,6 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
           </div>
         ))}
       </CalendarGrid>
-
-      <div className="calendar-footer">
-        <Link href="/kapcsolat" className="calendar-booking-button">
-          <CalendarDays size={20} />
-          Időpontfoglalás
-        </Link>
-      </div>
     </section>
   )
 }

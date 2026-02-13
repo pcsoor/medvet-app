@@ -4,23 +4,14 @@ import Link from "next/link"
 import { getPayload } from "payload"
 import React from "react"
 
-import { MobileMenu, type NavItem } from "@/components/layout/MobileMenu"
+import { MobileMenu } from "@/components/layout/MobileMenu"
+import { NavLink, type NavItem } from "@/components/layout/NavLink"
 import { Button } from "@/components/ui/Button"
 import { getHref } from "@/utilities/formatLink"
 import { isMediaObject } from "@/utilities/media"
 import configPromise from "@payload-config"
 
 import { StickyHeader } from "./StickyHeader"
-
-const NavLink = ({ item, children }: { item: NavItem; children: React.ReactNode }) => (
-  <Link
-    href={item.href}
-    target={item.newTab ? "_blank" : "_self"}
-    rel={item.newTab ? "noopener noreferrer" : undefined}
-  >
-    {children}
-  </Link>
-)
 
 export async function Header() {
   const payload = await getPayload({ config: configPromise })

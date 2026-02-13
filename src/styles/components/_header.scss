@@ -43,11 +43,14 @@
     z-index: 11;
 
     img {
-      transition: transform 0.15s ease;
-      transform-origin: left center;
+      display: block;
+      height: auto;
+      width: auto;
+      max-height: 60px;
+      transition: max-height 0.15s ease;
 
       .sticky-header-wrapper--stuck & {
-        transform: scale(0.7);
+        max-height: 42px;
       }
     }
   }
@@ -163,6 +166,14 @@
           color: $primary-gold;
         }
       }
+    }
+  }
+
+  // Respect reduced-motion preferences for sticky shrink transitions
+  @media (prefers-reduced-motion: reduce) {
+    &__container,
+    &__logo img {
+      transition: none;
     }
   }
 

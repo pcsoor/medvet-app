@@ -1,40 +1,16 @@
 "use client"
 
-import Link from "next/link"
 import { useState, useCallback } from "react"
 
+import { NavLink, type NavItem } from "@/components/layout/NavLink"
 import { Button } from "@/components/ui/Button"
 
-export type NavItem = {
-  id: string
-  label: string
-  href: string
-  newTab: boolean | null
-}
+export type { NavItem }
 
 type MobileMenuProps = {
   navItems: NavItem[]
   cta?: NavItem | null
 }
-
-const NavLink = ({
-  item,
-  onClick,
-  children,
-}: {
-  item: NavItem
-  onClick: () => void
-  children: React.ReactNode
-}) => (
-  <Link
-    href={item.href}
-    target={item.newTab ? "_blank" : "_self"}
-    rel={item.newTab ? "noopener noreferrer" : undefined}
-    onClick={onClick}
-  >
-    {children}
-  </Link>
-)
 
 export const MobileMenu = ({ navItems, cta }: MobileMenuProps) => {
   const [isOpen, setIsOpen] = useState(false)

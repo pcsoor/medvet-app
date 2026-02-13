@@ -1,10 +1,6 @@
 @use "./variables" as *;
 @use "./typography" as *;
 
-html {
-  scroll-behavior: smooth;
-}
-
 *,
 *::before,
 *::after {

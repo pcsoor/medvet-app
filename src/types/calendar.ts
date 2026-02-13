@@ -28,7 +28,6 @@ export interface DaySchedule {
   dayNameShort: string
   date: Date
   dateString: string // YYYY-MM-DD
-  isToday: boolean
   isClosed: boolean
   slots: SlotWithDoctors[]
 }
