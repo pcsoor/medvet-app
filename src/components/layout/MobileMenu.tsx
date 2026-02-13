@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useCallback } from "react"
+import { usePathname } from "next/navigation"
+import { useState, useCallback, useEffect } from "react"
 
 import { NavLink, type NavItem } from "@/components/layout/NavLink"
 import { Button } from "@/components/ui/Button"
@@ -14,6 +15,12 @@ type MobileMenuProps = {
 
 export const MobileMenu = ({ navItems, cta }: MobileMenuProps) => {
   const [isOpen, setIsOpen] = useState(false)
+  const pathname = usePathname()
+
+  // Close the menu on any route change (e.g. logo click, back/forward)
+  useEffect(() => {
+    setIsOpen(false)
+  }, [pathname])
 
   const toggleMenu = useCallback(() => {
     setIsOpen((prev) => !prev)

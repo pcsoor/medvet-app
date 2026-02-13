@@ -31,10 +31,10 @@
 
     // Shrink when scrolled
     .sticky-header-wrapper--stuck & {
-      padding: 0 $container-padding !important;
+      padding: 8px $container-padding !important;
 
-      @media (min-width: $breakpoint-2xl) {
-        padding: 0 !important;
+      @media (min-width: $breakpoint-xl) {
+        padding: 0 4px !important;
       }
     }
   }
