@@ -1,0 +1,66 @@
+@use "../base/variables" as *;
+@use "../base/typography" as *;
+
+.rich-text {
+  padding: 16px $container-padding;
+
+  h1 {
+    @include text-h1;
+    color: $primary-blue;
+    margin-bottom: 16px;
+  }
+  h2 {
+    @include text-h2;
+    color: $primary-blue;
+    margin-bottom: 16px;
+  }
+  h3 {
+    @include text-h3;
+    color: $primary-blue;
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: $body-gray;
+    line-height: 1.7;
+    margin-bottom: 12px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  hr {
+    border: 1px solid $border-gray;
+  }
+
+  ul,
+  ol {
+    color: $body-gray;
+    line-height: 1.7;
+    padding-left: 20px;
+    margin-bottom: 12px;
+  }
+
+  ul {
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li {
+    margin-bottom: 4px;
+  }
+
+  a {
+    color: $body-gray;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: $primary-gold;
+    }
+  }
+}

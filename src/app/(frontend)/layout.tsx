@@ -1,4 +1,4 @@
-import { Poppins, Inter } from "next/font/google"
+import { Poppins, Inter, Work_Sans, DM_Sans } from "next/font/google"
 import { getPayload } from "payload"
 import React from "react"
 
@@ -23,13 +23,20 @@ const inter = Inter({
   display: "swap",
 })
 
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-dm-sans",
+  display: "swap",
+})
+
 export async function generateMetadata() {
   const payload = await getPayload({ config: configPromise })
   const contact = await payload.findGlobal({ slug: "contact" })
 
   return {
-    description: contact.companyName || "Med.Vet. Állatklinika",
-    title: contact.companyName || "Med.Vet. Állatklinika",
+    description: contact.companyName || "Med.Vet. Állatorvosi Rendelő",
+    title: contact.companyName || "Med.Vet. Állatorvosi Rendelő",
   }
 }
 
@@ -37,7 +44,7 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
   return (
-    <html lang="en" className={`${poppins.variable} ${inter.variable}`}>
+    <html lang="en" className={`${poppins.variable} ${inter.variable} ${dmSans.variable}`}>
       <body>
         <TopBar />
         <Header />

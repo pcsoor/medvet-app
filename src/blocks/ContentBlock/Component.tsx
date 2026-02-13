@@ -7,7 +7,7 @@ type ContentBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockTyp
 export function ContentBlock({ richText }: ContentBlockProps) {
   if (!richText) return null
   return (
-    <section className="container">
+    <section className="container rich-text">
       <RichText data={richText} />
     </section>
   )

@@ -20,7 +20,7 @@ export function ImageTextBlock({ orientation, image, richText }: ImageTextBlockP
             imgClassName="image-text__img"
           />
         </div>
-        <div className="image-text__content">
+        <div className="image-text__content rich-text">
           <RichText data={richText} />
         </div>
       </div>

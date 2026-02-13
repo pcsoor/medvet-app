@@ -1,7 +1,7 @@
 @use "../base/variables" as *;
 
 .image-text {
-  padding: 80px 0;
+  padding: 60px 0;
   width: 100%;
 
   &__inner {
@@ -50,30 +50,5 @@
 
   &__content {
     flex: 1;
-
-    h2,
-    h3,
-    h4 {
-      color: $primary-blue;
-      margin-bottom: 16px;
-    }
-
-    p {
-      color: $body-gray;
-      line-height: 1.7;
-      margin-bottom: 12px;
-
-      &:last-child {
-        margin-bottom: 0;
-      }
-    }
-
-    ul,
-    ol {
-      color: $body-gray;
-      line-height: 1.7;
-      padding-left: 20px;
-      margin-bottom: 12px;
-    }
   }
 }
