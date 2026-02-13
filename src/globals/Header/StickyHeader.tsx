@@ -17,15 +17,10 @@ export function StickyHeader({ children }: StickyHeaderProps) {
     const wrapper = wrapperRef.current
     if (!wrapper) return
 
-    let ticking = false
-
-    const update = () => {
+    const handleScroll = () => {
       const y = window.scrollY
       const stuck = isStickyRef.current
 
-      // Hysteresis: require scrolling past STICK_THRESHOLD to shrink,
-      // but only un-shrink when scrolled back above UNSTICK_THRESHOLD.
-      // This prevents oscillation when scrollY hovers near one value.
       if (!stuck && y > STICK_THRESHOLD) {
         isStickyRef.current = true
         wrapper.classList.add("sticky-header-wrapper--stuck")
@@ -33,19 +28,9 @@ export function StickyHeader({ children }: StickyHeaderProps) {
         isStickyRef.current = false
         wrapper.classList.remove("sticky-header-wrapper--stuck")
       }
-
-      ticking = false
     }
 
-    const handleScroll = () => {
-      if (!ticking) {
-        ticking = true
-        requestAnimationFrame(update)
-      }
-    }
-
-    // Check initial scroll position
-    update()
+    handleScroll()
 
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
