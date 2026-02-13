@@ -1,7 +1,8 @@
 import { RichText } from "@payloadcms/richtext-lexical/react"
 
-import type { Page } from "@/payload-types"
 import { richTextConverters } from "@/utilities/richTextConverters"
+
+import type { Page } from "@/payload-types"
 
 type ContentBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockType: "content" }>
 

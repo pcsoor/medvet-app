@@ -1,7 +1,7 @@
-import type { JSXConvertersFunction } from "@payloadcms/richtext-lexical/react"
 import { LinkJSXConverter } from "@payloadcms/richtext-lexical/react"
 
 import type { SerializedLinkNode } from "@payloadcms/richtext-lexical"
+import type { JSXConvertersFunction } from "@payloadcms/richtext-lexical/react"
 
 /**
  * Custom JSX converters for Payload's Lexical RichText component.

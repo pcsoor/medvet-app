@@ -1,9 +1,9 @@
 import { RichText } from "@payloadcms/richtext-lexical/react"
 
 import { Media } from "@/components/Media"
+import { richTextConverters } from "@/utilities/richTextConverters"
 
 import type { Page } from "@/payload-types"
-import { richTextConverters } from "@/utilities/richTextConverters"
 
 type ImageTextBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockType: "imageText" }>
 

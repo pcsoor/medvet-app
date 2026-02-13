@@ -1,4 +1,4 @@
-import { Poppins, Inter, Work_Sans, DM_Sans } from "next/font/google"
+import { Poppins, Inter, DM_Sans } from "next/font/google"
 import { getPayload } from "payload"
 import React from "react"
 

@@ -4,11 +4,7 @@ import { getPayload } from "payload"
 import { FaqSection } from "@/components/blocks/FaqSection"
 import { ProcessesSection } from "@/components/blocks/ProcessesSection"
 import { RenderHero } from "@/heros/RenderHero"
-import {
-  mergeBusinessHours,
-  translateDayRange,
-  type MergedHoursEntry,
-} from "@/lib/hours"
+import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import configPromise from "@payload-config"
 
 import type { BusinessHour } from "@/payload-types"

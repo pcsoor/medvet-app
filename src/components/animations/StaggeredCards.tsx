@@ -25,7 +25,8 @@ export function StaggeredCards({ children, className }: StaggeredCardsProps) {
     items.forEach((item) => {
       item.style.opacity = "0"
       item.style.transform = "translateY(30px)"
-      item.style.transition = "opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1)"
+      item.style.transition =
+        "opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1), transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1)"
     })
 
     const observer = new IntersectionObserver(
