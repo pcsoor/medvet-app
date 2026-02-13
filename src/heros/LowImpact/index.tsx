@@ -2,6 +2,7 @@ import { Calendar } from "lucide-react"
 import Link from "next/link"
 import { FunctionComponent } from "react"
 
+import { FadeIn } from "@/components/animations/FadeIn"
 import { Media } from "@/components/Media"
 import { BackButton } from "@/components/ui/BackButton"
 import { Button } from "@/components/ui/Button"
@@ -27,11 +28,23 @@ export const LowImpactHero: FunctionComponent<Page["hero"]> = ({
         )}
 
         <div className="hero-lowimpact__content">
-          {showBackButton && <BackButton label={backButton?.label} url={backButton?.url} />}
-          {heading && <h1 className="heading-h1">{heading}</h1>}
-          {subheading && <h3 className="subheading">{subheading}</h3>}
+          {showBackButton && (
+            <FadeIn index={0}>
+              <BackButton label={backButton?.label} url={backButton?.url} />
+            </FadeIn>
+          )}
+          {heading && (
+            <FadeIn index={showBackButton ? 1 : 0}>
+              <h1 className="heading-h1">{heading}</h1>
+            </FadeIn>
+          )}
+          {subheading && (
+            <FadeIn index={showBackButton ? 2 : 1}>
+              <h3 className="subheading">{subheading}</h3>
+            </FadeIn>
+          )}
 
-          <div className="cta-group">
+          <FadeIn index={showBackButton ? 3 : 2} className="cta-group">
             {Array.isArray(links) &&
               links.length > 0 &&
               links.map(({ link }, i) => {
@@ -53,7 +66,7 @@ export const LowImpactHero: FunctionComponent<Page["hero"]> = ({
                   </Link>
                 )
               })}
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

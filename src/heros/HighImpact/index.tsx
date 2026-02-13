@@ -2,6 +2,7 @@ import { Calendar } from "lucide-react"
 import Link from "next/link"
 import { FunctionComponent } from "react"
 
+import { FadeIn } from "@/components/animations/FadeIn"
 import { Media } from "@/components/Media"
 import { Button } from "@/components/ui/Button"
 import { Page } from "@/payload-types"
@@ -23,10 +24,18 @@ export const HighImpactHero: FunctionComponent<Page["hero"]> = ({
         )}
 
         <div className="hero-highimpact__content">
-          {heading && <h1 className="heading-display">{heading}</h1>}
-          {subheading && <h3 className="subheading">{subheading}</h3>}
+          {heading && (
+            <FadeIn index={0}>
+              <h1 className="heading-display">{heading}</h1>
+            </FadeIn>
+          )}
+          {subheading && (
+            <FadeIn index={1}>
+              <h3 className="subheading">{subheading}</h3>
+            </FadeIn>
+          )}
 
-          <div className="cta-group">
+          <FadeIn index={2} className="cta-group">
             {Array.isArray(links) &&
               links.length > 0 &&
               links.map(({ link }, i) => {
@@ -48,7 +57,7 @@ export const HighImpactHero: FunctionComponent<Page["hero"]> = ({
                   </Link>
                 )
               })}
-          </div>
+          </FadeIn>
         </div>
       </div>
     </section>

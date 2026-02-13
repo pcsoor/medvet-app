@@ -123,6 +123,18 @@
     }
   }
 
+  // Mobile menu backdrop (fading overlay behind the slide-in panel)
+  &__mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 9;
+
+    @media (min-width: $breakpoint-lg) {
+      display: none !important;
+    }
+  }
+
   // Mobile menu overlay
   &__mobile-menu {
     display: none;
@@ -136,6 +148,14 @@
     overflow-x: hidden;
 
     &--open {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    // When rendered via AnimatePresence (always visible while mounted)
+    &--animated {
       display: flex;
       flex-direction: column;
       align-items: center;

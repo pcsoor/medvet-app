@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { getPayload } from "payload"
 
 import { RenderHero } from "@/heros/RenderHero"
+import { richTextConverters } from "@/utilities/richTextConverters"
 import configPromise from "@payload-config"
 
 type BlogPageProps = {
@@ -43,7 +44,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
     <>
       <RenderHero {...post.hero} />
       <div className="blog-content bg-light-2">
-        <div className="container rich-text">{post.content && <RichText data={post.content} />}</div>
+        <div className="container rich-text">{post.content && <RichText data={post.content} converters={richTextConverters} />}</div>
       </div>
     </>
   )

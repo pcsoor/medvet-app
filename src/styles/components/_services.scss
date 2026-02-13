@@ -202,7 +202,12 @@
 
     .info-block {
       background-color: $primary-blue;
-      width: 100%;
+      max-width: 320px;
+      margin: 0 auto;
+
+      @media (min-width: $breakpoint-lg) {
+        margin: 0 0 0 auto;
+      }
       color: white;
       border-radius: 16px;
       padding: 24px;
@@ -213,14 +218,29 @@
         margin-bottom: 16px;
       }
 
-      p {
-        font-size: 15px;
-        line-height: 1.6;
-        opacity: 0.9;
+      &__hours {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
 
-        & + p {
-          margin-top: 8px;
-        }
+      &__hours-entry {
+        display: flex;
+        flex-direction: column;
+      }
+
+      &__hours-row {
+        display: flex;
+        justify-content: space-between;
+        @include text-body-sm;
+      }
+
+      &__hours-day {
+        opacity: 0.9;
+      }
+
+      &__hours-time {
+        opacity: 0.9;
       }
     }
   }

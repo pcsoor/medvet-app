@@ -1,5 +1,6 @@
 import { DataFromCollectionSlug, getPayload } from "payload"
 
+import { StaggeredCards } from "@/components/animations/StaggeredCards"
 import { SectionHeading } from "@/components/ui/SectionHeading"
 import configPromise from "@payload-config"
 
@@ -58,7 +59,7 @@ export const ListBlock = async ({
       <div className="container">
         {heading && <SectionHeading heading={heading} subheading={subheading} />}
 
-        <div className="lists__cards">
+        <StaggeredCards className="lists__cards">
           {docs.map((doc: DataFromCollectionSlug<"doctors" | "services" | "blog">) => {
             if (collectionToDisplay === "doctors") {
               return <DoctorCard key={doc.id} doc={doc as DataFromCollectionSlug<"doctors">} />
@@ -74,7 +75,7 @@ export const ListBlock = async ({
 
             return null
           })}
-        </div>
+        </StaggeredCards>
       </div>
     </section>
   )

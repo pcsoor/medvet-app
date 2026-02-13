@@ -1,5 +1,6 @@
 "use client"
 
+import { AnimatePresence, motion } from "framer-motion"
 import { usePathname } from "next/navigation"
 import { useState, useCallback, useEffect } from "react"
 
@@ -11,6 +12,40 @@ export type { NavItem }
 type MobileMenuProps = {
   navItems: NavItem[]
   cta?: NavItem | null
+}
+
+const backdropVariants = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1 },
+  exit: { opacity: 0 },
+}
+
+const menuVariants = {
+  hidden: { x: "100%" },
+  visible: {
+    x: 0,
+    transition: { type: "spring" as const, damping: 25, stiffness: 200 },
+  },
+  exit: {
+    x: "100%",
+    transition: { duration: 0.25, ease: "easeIn" as const },
+  },
+}
+
+const navListVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.06, delayChildren: 0.15 },
+  },
+}
+
+const navItemVariants = {
+  hidden: { opacity: 0, x: 30 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.35, ease: [0.25, 0.1, 0.25, 1] as const },
+  },
 }
 
 export const MobileMenu = ({ navItems, cta }: MobileMenuProps) => {
@@ -44,28 +79,50 @@ export const MobileMenu = ({ navItems, cta }: MobileMenuProps) => {
         <span />
       </button>
 
-      <nav
-        className={`header__mobile-menu ${isOpen ? "header__mobile-menu--open" : ""}`}
-        aria-label="Mobile navigation"
-      >
-        <ul>
-          {navItems.map((item) => (
-            <li key={item.id}>
-              <NavLink item={item} onClick={closeMenu}>
-                {item.label}
-              </NavLink>
-            </li>
-          ))}
+      <AnimatePresence>
+        {isOpen && (
+          <>
+            {/* Backdrop overlay */}
+            <motion.div
+              className="header__mobile-backdrop"
+              variants={backdropVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              transition={{ duration: 0.3 }}
+              onClick={closeMenu}
+            />
 
-          {cta && (
-            <li className="mobile-cta">
-              <NavLink item={cta} onClick={closeMenu}>
-                <Button size="lg">{cta.label}</Button>
-              </NavLink>
-            </li>
-          )}
-        </ul>
-      </nav>
+            {/* Slide-in menu panel */}
+            <motion.nav
+              className="header__mobile-menu header__mobile-menu--animated"
+              aria-label="Mobile navigation"
+              variants={menuVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+            >
+              <motion.ul variants={navListVariants} initial="hidden" animate="visible">
+                {navItems.map((item) => (
+                  <motion.li key={item.id} variants={navItemVariants}>
+                    <NavLink item={item} onClick={closeMenu}>
+                      {item.label}
+                    </NavLink>
+                  </motion.li>
+                ))}
+
+                {cta && (
+                  <motion.li className="mobile-cta" variants={navItemVariants}>
+                    <NavLink item={cta} onClick={closeMenu}>
+                      <Button size="lg">{cta.label}</Button>
+                    </NavLink>
+                  </motion.li>
+                )}
+              </motion.ul>
+            </motion.nav>
+          </>
+        )}
+      </AnimatePresence>
     </>
   )
 }

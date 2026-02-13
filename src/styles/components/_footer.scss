@@ -99,7 +99,6 @@ $footer-text-color: #d1d5dc;
 
   &__hours-wrapper:not(:last-child) {
     padding-bottom: 8px;
-    border-bottom: 1px solid rgba($footer-text-color, 0.2);
   }
 
   &__hours-entry {

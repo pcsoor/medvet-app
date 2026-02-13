@@ -14,6 +14,7 @@ export type NavItem = {
 
 type NavLinkProps = {
   item: NavItem
+  className?: string
   onClick?: () => void
   children: React.ReactNode
 }
@@ -74,7 +75,7 @@ function waitForElementAndScroll(id: string): () => void {
   return cleanup
 }
 
-export function NavLink({ item, onClick, children }: NavLinkProps) {
+export function NavLink({ item, className, onClick, children }: NavLinkProps) {
   const router = useRouter()
   const currentPathname = usePathname()
   const pendingScrollRef = useRef<string | null>(null)
@@ -117,6 +118,7 @@ export function NavLink({ item, onClick, children }: NavLinkProps) {
   return (
     <Link
       href={item.href}
+      className={className}
       target={item.newTab ? "_blank" : "_self"}
       rel={item.newTab ? "noopener noreferrer" : undefined}
       onClick={handleClick}

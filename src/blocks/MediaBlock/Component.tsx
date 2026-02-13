@@ -1,6 +1,7 @@
 import { RichText } from "@payloadcms/richtext-lexical/react"
 import React, { FunctionComponent } from "react"
 
+import { richTextConverters } from "@/utilities/richTextConverters"
 import { cn } from "@/utilities/ui"
 
 import { Media } from "../../components/Media"
@@ -59,7 +60,7 @@ export const MediaBlock: FunctionComponent<Props> = (props) => {
             captionClassName,
           )}
         >
-          <RichText data={caption} />
+          <RichText data={caption} converters={richTextConverters} />
         </div>
       )}
     </div>

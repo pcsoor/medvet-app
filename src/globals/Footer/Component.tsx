@@ -2,33 +2,12 @@ import { Mail, MapPin, Phone } from "lucide-react"
 import Link from "next/link"
 import { getPayload } from "payload"
 
-import { mergeBusinessHours, type MergedHoursEntry } from "@/lib/hours"
+import { NavLink, type NavItem } from "@/components/layout/NavLink"
+import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import { getHref } from "@/utilities/formatLink"
 import configPromise from "@payload-config"
 
 import type { BusinessHour, Contact, Footer as FooterType } from "@/payload-types"
-
-const dayTranslations: Record<string, string> = {
-  Monday: "Hétfő",
-  Tuesday: "Kedd",
-  Wednesday: "Szerda",
-  Thursday: "Csütörtök",
-  Friday: "Péntek",
-  Saturday: "Szombat",
-  Sunday: "Vasárnap",
-}
-
-function translateDayRange(days: string): string {
-  // Check if it's a range (contains " - ")
-  if (days.includes(" - ")) {
-    const [start, end] = days.split(" - ")
-    const startTranslated = dayTranslations[start] || start
-    const endTranslated = dayTranslations[end] || end
-    return `${startTranslated} - ${endTranslated}`
-  }
-  // Single day
-  return dayTranslations[days] || days
-}
 
 function MergedHoursRow({ entry }: { entry: MergedHoursEntry }) {
   const dayLabel = translateDayRange(entry.days)
@@ -78,6 +57,19 @@ export async function Footer() {
   const { copyrightText, links } = footerData
   const { companyName, address, phoneNumber, email, googleMapsUrl } = contactData
   const mergedHours = mergeBusinessHours(businessHoursData)
+
+  const navItems: NavItem[] = (links || [])
+    .map((link, index) => {
+      const href = link.linkType === "custom" ? link.url : getHref(link.destination)
+      if (!href) return null
+      return {
+        id: link.id || `footer-nav-${index}`,
+        label: link.label,
+        href,
+        newTab: link.newTab ?? null,
+      }
+    })
+    .filter((item): item is NavItem => item !== null)
 
   const mapsUrl = googleMapsUrl || `https://maps.google.com/?q=${encodeURIComponent(address)}`
 
@@ -135,21 +127,13 @@ export async function Footer() {
           <div className="footer__column">
             <h5 className="footer__title">Linkek</h5>
             <ul className="footer__nav-list">
-              {links?.map((link) => {
-                const href = link.linkType === "custom" ? link.url : getHref(link.destination)
-
-                return (
-                  <li key={link.id}>
-                    <Link
-                      href={href || "#"}
-                      className="footer__link"
-                      {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                )
-              })}
+              {navItems.map((item) => (
+                <li key={item.id}>
+                  <NavLink item={item} className="footer__link">
+                    {item.label}
+                  </NavLink>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
