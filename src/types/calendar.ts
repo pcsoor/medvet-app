@@ -30,6 +30,7 @@ export interface DaySchedule {
   dateString: string // YYYY-MM-DD
   isClosed: boolean
   slots: SlotWithDoctors[]
+  specialLabel?: string
 }
 
 export interface SlotWithDoctors {

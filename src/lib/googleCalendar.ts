@@ -1,11 +1,86 @@
 import { google, calendar_v3 } from "googleapis"
-import { unstable_cache } from "next/cache"
 
 import { ParsedShift } from "@/types/calendar"
 
 const SCOPES = ["https://www.googleapis.com/auth/calendar.readonly"]
+const TIMEZONE = "Europe/Budapest"
+const MAX_RETRIES = 2
+const BASE_DELAY_MS = 500
+const REQUEST_TIMEOUT_MS = 10_000
 
-function formatLocalDate(date: Date): string {
+let calendarClient: ReturnType<typeof google.calendar> | null = null
+let calendarId: string | null = null
+
+function resetCalendarClient() {
+  calendarClient = null
+  calendarId = null
+}
+
+function getCalendarClient() {
+  if (calendarClient && calendarId) {
+    return { calendar: calendarClient, calendarId }
+  }
+
+  const base64EncodedServiceAccount = process.env.GOOGLE_SERVICE_ACCOUNT
+  const envCalendarId = process.env.GOOGLE_CALENDAR_ID
+
+  if (!base64EncodedServiceAccount || !envCalendarId) {
+    throw new Error("Missing Google Calendar Environment Variables")
+  }
+
+  const credentials = JSON.parse(
+    Buffer.from(base64EncodedServiceAccount, "base64").toString("utf-8"),
+  )
+
+  const auth = new google.auth.JWT({
+    email: credentials.client_email,
+    key: credentials.private_key,
+    scopes: SCOPES,
+  })
+
+  calendarClient = google.calendar({ version: "v3", auth })
+  calendarId = envCalendarId
+
+  return { calendar: calendarClient, calendarId }
+}
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`Request timed out after ${ms}ms`)), ms)
+    promise.then(
+      (value) => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (error) => {
+        clearTimeout(timer)
+        reject(error)
+      },
+    )
+  })
+}
+
+async function withRetry<T>(fn: () => Promise<T>): Promise<T> {
+  let lastError: unknown
+  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+    try {
+      return await withTimeout(fn(), REQUEST_TIMEOUT_MS)
+    } catch (error) {
+      lastError = error
+      // Reset the client on auth/network errors so the next attempt gets a fresh connection
+      if (attempt < MAX_RETRIES) {
+        resetCalendarClient()
+        const delay = BASE_DELAY_MS * 2 ** attempt
+        await new Promise((resolve) => setTimeout(resolve, delay))
+      }
+    }
+  }
+  // All retries exhausted — reset client so the next request starts clean
+  resetCalendarClient()
+  throw lastError
+}
+
+export function formatLocalDate(date: Date): string {
   const year = date.getFullYear()
   const month = String(date.getMonth() + 1).padStart(2, "0")
   const day = String(date.getDate()).padStart(2, "0")
@@ -59,80 +134,87 @@ export interface CalendarEvent {
   id: string
   summary: string
   date: string // YYYY-MM-DD format
-  start: Date
-  end: Date
+  startISO: string
+  endISO: string
 }
 
-async function fetchCalendarEventsForWeek(weekOffset: number = 0): Promise<CalendarEvent[]> {
-  const base64EncodedServiceAccount = process.env.GOOGLE_SERVICE_ACCOUNT
-  const calendarId = process.env.GOOGLE_CALENDAR_ID
+async function fetchCalendarEventsByDateRange(
+  timeMin: string,
+  timeMax: string,
+): Promise<CalendarEvent[]> {
+  const { calendar, calendarId } = getCalendarClient()
 
-  if (!base64EncodedServiceAccount || !calendarId) {
-    throw new Error("Missing Google Calendar Environment Variables")
-  }
-
-  const decodedServiceAccount = Buffer.from(base64EncodedServiceAccount, "base64").toString("utf-8")
-  const credentials = JSON.parse(decodedServiceAccount)
-
-  const auth = new google.auth.JWT({
-    email: credentials.client_email,
-    key: credentials.private_key,
-    scopes: SCOPES,
-  })
-
-  const calendar = google.calendar({ version: "v3", auth })
-
-  const { start, end } = getWeekRange(weekOffset)
-
-  try {
-    const response = await calendar.events.list({
-      calendarId: calendarId,
-      timeMin: start.toISOString(),
-      timeMax: end.toISOString(),
+  const response = await withRetry(() =>
+    calendar.events.list({
+      calendarId,
+      timeMin,
+      timeMax,
+      timeZone: TIMEZONE,
       singleEvents: true,
       orderBy: "startTime",
-    })
+    }),
+  )
 
-    const items = response.data.items || []
+  const items = response.data.items || []
 
-    return items.map((item: calendar_v3.Schema$Event) => {
-      let startDate: string
-      if (item.start?.date) {
-        startDate = item.start.date
-      } else if (item.start?.dateTime) {
-        const eventDate = new Date(item.start.dateTime)
-        startDate = formatLocalDate(eventDate)
-      } else {
-        startDate = ""
-      }
+  return items.map((item: calendar_v3.Schema$Event) => {
+    let itemStartDate: string
+    if (item.start?.date) {
+      itemStartDate = item.start.date
+    } else if (item.start?.dateTime) {
+      const eventDate = new Date(item.start.dateTime)
+      itemStartDate = formatLocalDate(eventDate)
+    } else {
+      itemStartDate = ""
+    }
 
-      const eventStart = new Date(item.start?.dateTime || item.start?.date || "")
-      const eventEnd = new Date(item.end?.dateTime || item.end?.date || "")
+    return {
+      id: item.id || "",
+      summary: item.summary || "",
+      date: itemStartDate,
+      startISO: item.start?.dateTime || item.start?.date || "",
+      endISO: item.end?.dateTime || item.end?.date || "",
+    }
+  })
+}
 
-      return {
-        id: item.id || "",
-        summary: item.summary || "",
-        date: startDate,
-        start: eventStart,
-        end: eventEnd,
-      }
-    })
+const CACHE_TTL_MS = 300_000
+const eventCache = new Map<string, { data: CalendarEvent[]; expiresAt: number }>()
+
+function evictExpiredEntries() {
+  const now = Date.now()
+  for (const [key, entry] of eventCache) {
+    if (now >= entry.expiresAt) {
+      eventCache.delete(key)
+    }
+  }
+}
+
+export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<CalendarEvent[]> {
+  const { start, end } = getWeekRange(weekOffset)
+  const cacheKey = `${formatLocalDate(start)}/${formatLocalDate(end)}`
+
+  const cached = eventCache.get(cacheKey)
+  if (cached && Date.now() < cached.expiresAt) {
+    return cached.data
+  }
+
+  evictExpiredEntries()
+
+  const data = await fetchCalendarEventsByDateRange(start.toISOString(), end.toISOString())
+  eventCache.set(cacheKey, { data, expiresAt: Date.now() + CACHE_TTL_MS })
+  return data
+}
+
+export async function getCalendarEvents() {
+  try {
+    const events = await getCalendarEventsForWeek(0)
+    const today = formatLocalDate(new Date())
+    return events.filter((e) => e.date === today)
   } catch (error) {
     console.error("Error fetching Google Calendar events:", error)
     return []
   }
-}
-
-export const getCalendarEventsForWeek = unstable_cache(
-  fetchCalendarEventsForWeek,
-  ["google-calendar-events"],
-  { revalidate: 300 },
-)
-
-export async function getCalendarEvents() {
-  const events = await getCalendarEventsForWeek(0)
-  const today = formatLocalDate(new Date())
-  return events.filter((e) => e.date === today)
 }
 
 export function parseClinicShift(summary: string): ParsedShift | null {

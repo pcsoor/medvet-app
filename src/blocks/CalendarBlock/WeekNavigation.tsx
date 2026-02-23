@@ -1,8 +1,11 @@
 "use client"
 
-import { CalendarCheck, ChevronLeft, ChevronRight } from "lucide-react"
+import { CalendarCheck, ChevronLeft, ChevronRight, Loader2 } from "lucide-react"
 import { useRouter, useSearchParams } from "next/navigation"
-import { useCallback } from "react"
+import { useCallback, useTransition } from "react"
+
+const MIN_WEEK_OFFSET = -4
+const MAX_WEEK_OFFSET = 4
 
 interface WeekNavigationProps {
   weekRange: string
@@ -13,6 +16,7 @@ interface WeekNavigationProps {
 export function WeekNavigation({ weekRange, isCurrentWeek, currentOffset }: WeekNavigationProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
+  const [isPending, startTransition] = useTransition()
 
   const navigateToWeek = useCallback(
     (offset: number) => {
@@ -23,7 +27,9 @@ export function WeekNavigation({ weekRange, isCurrentWeek, currentOffset }: Week
         params.set("week", offset.toString())
       }
       const queryString = params.toString()
-      router.push(queryString ? `?${queryString}` : window.location.pathname, { scroll: false })
+      startTransition(() => {
+        router.push(queryString ? `?${queryString}` : window.location.pathname, { scroll: false })
+      })
     },
     [router, searchParams],
   )
@@ -33,9 +39,10 @@ export function WeekNavigation({ weekRange, isCurrentWeek, currentOffset }: Week
       <button
         className="calendar-nav-button calendar-nav-prev"
         onClick={() => navigateToWeek(currentOffset - 1)}
+        disabled={currentOffset <= MIN_WEEK_OFFSET || isPending}
         aria-label="Előző hét"
       >
-        <ChevronLeft size={16} />
+        {isPending ? <Loader2 size={16} className="calendar-spinner" /> : <ChevronLeft size={16} />}
         <span>Előző hét</span>
       </button>
 
@@ -49,6 +56,7 @@ export function WeekNavigation({ weekRange, isCurrentWeek, currentOffset }: Week
           <button
             className="calendar-today-button"
             onClick={() => navigateToWeek(0)}
+            disabled={isPending}
             aria-label="Ugrás a mai napra"
           >
             <CalendarCheck size={13} />
@@ -60,10 +68,15 @@ export function WeekNavigation({ weekRange, isCurrentWeek, currentOffset }: Week
       <button
         className="calendar-nav-button calendar-nav-next"
         onClick={() => navigateToWeek(currentOffset + 1)}
+        disabled={currentOffset >= MAX_WEEK_OFFSET || isPending}
         aria-label="Következő hét"
       >
         <span>Következő hét</span>
-        <ChevronRight size={16} />
+        {isPending ? (
+          <Loader2 size={16} className="calendar-spinner" />
+        ) : (
+          <ChevronRight size={16} />
+        )}
       </button>
     </div>
   )

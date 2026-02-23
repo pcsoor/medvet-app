@@ -74,5 +74,85 @@ export const BusinessHours: GlobalConfig = {
         },
       ],
     },
+    {
+      name: "specialDays",
+      type: "array",
+      label: "Speciális napok",
+      admin: {
+        description: "Dátum-specifikus nyitvatartás (pl. ünnepnapok, rendkívüli nyitvatartás)",
+      },
+      fields: [
+        {
+          type: "row",
+          fields: [
+            {
+              name: "date",
+              type: "date",
+              label: "Dátum",
+              required: true,
+              admin: {
+                width: "30%",
+                date: {
+                  pickerAppearance: "dayOnly",
+                  displayFormat: "yyyy-MM-dd",
+                },
+              },
+            },
+            {
+              name: "label",
+              type: "text",
+              label: "Megnevezés",
+              admin: {
+                width: "30%",
+                placeholder: "pl. Nemzeti ünnep",
+              },
+            },
+            {
+              name: "closed",
+              type: "checkbox",
+              label: "Zárva",
+              defaultValue: false,
+              admin: { width: "20%" },
+            },
+          ],
+        },
+        {
+          name: "slots",
+          type: "array",
+          label: "Időpontok",
+          admin: {
+            initCollapsed: true,
+            condition: (data, siblingData) => !siblingData.closed,
+          },
+          fields: [
+            {
+              type: "row",
+              fields: [
+                {
+                  name: "openingTime",
+                  label: "Nyitás",
+                  type: "text",
+                  validate: timeValidate,
+                  admin: {
+                    width: "25%",
+                    placeholder: "09:00",
+                  },
+                },
+                {
+                  name: "closingTime",
+                  label: "Zárás",
+                  type: "text",
+                  validate: timeValidate,
+                  admin: {
+                    width: "25%",
+                    placeholder: "12:00",
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
   ],
 }

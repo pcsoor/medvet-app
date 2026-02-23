@@ -23,7 +23,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.625rem 1rem;
+  padding: 0.5rem 1rem;
   background: white;
   border: 1px solid $border-gray;
   border-radius: 50px;
@@ -43,14 +43,32 @@
     justify-self: end;
   }
 
-  &:hover {
+  &:hover:not(:disabled) {
     background: $background-light-gray;
     border-color: $primary-blue;
     color: $primary-blue;
   }
 
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
   svg {
     flex-shrink: 0;
+  }
+}
+
+.calendar-spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -148,6 +166,32 @@
   font-size: 1.125rem;
   font-weight: 700;
   color: $primary-blue;
+  line-height: 1;
+}
+
+.calendar-day-header.is-special {
+  position: relative;
+  background: #eef3f8;
+  border-color: #c4d5e3;
+}
+
+.calendar-special-info {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #c4d5e3;
+  color: $primary-blue;
+  font-size: 0.625rem;
+  font-weight: 700;
+  font-style: italic;
+  font-family: Georgia, "Times New Roman", serif;
+  cursor: help;
   line-height: 1;
 }
 

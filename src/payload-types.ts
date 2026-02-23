@@ -309,6 +309,15 @@ export interface Page {
             blockName?: string | null;
             blockType: 'imageText';
           }
+        | {
+            /**
+             * Google Maps nagyítási szint (1-20)
+             */
+            mapZoom?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactSection';
+          }
       )[]
     | null;
   meta?: {
@@ -748,6 +757,13 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        contactSection?:
+          | T
+          | {
+              mapZoom?: T;
+              id?: T;
+              blockName?: T;
+            };
       };
   meta?:
     | T
@@ -1037,6 +1053,24 @@ export interface BusinessHour {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Dátum-specifikus nyitvatartás (pl. ünnepnapok, rendkívüli nyitvatartás)
+   */
+  specialDays?:
+    | {
+        date: string;
+        label?: string | null;
+        closed?: boolean | null;
+        slots?:
+          | {
+              openingTime?: string | null;
+              closingTime?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1136,6 +1170,21 @@ export interface BusinessHoursSelect<T extends boolean = true> {
     | T
     | {
         day?: T;
+        closed?: T;
+        slots?:
+          | T
+          | {
+              openingTime?: T;
+              closingTime?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  specialDays?:
+    | T
+    | {
+        date?: T;
+        label?: T;
         closed?: T;
         slots?:
           | T

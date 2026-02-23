@@ -3,6 +3,7 @@ import Link from "next/link"
 import { getPayload } from "payload"
 
 import {
+  formatLocalDate,
   getCalendarEventsForWeek,
   parseClinicShift,
   getWeekRange,
@@ -34,21 +35,16 @@ function parseTime(time: string): number {
   return hours
 }
 
-/**
- * Format date as YYYY-MM-DD in local timezone (not UTC)
- */
-function formatLocalDate(date: Date): string {
-  const year = date.getFullYear()
-  const month = String(date.getMonth() + 1).padStart(2, "0")
-  const day = String(date.getDate()).padStart(2, "0")
-  return `${year}-${month}-${day}`
-}
-
 export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
   const payload = await getPayload({ config: configPromise })
 
   const businessHours = await payload.findGlobal({ slug: "business-hours" })
-  const events = await getCalendarEventsForWeek(weekOffset)
+  let events: Awaited<ReturnType<typeof getCalendarEventsForWeek>> = []
+  try {
+    events = await getCalendarEventsForWeek(weekOffset)
+  } catch (error) {
+    console.error("Error fetching Google Calendar events:", error)
+  }
 
   const { docs: doctorProfiles } = await payload.find({
     collection: "doctors",
@@ -66,16 +62,33 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
     date.setDate(weekStart.getDate() + index)
     const dateString = formatLocalDate(date)
 
-    // Find business hours for this day
-    const dayKey = Object.keys(DAY_MAP).find((key) => DAY_MAP[key] === index) || ""
-    const dayHours = businessHours.days?.find((d) => d.day === dayKey)
-    const isClosed = dayHours?.closed ?? true
+    // Check for a special day override first, then fall back to weekday hours
+    const specialDay = businessHours.specialDays?.find((sd) => {
+      if (!sd.date) return false
+      const sdDate = sd.date.slice(0, 10) // normalize to YYYY-MM-DD
+      return sdDate === dateString
+    })
+
+    let isClosed: boolean
+    let specialLabel: string | undefined
+    let slotsSource: Array<{ openingTime?: string | null; closingTime?: string | null; id?: string | null }>
+
+    if (specialDay) {
+      isClosed = specialDay.closed ?? false
+      specialLabel = specialDay.label || undefined
+      slotsSource = specialDay.slots ?? []
+    } else {
+      const dayKey = Object.keys(DAY_MAP).find((key) => DAY_MAP[key] === index) || ""
+      const dayHours = businessHours.days?.find((d) => d.day === dayKey)
+      isClosed = dayHours?.closed ?? true
+      slotsSource = dayHours?.slots ?? []
+    }
 
     // Get slots from business hours
     const slots: SlotWithDoctors[] = []
 
-    if (!isClosed && dayHours?.slots) {
-      for (const slotData of dayHours.slots) {
+    if (!isClosed && slotsSource) {
+      for (const slotData of slotsSource) {
         if (!slotData.openingTime || !slotData.closingTime) continue
 
         const slot: TimeSlot = {
@@ -106,14 +119,17 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
               (p) => p.shortName?.toLowerCase() === parsed.name.toLowerCase(),
             )
 
+            // Only display doctors registered in Payload
+            if (!profile) continue
+
             // Avoid duplicates
             if (!doctorsInSlot.some((d) => d.shortName === parsed.name)) {
               doctorsInSlot.push({
-                name: profile?.fullName || parsed.name,
+                name: profile.fullName || parsed.name,
                 shortName: parsed.name,
-                position: profile?.position || "Állatorvos",
-                fullProfile: profile || null,
-                sortOrder: profile?.sortOrder ?? 999,
+                position: profile.position || "Állatorvos",
+                fullProfile: profile,
+                sortOrder: profile.sortOrder ?? 999,
               })
             }
           }
@@ -132,6 +148,7 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
       dateString,
       isClosed,
       slots,
+      specialLabel,
     }
   })
 
@@ -151,11 +168,16 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
 
       <CalendarGrid dateStrings={dateStrings} slotRows={maxSlots} weekOffset={weekOffset}>
         {days.map((day) => (
-          <div key={day.dateString} className="calendar-day-column">
+          <div key={day.dateString} className="calendar-day-column" data-date={day.dateString}>
             {/* Day header with name and date */}
-            <div className="calendar-day-header">
+            <div className={`calendar-day-header${day.specialLabel ? " is-special" : ""}`}>
               <span className="calendar-day-name">{day.dayName}</span>
               <span className="calendar-day-date">{day.date.getDate()}</span>
+              {day.specialLabel && (
+                <span className="calendar-special-info" title={day.specialLabel}>
+                  i
+                </span>
+              )}
             </div>
 
             {/* Day slots */}
@@ -199,7 +221,7 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
                       )
                     })}
                     {doctors.length === 0 && (
-                      <div className="calendar-no-doctor">Nincs rendelés</div>
+                      <div className="calendar-no-doctor">Még nincs beosztás</div>
                     )}
                   </div>
                 </div>

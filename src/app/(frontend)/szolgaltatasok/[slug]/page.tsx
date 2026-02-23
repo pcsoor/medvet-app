@@ -89,7 +89,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <RenderHero {...service.hero} />
       <div className="service-content bg-light-2">
         <div className="container">
-          <div className="left-col h-[2000px]">
+          <div className="left-col">
             {service.descriptionSection && service.descriptionSection.longDescription && (
               <div className="about-section">
                 <h3 className="section-label">{service.descriptionSection.sectionLabel}</h3>

@@ -21,7 +21,6 @@ export function CalendarGrid({ dateStrings, slotRows, weekOffset, children }: Ca
   const gridRef = useRef<HTMLDivElement>(null)
   const prevOffsetRef = useRef(weekOffset)
 
-  // Slide transition on week change
   useEffect(() => {
     const grid = gridRef.current
     if (!grid) return
@@ -29,61 +28,62 @@ export function CalendarGrid({ dateStrings, slotRows, weekOffset, children }: Ca
     const prevOffset = prevOffsetRef.current
     prevOffsetRef.current = weekOffset
 
-    // Skip animation on initial mount
     if (prevOffset === weekOffset) return
 
     const direction = weekOffset > prevOffset ? 1 : -1
     const slideDistance = direction * 40
 
-    // Start: offset + transparent
     grid.style.transition = "none"
     grid.style.opacity = "0"
     grid.style.transform = `translateX(${slideDistance}px)`
 
-    // Force reflow so the starting state applies before the transition
     grid.getBoundingClientRect()
 
-    // Animate to final position
-    grid.style.transition = "opacity 0.35s ease, transform 0.35s ease"
+    const duration = 350
+    grid.style.transition = `opacity ${duration}ms ease, transform ${duration}ms ease`
     grid.style.opacity = "1"
     grid.style.transform = "translateX(0)"
 
-    const handleEnd = () => {
+    const timer = setTimeout(() => {
       grid.style.transition = ""
       grid.style.opacity = ""
       grid.style.transform = ""
-    }
+    }, duration)
 
-    grid.addEventListener("transitionend", handleEnd, { once: true })
-    return () => grid.removeEventListener("transitionend", handleEnd)
+    return () => clearTimeout(timer)
   }, [weekOffset])
 
-  // Highlight today + scroll to today on mobile
   useEffect(() => {
-    if (!gridRef.current) return
+    const grid = gridRef.current
+    if (!grid) return
 
     const todayString = getLocalTodayString()
-    const todayIndex = dateStrings.indexOf(todayString)
-
-    if (todayIndex === -1) return
-
-    // Apply is-today class to the matching day column's elements
-    const columns = gridRef.current.querySelectorAll(".calendar-day-column")
-    const todayColumn = columns[todayIndex]
+    const todayColumn = grid.querySelector<HTMLElement>(
+      `.calendar-day-column[data-date="${todayString}"]`,
+    )
 
     if (!todayColumn) return
 
+    const marked: Element[] = []
+
     const header = todayColumn.querySelector(".calendar-day-header")
-    if (header) header.classList.add("is-today")
+    if (header) {
+      header.classList.add("is-today")
+      marked.push(header)
+    }
 
     const slotCards = todayColumn.querySelectorAll(".calendar-slot-card")
-    slotCards.forEach((card) => card.classList.add("is-today"))
+    slotCards.forEach((card) => {
+      card.classList.add("is-today")
+      marked.push(card)
+    })
 
-    // Scroll to today's column on mobile (only within the grid container, not the whole page)
-    if (gridRef.current) {
-      const gridLeft = gridRef.current.getBoundingClientRect().left
-      const columnLeft = todayColumn.getBoundingClientRect().left
-      gridRef.current.scrollLeft += columnLeft - gridLeft
+    const gridLeft = grid.getBoundingClientRect().left
+    const columnLeft = todayColumn.getBoundingClientRect().left
+    grid.scrollLeft += columnLeft - gridLeft
+
+    return () => {
+      marked.forEach((el) => el.classList.remove("is-today"))
     }
   }, [dateStrings])
 
