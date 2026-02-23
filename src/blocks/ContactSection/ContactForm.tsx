@@ -1,5 +1,6 @@
 "use client"
 
+import { CheckCircle, Loader2, Mail, MessageSquare, Phone, Send, User } from "lucide-react"
 import { FormEvent, useState } from "react"
 
 import { Button } from "@/components/ui/Button"
@@ -14,7 +15,11 @@ interface FormData {
   message: string
 }
 
-export function ContactForm() {
+interface ContactFormProps {
+  successMessage: string
+}
+
+export function ContactForm({ successMessage }: ContactFormProps) {
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -60,7 +65,8 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div className="contact-form__success">
-        <p>Köszönjük megkeresését! Hamarosan felvesszük Önnel a kapcsolatot.</p>
+        <CheckCircle size={28} className="contact-form__success-icon" />
+        <p>{successMessage}</p>
       </div>
     )
   }
@@ -72,30 +78,38 @@ export function ContactForm() {
           <label htmlFor="contact-name" className="contact-form__label">
             Név <span className="contact-form__required">*</span>
           </label>
-          <input
-            id="contact-name"
-            name="name"
-            type="text"
-            required
-            value={formData.name}
-            onChange={handleChange}
-            className="contact-form__input"
-          />
+          <div className="contact-form__input-wrapper">
+            <User size={16} className="contact-form__input-icon" />
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              placeholder="Teljes név"
+              value={formData.name}
+              onChange={handleChange}
+              className="contact-form__input contact-form__input--with-icon"
+            />
+          </div>
         </div>
 
         <div className="contact-form__field">
           <label htmlFor="contact-email" className="contact-form__label">
             Email <span className="contact-form__required">*</span>
           </label>
-          <input
-            id="contact-email"
-            name="email"
-            type="email"
-            required
-            value={formData.email}
-            onChange={handleChange}
-            className="contact-form__input"
-          />
+          <div className="contact-form__input-wrapper">
+            <Mail size={16} className="contact-form__input-icon" />
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              required
+              placeholder="pelda@email.hu"
+              value={formData.email}
+              onChange={handleChange}
+              className="contact-form__input contact-form__input--with-icon"
+            />
+          </div>
         </div>
       </div>
 
@@ -104,29 +118,37 @@ export function ContactForm() {
           <label htmlFor="contact-phone" className="contact-form__label">
             Telefonszám
           </label>
-          <input
-            id="contact-phone"
-            name="phone"
-            type="tel"
-            value={formData.phone}
-            onChange={handleChange}
-            className="contact-form__input"
-          />
+          <div className="contact-form__input-wrapper">
+            <Phone size={16} className="contact-form__input-icon" />
+            <input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              placeholder="+36 30 123 4567"
+              value={formData.phone}
+              onChange={handleChange}
+              className="contact-form__input contact-form__input--with-icon"
+            />
+          </div>
         </div>
 
         <div className="contact-form__field">
           <label htmlFor="contact-subject" className="contact-form__label">
             Tárgy <span className="contact-form__required">*</span>
           </label>
-          <input
-            id="contact-subject"
-            name="subject"
-            type="text"
-            required
-            value={formData.subject}
-            onChange={handleChange}
-            className="contact-form__input"
-          />
+          <div className="contact-form__input-wrapper">
+            <MessageSquare size={16} className="contact-form__input-icon" />
+            <input
+              id="contact-subject"
+              name="subject"
+              type="text"
+              required
+              placeholder="Miben segíthetünk?"
+              value={formData.subject}
+              onChange={handleChange}
+              className="contact-form__input contact-form__input--with-icon"
+            />
+          </div>
         </div>
       </div>
 
@@ -139,6 +161,7 @@ export function ContactForm() {
           name="message"
           required
           rows={5}
+          placeholder="Írja le kérdését vagy üzenetét..."
           value={formData.message}
           onChange={handleChange}
           className="contact-form__input contact-form__textarea"
@@ -147,7 +170,18 @@ export function ContactForm() {
 
       {status === "error" && <p className="contact-form__error">{errorMessage}</p>}
 
-      <Button type="submit" disabled={status === "submitting"} size="lg">
+      <Button
+        type="submit"
+        disabled={status === "submitting"}
+        size="lg"
+        iconRight={
+          status === "submitting" ? (
+            <Loader2 size={18} className="contact-form__spinner" />
+          ) : (
+            <Send size={16} />
+          )
+        }
+      >
         {status === "submitting" ? "Küldés..." : "Üzenet küldése"}
       </Button>
     </form>

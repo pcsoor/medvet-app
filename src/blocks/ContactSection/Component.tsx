@@ -5,9 +5,9 @@ import { getPayload } from "payload"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import configPromise from "@payload-config"
 
-import { ContactForm } from "./ContactForm"
-
 import type { BusinessHour, Contact } from "@/payload-types"
+
+import { ContactForm } from "./ContactForm"
 
 interface ContactSectionProps {
   mapZoom?: number | null
@@ -57,7 +57,20 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
     payload.findGlobal({ slug: "business-hours", depth: 1 }) as Promise<BusinessHour>,
   ])
 
-  const { companyName, address, phoneNumber, email, googleMapsUrl } = contactData
+  const {
+    companyName,
+    address,
+    phoneNumber,
+    email,
+    googleMapsUrl,
+    formHeading,
+    formSuccessMessage,
+    addressTitle,
+    phoneTitle,
+    hoursTitle,
+    emailTitle,
+    emailNote,
+  } = contactData
   const mergedHours = mergeBusinessHours(businessHoursData)
   const mapsUrl = googleMapsUrl || `https://maps.google.com/?q=${encodeURIComponent(address)}`
   const zoom = mapZoom ?? 15
@@ -70,75 +83,73 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
         <div className="contact-grid">
           {/* Left column: Contact form */}
           <div className="contact-grid__form">
-            <h2 className="contact-grid__heading">Írjon nekünk</h2>
-            <ContactForm />
+            <h2 className="contact-grid__heading">{formHeading ?? "Írjon nekünk"}</h2>
+            <ContactForm successMessage={formSuccessMessage ?? "Köszönjük megkeresését! Hamarosan felvesszük Önnel a kapcsolatot."} />
           </div>
 
           {/* Right column: Contact info */}
           <div className="contact-grid__info">
             <div className="contact-info">
-              <h3 className="contact-info__heading">Elérhetőségek</h3>
+              <div className="contact-info__card">
+                <div className="contact-info__icon-circle">
+                  <MapPin size={20} />
+                </div>
+                <div>
+                  <h3 className="contact-info__title">{addressTitle ?? "Keresse fel rendelőnket"}</h3>
+                  <Link
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-info__value contact-info__link"
+                  >
+                    {address}
+                  </Link>
+                </div>
+              </div>
 
-              <ul className="contact-info__list">
-                <li className="contact-info__item">
-                  <Phone size={18} className="contact-info__icon" />
-                  <div>
-                    <span className="contact-info__label">Telefon</span>
-                    <Link
-                      href={`tel:${phoneNumber}`}
-                      className="contact-info__value contact-info__link"
-                    >
-                      {phoneNumber}
-                    </Link>
-                  </div>
-                </li>
+              <div className="contact-info__card">
+                <div className="contact-info__icon-circle">
+                  <Phone size={20} />
+                </div>
+                <div>
+                  <h3 className="contact-info__title">{phoneTitle ?? "Hívjon bennünket"}</h3>
+                  <Link href={`tel:${phoneNumber}`} className="contact-info__value contact-info__link">
+                    {phoneNumber}
+                  </Link>
+                </div>
+              </div>
 
-                <li className="contact-info__item">
-                  <Mail size={18} className="contact-info__icon" />
-                  <div>
-                    <span className="contact-info__label">Email</span>
-                    <Link
-                      href={`mailto:${email}`}
-                      className="contact-info__value contact-info__link"
-                    >
-                      {email}
-                    </Link>
+              <div className="contact-info__card">
+                <div className="contact-info__icon-circle">
+                  <Clock size={20} />
+                </div>
+                <div>
+                  <h3 className="contact-info__title">{hoursTitle ?? "Nyitvatartás"}</h3>
+                  <div className="contact-info__hours">
+                    {mergedHours.map((entry, index) => (
+                      <HoursRow key={index} entry={entry} />
+                    ))}
                   </div>
-                </li>
+                </div>
+              </div>
 
-                <li className="contact-info__item">
-                  <MapPin size={18} className="contact-info__icon" />
-                  <div>
-                    <span className="contact-info__label">Cím</span>
-                    <Link
-                      href={mapsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="contact-info__value contact-info__link"
-                    >
-                      {address}
-                    </Link>
-                  </div>
-                </li>
-
-                <li className="contact-info__item">
-                  <Clock size={18} className="contact-info__icon" />
-                  <div>
-                    <span className="contact-info__label">Nyitvatartás</span>
-                    <div className="contact-info__hours">
-                      {mergedHours.map((entry, index) => (
-                        <HoursRow key={index} entry={entry} />
-                      ))}
-                    </div>
-                  </div>
-                </li>
-              </ul>
+              <div className="contact-info__card">
+                <div className="contact-info__icon-circle">
+                  <Mail size={20} />
+                </div>
+                <div>
+                  <h3 className="contact-info__title">{emailTitle ?? "Írjon e-mailt"}</h3>
+                  <Link href={`mailto:${email}`} className="contact-info__value contact-info__link">
+                    {email}
+                  </Link>
+                  <p className="contact-info__note">{emailNote ?? "1-2 munkanapon belül válaszolunk Önnek"}</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Full-width Google Maps */}
       <div className="contact-map">
         <iframe
           src={embedUrl}

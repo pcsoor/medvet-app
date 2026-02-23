@@ -37,10 +37,10 @@ export async function POST(request: Request) {
     }
 
     await getResendClient().emails.send({
-      from: `Kapcsolat <${process.env.RESEND_FROM_EMAIL || "onboarding@resend.dev"}>`,
+      from: `${process.env.RESEND_FROM_EMAIL || "noreply@medvet.hu"}`,
       to: contactEmail,
       replyTo: email,
-      subject: `[Kapcsolat] ${subject}`,
+      subject: `${subject}`,
       html: `
         <h2>Új üzenet a weboldalról</h2>
         <p><strong>Név:</strong> ${name}</p>
