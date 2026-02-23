@@ -5,9 +5,9 @@ import { getPayload } from "payload"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import configPromise from "@payload-config"
 
-import type { BusinessHour, Contact } from "@/payload-types"
-
 import { ContactForm } from "./ContactForm"
+
+import type { BusinessHour, Contact } from "@/payload-types"
 
 interface ContactSectionProps {
   mapZoom?: number | null
@@ -84,7 +84,10 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                   <Phone size={18} className="contact-info__icon" />
                   <div>
                     <span className="contact-info__label">Telefon</span>
-                    <Link href={`tel:${phoneNumber}`} className="contact-info__value contact-info__link">
+                    <Link
+                      href={`tel:${phoneNumber}`}
+                      className="contact-info__value contact-info__link"
+                    >
                       {phoneNumber}
                     </Link>
                   </div>
@@ -94,7 +97,10 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                   <Mail size={18} className="contact-info__icon" />
                   <div>
                     <span className="contact-info__label">Email</span>
-                    <Link href={`mailto:${email}`} className="contact-info__value contact-info__link">
+                    <Link
+                      href={`mailto:${email}`}
+                      className="contact-info__value contact-info__link"
+                    >
                       {email}
                     </Link>
                   </div>

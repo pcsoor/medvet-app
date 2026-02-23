@@ -71,7 +71,11 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
 
     let isClosed: boolean
     let specialLabel: string | undefined
-    let slotsSource: Array<{ openingTime?: string | null; closingTime?: string | null; id?: string | null }>
+    let slotsSource: Array<{
+      openingTime?: string | null
+      closingTime?: string | null
+      id?: string | null
+    }>
 
     if (specialDay) {
       isClosed = specialDay.closed ?? false

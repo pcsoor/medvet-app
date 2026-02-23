@@ -41,7 +41,12 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
               // Pass weekOffset to calendar blocks
               const extraProps =
                 blockType === "calendar"
-                  ? { weekOffset: Math.max(-4, Math.min(4, parseInt(searchParams?.week || "0", 10) || 0)) }
+                  ? {
+                      weekOffset: Math.max(
+                        -4,
+                        Math.min(4, parseInt(searchParams?.week || "0", 10) || 0),
+                      ),
+                    }
                   : {}
 
               return (
