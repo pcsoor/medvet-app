@@ -5,9 +5,9 @@ import { getPayload } from "payload"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import configPromise from "@payload-config"
 
-import type { BusinessHour, Contact } from "@/payload-types"
-
 import { ContactForm } from "./ContactForm"
+
+import type { BusinessHour, Contact } from "@/payload-types"
 
 interface ContactSectionProps {
   mapZoom?: number | null
@@ -84,7 +84,12 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
           {/* Left column: Contact form */}
           <div className="contact-grid__form">
             <h2 className="contact-grid__heading">{formHeading ?? "Írjon nekünk"}</h2>
-            <ContactForm successMessage={formSuccessMessage ?? "Köszönjük megkeresését! Hamarosan felvesszük Önnel a kapcsolatot."} />
+            <ContactForm
+              successMessage={
+                formSuccessMessage ??
+                "Köszönjük megkeresését! Hamarosan felvesszük Önnel a kapcsolatot."
+              }
+            />
           </div>
 
           {/* Right column: Contact info */}
@@ -95,7 +100,9 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                   <MapPin size={20} />
                 </div>
                 <div>
-                  <h3 className="contact-info__title">{addressTitle ?? "Keresse fel rendelőnket"}</h3>
+                  <h3 className="contact-info__title">
+                    {addressTitle ?? "Keresse fel rendelőnket"}
+                  </h3>
                   <Link
                     href={mapsUrl}
                     target="_blank"
@@ -113,7 +120,10 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                 </div>
                 <div>
                   <h3 className="contact-info__title">{phoneTitle ?? "Hívjon bennünket"}</h3>
-                  <Link href={`tel:${phoneNumber}`} className="contact-info__value contact-info__link">
+                  <Link
+                    href={`tel:${phoneNumber}`}
+                    className="contact-info__value contact-info__link"
+                  >
                     {phoneNumber}
                   </Link>
                 </div>
@@ -142,7 +152,9 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                   <Link href={`mailto:${email}`} className="contact-info__value contact-info__link">
                     {email}
                   </Link>
-                  <p className="contact-info__note">{emailNote ?? "1-2 munkanapon belül válaszolunk Önnek"}</p>
+                  <p className="contact-info__note">
+                    {emailNote ?? "1-2 munkanapon belül válaszolunk Önnek"}
+                  </p>
                 </div>
               </div>
             </div>
