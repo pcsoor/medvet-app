@@ -165,7 +165,7 @@
     .left-col {
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: 48px;
       flex: 2;
       min-width: 0;
     }
@@ -197,51 +197,16 @@
     .about-section {
       &__content {
         color: $body-gray;
+        line-height: 1.7;
       }
     }
+  }
 
-    .info-block {
-      background-color: $primary-blue;
-      max-width: 320px;
-      margin: 0 auto;
-
-      @media (min-width: $breakpoint-lg) {
-        margin: 0 0 0 auto;
-      }
-      color: white;
-      border-radius: 16px;
-      padding: 24px;
-
-      h3 {
-        font-size: 18px;
-        font-weight: 600;
-        margin-bottom: 16px;
-      }
-
-      &__hours {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
-
-      &__hours-entry {
-        display: flex;
-        flex-direction: column;
-      }
-
-      &__hours-row {
-        display: flex;
-        justify-content: space-between;
-        @include text-body-sm;
-      }
-
-      &__hours-day {
-        opacity: 0.9;
-      }
-
-      &__hours-time {
-        opacity: 0.9;
-      }
-    }
+  &__heading {
+    @include text-h4;
+    color: $primary-blue;
+    margin: 0 0 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 }

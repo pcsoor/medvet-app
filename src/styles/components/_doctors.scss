@@ -1,6 +1,8 @@
 @use "../base/variables" as *;
 @use "../base/typography" as *;
 
+// ─── Doctor Card (list view) ────────────────────────────────────────────────
+
 .doctors-card {
   display: flex;
   flex-direction: column;
@@ -75,16 +77,22 @@
   }
 }
 
-.container {
-  max-width: $container-max-width;
-  margin: 0 auto;
-  padding: 0 $container-padding;
+// ─── Doctor Profile Page ────────────────────────────────────────────────────
 
-  @media (min-width: $breakpoint-2xl) {
-    padding: 0;
+.doctor-profile {
+  &__container {
+    max-width: $container-max-width;
+    margin: 0 auto;
+    padding: 0 $container-padding;
+
+    @media (min-width: $breakpoint-2xl) {
+      padding: 0;
+    }
   }
 
-  .header-section {
+  // ── Header: photo + name + availability ───────────────────────────
+
+  &__header {
     display: flex;
     flex-direction: column;
     gap: 32px;
@@ -95,47 +103,204 @@
       align-items: flex-start;
       gap: 48px;
     }
+  }
 
-    &__image {
-      position: relative;
+  &__image {
+    position: relative;
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 3 / 4;
+    border-radius: 16px;
+    overflow: hidden;
+    flex-shrink: 0;
+
+    @media (min-width: $breakpoint-lg) {
+      max-width: 350px;
+    }
+
+    picture {
+      display: block;
       width: 100%;
-      max-width: 300px;
-      aspect-ratio: 3 / 4;
+      height: 100%;
+    }
+
+    img {
+      object-fit: cover;
+    }
+  }
+
+  &__header-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__name {
+    @include text-h2;
+    color: $primary-blue;
+    margin: 0 0 8px;
+  }
+
+  &__position {
+    @include text-body-lg;
+    color: $primary-gold;
+    margin: 0 0 28px;
+    text-transform: capitalize;
+  }
+
+  // ── Weekly availability table ─────────────────────────────────────
+
+  &__availability {
+    margin-top: 4px;
+  }
+
+  &__availability-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: $body-light-gray;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+
+    svg {
+      opacity: 0.7;
+    }
+  }
+
+  &__availability-grid {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__availability-day {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 6px 0 6px 12px;
+    position: relative;
+
+    &.is-today::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      background: $primary-gold;
+      border-radius: 50%;
+    }
+  }
+
+  &__availability-day-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: $primary-blue;
+    width: 90px;
+    flex-shrink: 0;
+  }
+
+  &__availability-times {
+    display: flex;
+    flex-direction: column;
+
+    span {
+      font-size: 14px;
+      color: $body-light-gray;
+    }
+  }
+
+  &__availability-closed {
+    font-size: 14px;
+    color: $body-light-gray;
+    font-style: italic;
+  }
+
+  // ── Content area (two columns) ────────────────────────────────────
+
+  &__content-wrapper {
+    padding: 64px 0;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    @media (min-width: $breakpoint-lg) {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+  }
+
+  &__main {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    flex: 2;
+    min-width: 0;
+  }
+
+  &__sidebar {
+    flex: 1;
+    min-width: 280px;
+
+    @media (min-width: $breakpoint-lg) {
+      position: sticky;
+      top: 100px;
+    }
+  }
+
+  &__heading {
+    @include text-h4;
+    color: $primary-blue;
+    margin: 0 0 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  &__section {
+    .section-card {
+      background: #fff;
+      padding: 24px;
+      border: 1px solid $border-gray;
       border-radius: 16px;
-      overflow: hidden;
-      flex-shrink: 0;
-
-      @media (min-width: $breakpoint-lg) {
-        max-width: 350px;
-      }
-
-      picture {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-
-      img {
-        object-fit: cover;
-      }
     }
+  }
 
-    &__content {
-      flex: 1;
-    }
+  &__text {
+    color: $body-gray;
+    line-height: 1.7;
+    margin: 0;
+  }
 
-    &__title {
-      @include text-h2;
-      color: $primary-blue;
-      margin: 0 0 8px;
-    }
+  // ── Qualifications grid ───────────────────────────────────────────
 
-    &__subtitle {
-      @include text-body-lg;
-      color: $primary-gold;
-      margin: 0;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+  &__qualifications {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+
+    @media (min-width: $breakpoint-md) {
+      grid-template-columns: 1fr 1fr;
     }
+  }
+
+  &__qualification {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: $body-gray;
+  }
+
+  &__qualification-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: $primary-gold;
+    flex-shrink: 0;
   }
 }

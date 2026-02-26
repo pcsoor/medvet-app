@@ -120,6 +120,7 @@ $line-height-normal: 1.5;
   font-size: $font-size-base;
   font-weight: $font-weight-regular;
   line-height: $line-height-normal;
+  letter-spacing: .025rem;
 }
 
 @mixin text-section-label {

@@ -1,0 +1,91 @@
+@use "../base/variables" as *;
+@use "../base/typography" as *;
+
+.bh-card {
+  background-color: $primary-blue;
+  max-width: 320px;
+  margin: 0 auto;
+  border-radius: 16px;
+  padding: 28px 24px;
+  color: white;
+
+  @media (min-width: $breakpoint-lg) {
+    margin: 0 0 0 auto;
+  }
+
+  &__title {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 20px;
+  }
+
+  &__contact {
+    margin-bottom: 20px;
+  }
+
+  &__contact-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+
+    svg {
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+  }
+
+  &__contact-label {
+    font-weight: 600;
+    opacity: 0.9;
+  }
+
+  &__contact-value {
+    color: white;
+    text-decoration: none;
+    opacity: 0.9;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__hours-section {
+    &--bordered {
+      border-top: 1px solid rgba(white, 0.15);
+      padding-top: 20px;
+    }
+  }
+
+  &__hours-title {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  &__hours {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__hours-entry {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__hours-row {
+    display: flex;
+    justify-content: space-between;
+    @include text-body-sm;
+  }
+
+  &__hours-day {
+    opacity: 0.9;
+  }
+
+  &__hours-time {
+    opacity: 0.9;
+  }
+}

@@ -1,6 +1,10 @@
 @use "./variables" as *;
 @use "./typography" as *;
 
+html {
+  scroll-behavior: smooth;
+}
+
 *,
 *::before,
 *::after {
@@ -53,6 +57,16 @@ h4 {
 
 h5 {
   @include text-h5;
+}
+
+.container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: 0 $container-padding;
+
+  @media (min-width: $breakpoint-2xl) {
+    padding: 0;
+  }
 }
 
 .bg-light-1 {

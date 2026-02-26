@@ -3,7 +3,11 @@
 
 .processs {
   &__title {
-    @include text-section-label;
+    @include text-h4;
+    color: $primary-blue;
+    margin: 0 0 16px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   &__list {
