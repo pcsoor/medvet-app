@@ -79,7 +79,9 @@ export async function BusinessHoursCard({
         </div>
       )}
 
-      <div className={`bh-card__hours-section${showPhone ? " bh-card__hours-section--bordered" : ""}`}>
+      <div
+        className={`bh-card__hours-section${showPhone ? " bh-card__hours-section--bordered" : ""}`}
+      >
         {showPhone && <span className="bh-card__hours-title">Nyitvatartás:</span>}
         <div className="bh-card__hours">
           {mergedHours.map((entry, index) => (

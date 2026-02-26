@@ -87,9 +87,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
 
   if (!doctor) return notFound()
 
-  const availability = doctor.shortName
-    ? await getDoctorWeeklyAvailability(doctor.shortName)
-    : []
+  const availability = doctor.shortName ? await getDoctorWeeklyAvailability(doctor.shortName) : []
 
   return (
     <>
@@ -117,9 +115,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                         key={day.dateString}
                         className={`doctor-profile__availability-day${day.isToday ? " is-today" : ""}`}
                       >
-                        <span className="doctor-profile__availability-day-name">
-                          {day.dayName}
-                        </span>
+                        <span className="doctor-profile__availability-day-name">{day.dayName}</span>
                         {day.shifts.length > 0 ? (
                           <div className="doctor-profile__availability-times">
                             {day.shifts.map((shift) => (
