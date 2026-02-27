@@ -1,8 +1,12 @@
 @use "../base/variables" as *;
 
 .image-text {
-  padding: 60px 0;
+  padding: $section-spacing 0;
   width: 100%;
+
+  &--gray {
+    background-color: $background-light-gray;
+  }
 
   &__inner {
     display: flex;
@@ -11,7 +15,7 @@
     align-items: center;
     max-width: $container-max-width;
     margin: 0 auto;
-    padding: 0 $container-padding;
+    padding: 0 var(--container-padding);
 
     @media (min-width: $breakpoint-lg) {
       flex-direction: row;

@@ -19,7 +19,7 @@
     justify-content: space-between;
     align-items: center;
     margin: 0 auto;
-    padding: 4px $container-padding;
+    padding: 4px var(--container-padding);
 
     @media (min-width: $breakpoint-2xl) {
       padding: 4px 0;

@@ -22,7 +22,7 @@
   &__image {
     position: relative;
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 3 / 4;
     overflow: hidden;
     border-radius: 12px;
     background-color: $background-light-gray;
@@ -35,6 +35,7 @@
 
     img {
       object-fit: cover;
+      object-position: top;
       transition: transform 0.7s ease;
     }
   }
@@ -83,7 +84,7 @@
   &__container {
     max-width: $container-max-width;
     margin: 0 auto;
-    padding: 0 $container-padding;
+    padding: 0 var(--container-padding);
 
     @media (min-width: $breakpoint-2xl) {
       padding: 0;
@@ -96,7 +97,7 @@
     display: flex;
     flex-direction: column;
     gap: 32px;
-    padding: 48px 0;
+    padding: $section-spacing-sm 0;
 
     @media (min-width: $breakpoint-lg) {
       flex-direction: row;
@@ -185,7 +186,7 @@
       content: "";
       position: absolute;
       left: 0;
-      top: 50%;
+      top: 17px;
       transform: translateY(-50%);
       width: 6px;
       height: 6px;
@@ -221,7 +222,7 @@
   // ── Content area (two columns) ────────────────────────────────────
 
   &__content-wrapper {
-    padding: 64px 0;
+    padding: $section-spacing 0;
   }
 
   &__content {
@@ -238,7 +239,7 @@
   &__main {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: 48px;
     flex: 2;
     min-width: 0;
   }

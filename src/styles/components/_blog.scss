@@ -97,7 +97,7 @@
   .container {
     max-width: $container-max-width;
     margin: 0 auto;
-    padding: 0 $container-padding;
+    padding: 0 var(--container-padding);
 
     @media (min-width: $breakpoint-2xl) {
       padding: 0;

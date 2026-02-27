@@ -18,11 +18,11 @@
     justify-content: space-between;
     align-items: center;
     margin: 0 auto;
-    padding: 12px $container-padding;
+    padding: 12px var(--container-padding);
     transition: padding 0.15s ease;
 
     @media (min-width: $breakpoint-lg) {
-      padding: 8px $container-padding;
+      padding: 8px var(--container-padding);
     }
 
     @media (min-width: $breakpoint-2xl) {
@@ -31,7 +31,7 @@
 
     // Shrink when scrolled
     .sticky-header-wrapper--stuck & {
-      padding: 8px $container-padding !important;
+      padding: 8px var(--container-padding) !important;
 
       @media (min-width: $breakpoint-xl) {
         padding: 0 4px !important;

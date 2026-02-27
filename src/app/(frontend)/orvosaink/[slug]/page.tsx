@@ -107,7 +107,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                 <div className="doctor-profile__availability">
                   <div className="doctor-profile__availability-label">
                     <Clock size={14} />
-                    <span>Heti időpontok</span>
+                    <span>E heti időpontok</span>
                   </div>
                   <div className="doctor-profile__availability-grid">
                     {availability.map((day) => (

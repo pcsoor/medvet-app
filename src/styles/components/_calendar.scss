@@ -3,7 +3,7 @@
 .calendar-section {
   max-width: $container-max-width;
   margin: 0 auto;
-  padding: 2rem $container-padding 3rem;
+  padding: 2rem var(--container-padding) 3rem;
 
   @media (min-width: $breakpoint-2xl) {
     padding: 2rem 0 3rem;
@@ -348,7 +348,7 @@
   }
 
   .calendar-slot-card {
-    padding: 0.75rem;
+    padding: 0.5rem;
   }
 }
 
@@ -394,7 +394,7 @@
 // Tablet screens (640px - 768px): Show 2-3 days
 @media (max-width: $breakpoint-md) {
   .calendar-section {
-    padding: 1.5rem $container-padding 2rem;
+    padding: 1.5rem var(--container-padding) 2rem;
   }
 
   .calendar-week-indicator {
@@ -419,7 +419,7 @@
   }
 
   .calendar-slot-card {
-    padding: 0.75rem;
+    padding: 0.5rem;
   }
 }
 

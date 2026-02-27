@@ -42,12 +42,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: $primary-blue;
-    color: white;
+    background: rgba($primary-blue, 0.05);
+    color: $primary-blue;
     border-radius: 10px;
     font-family: $font-primary;
     font-size: $font-size-sm;
-    font-weight: $font-weight-medium;
+    font-weight: $font-weight-semibold;
     flex-shrink: 0;
   }
 

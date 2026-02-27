@@ -2,13 +2,13 @@
 @use "../base/typography" as *;
 
 .page-header {
-  padding: 3rem 0 2rem;
+  padding: $section-spacing-sm 0 2rem;
   background-color: white;
 
   .container {
     max-width: $container-max-width;
     margin: 0 auto;
-    padding: 0 $container-padding;
+    padding: 0 var(--container-padding);
 
     @media (min-width: $breakpoint-2xl) {
       padding: 0;

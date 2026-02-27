@@ -3,11 +3,16 @@
 
 .bh-card {
   background-color: $primary-blue;
-  max-width: 320px;
+  width: 100%;
+  max-width: 380px;
   margin: 0 auto;
   border-radius: 16px;
   padding: 28px 24px;
   color: white;
+
+  @media (max-width: $breakpoint-md) {
+    max-width: none;
+  }
 
   @media (min-width: $breakpoint-lg) {
     margin: 0 0 0 auto;

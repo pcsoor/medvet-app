@@ -8,7 +8,7 @@
 .contact-section__inner {
   max-width: $container-max-width;
   margin: 0 auto;
-  padding: 3rem $container-padding;
+  padding: 3rem var(--container-padding);
 
   @media (min-width: $breakpoint-2xl) {
     padding: 3rem 0;
@@ -19,11 +19,10 @@
 .contact-grid {
   display: grid;
   grid-template-columns: 3fr 2fr;
-  gap: 3rem;
+  gap: 3.5rem;
 
   @media (max-width: $breakpoint-lg) {
     grid-template-columns: 1fr;
-    gap: 2.5rem;
   }
 }
 

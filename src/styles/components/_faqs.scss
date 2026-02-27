@@ -18,8 +18,8 @@
 
   &__item {
     background: white;
-    border: 1px solid rgba($border-gray, 0.8);
-    border-radius: 12px;
+    border: 1px solid $border-gray;
+    border-radius: 16px;
     overflow: hidden;
     transition:
       border-color 0.25s ease,
