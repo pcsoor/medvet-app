@@ -12,7 +12,12 @@ type ImageTextBlockProps = Extract<
   blockIndex?: number
 }
 
-export function ImageTextBlock({ orientation, image, richText, blockIndex = 0 }: ImageTextBlockProps) {
+export function ImageTextBlock({
+  orientation,
+  image,
+  richText,
+  blockIndex = 0,
+}: ImageTextBlockProps) {
   const imageOnLeft = orientation === "imageLeft"
   const isOdd = blockIndex % 2 === 1
 
