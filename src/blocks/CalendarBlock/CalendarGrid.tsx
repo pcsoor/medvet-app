@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 interface CalendarGridProps {
   dateStrings: string[]
@@ -20,6 +20,28 @@ function getLocalTodayString(): string {
 export function CalendarGrid({ dateStrings, slotRows, weekOffset, children }: CalendarGridProps) {
   const gridRef = useRef<HTMLDivElement>(null)
   const prevOffsetRef = useRef(weekOffset)
+  const [activeDay, setActiveDay] = useState(0)
+
+  const updateActiveDay = useCallback(() => {
+    const grid = gridRef.current
+    if (!grid) return
+
+    const scrollLeft = grid.scrollLeft
+    const scrollWidth = grid.scrollWidth - grid.clientWidth
+
+    if (scrollWidth <= 0) return
+
+    const index = Math.round((scrollLeft / scrollWidth) * (dateStrings.length - 1))
+    setActiveDay(Math.max(0, Math.min(dateStrings.length - 1, index)))
+  }, [dateStrings.length])
+
+  useEffect(() => {
+    const grid = gridRef.current
+    if (!grid) return
+
+    grid.addEventListener("scroll", updateActiveDay, { passive: true })
+    return () => grid.removeEventListener("scroll", updateActiveDay)
+  }, [updateActiveDay])
 
   useEffect(() => {
     const grid = gridRef.current
@@ -88,12 +110,19 @@ export function CalendarGrid({ dateStrings, slotRows, weekOffset, children }: Ca
   }, [dateStrings])
 
   return (
-    <div
-      ref={gridRef}
-      className="calendar-grid"
-      style={{ "--slot-rows": slotRows } as React.CSSProperties}
-    >
-      {children}
-    </div>
+    <>
+      <div
+        ref={gridRef}
+        className="calendar-grid"
+        style={{ "--slot-rows": slotRows } as React.CSSProperties}
+      >
+        {children}
+      </div>
+      <div className="calendar-dots" aria-hidden="true">
+        {dateStrings.map((date, i) => (
+          <span key={date} className={`calendar-dot${i === activeDay ? " is-active" : ""}`} />
+        ))}
+      </div>
+    </>
   )
 }

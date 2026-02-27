@@ -448,9 +448,11 @@
   }
 
   .calendar-grid {
-    grid-template-columns: repeat(7, calc(100% - 0.5rem));
+    grid-template-columns: repeat(7, 100%);
     gap: 0.75rem;
-    scroll-padding-left: 0;
+    align-items: center;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
   }
 
   .calendar-day-column {
@@ -490,5 +492,29 @@
 
   .calendar-doctor-position {
     font-size: 0.8125rem;
+  }
+}
+
+.calendar-dots {
+  display: none;
+
+  @media (max-width: $breakpoint-sm) {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 1rem;
+  }
+}
+
+.calendar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: $border-gray;
+  transition: all 0.25s ease;
+
+  &.is-active {
+    background: $primary-gold;
+    transform: scale(1.3);
   }
 }
