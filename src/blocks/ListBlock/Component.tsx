@@ -8,7 +8,7 @@ import { BlogCard } from "./BlogCard"
 import { DoctorCard } from "./DoctorCard"
 import { ServiceCard } from "./ServiceCard"
 
-import type { Page } from "@/payload-types"
+import type { Page, SiteLabel } from "@/payload-types"
 
 type ListBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockType: "list" }> & {
   blockIndex?: number
@@ -21,6 +21,8 @@ export const ListBlock = async ({
   blockIndex = 0,
 }: ListBlockProps) => {
   const payload = await getPayload({ config: configPromise })
+
+  const siteLabels = (await payload.findGlobal({ slug: "site-labels" })) as SiteLabel
 
   const { docs } = await payload.find({
     collection: collectionToDisplay as "services" | "doctors" | "blog",
@@ -62,7 +64,13 @@ export const ListBlock = async ({
         <StaggeredCards className="lists__cards">
           {docs.map((doc: DataFromCollectionSlug<"doctors" | "services" | "blog">) => {
             if (collectionToDisplay === "doctors") {
-              return <DoctorCard key={doc.id} doc={doc as DataFromCollectionSlug<"doctors">} />
+              return (
+                <DoctorCard
+                  key={doc.id}
+                  doc={doc as DataFromCollectionSlug<"doctors">}
+                  readMoreLabel={siteLabels.doctorCardReadMore ?? undefined}
+                />
+              )
             }
 
             if (collectionToDisplay === "services") {
@@ -70,7 +78,13 @@ export const ListBlock = async ({
             }
 
             if (collectionToDisplay === "blog") {
-              return <BlogCard key={doc.id} {...(doc as DataFromCollectionSlug<"blog">)} />
+              return (
+                <BlogCard
+                  key={doc.id}
+                  {...(doc as DataFromCollectionSlug<"blog">)}
+                  readMoreLabel={siteLabels.blogCardReadMore ?? undefined}
+                />
+              )
             }
 
             return null

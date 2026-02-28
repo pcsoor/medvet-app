@@ -15,6 +15,9 @@ const timeValidate: Validate = (val) => {
 export const BusinessHours: GlobalConfig = {
   slug: "business-hours",
   label: "Nyitvatartás",
+  admin: {
+    group: "Beállítások",
+  },
   fields: [
     {
       name: "days",

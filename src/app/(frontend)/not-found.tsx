@@ -1,12 +1,22 @@
 import Link from "next/link"
+import { getPayload } from "payload"
 
-export default function NotFound() {
+import configPromise from "@payload-config"
+
+import type { SiteLabel } from "@/payload-types"
+
+export default async function NotFound() {
+  const payload = await getPayload({ config: configPromise })
+  const siteLabels = (await payload.findGlobal({ slug: "site-labels" })) as SiteLabel
+
   return (
     <div className="container error-page">
-      <h1 className="error-page__title">Az oldal nem található</h1>
-      <p className="error-page__message">A keresett oldal nem létezik vagy áthelyezésre került.</p>
+      <h1 className="error-page__title">{siteLabels.notFoundTitle ?? "Az oldal nem található"}</h1>
+      <p className="error-page__message">
+        {siteLabels.notFoundMessage ?? "A keresett oldal nem létezik vagy áthelyezésre került."}
+      </p>
       <Link href="/" className="btn btn__default btn__md">
-        Vissza a főoldalra
+        {siteLabels.notFoundButton ?? "Vissza a főoldalra"}
       </Link>
     </div>
   )

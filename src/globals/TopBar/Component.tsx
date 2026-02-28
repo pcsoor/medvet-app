@@ -48,7 +48,7 @@ export async function TopBar() {
                   <Media resource={topBarData.socialLink.icon} fill />
                 </div>
               )}
-              <span>{topBarData.socialLink.text || "Follow Us"}</span>
+              <span>{topBarData.socialLink.text}</span>
             </Link>
           )}
         </div>

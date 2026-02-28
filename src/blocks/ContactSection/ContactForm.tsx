@@ -15,11 +15,30 @@ interface FormData {
   message: string
 }
 
-interface ContactFormProps {
-  successMessage: string
+interface ContactFormLabels {
+  nameLabel: string
+  namePlaceholder: string
+  emailLabel: string
+  emailPlaceholder: string
+  phoneLabel: string
+  phonePlaceholder: string
+  subjectLabel: string
+  subjectPlaceholder: string
+  messageLabel: string
+  messagePlaceholder: string
+  submitButton: string
+  submittingButton: string
+  errorMessage: string
 }
 
-export function ContactForm({ successMessage }: ContactFormProps) {
+interface ContactFormProps {
+  successMessage: string
+  labels: ContactFormLabels
+}
+
+export type { ContactFormLabels }
+
+export function ContactForm({ successMessage, labels }: ContactFormProps) {
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -50,7 +69,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
 
       if (!res.ok) {
         setStatus("error")
-        setErrorMessage(data.error || "Hiba történt az üzenet küldése közben.")
+        setErrorMessage(data.error || labels.errorMessage)
         return
       }
 
@@ -58,7 +77,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
       setFormData({ name: "", email: "", phone: "", subject: "", message: "" })
     } catch {
       setStatus("error")
-      setErrorMessage("Hiba történt az üzenet küldése közben.")
+      setErrorMessage(labels.errorMessage)
     }
   }
 
@@ -76,7 +95,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
       <div className="contact-form__row">
         <div className="contact-form__field">
           <label htmlFor="contact-name" className="contact-form__label">
-            Név <span className="contact-form__required">*</span>
+            {labels.nameLabel} <span className="contact-form__required">*</span>
           </label>
           <div className="contact-form__input-wrapper">
             <User size={16} className="contact-form__input-icon" />
@@ -85,7 +104,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
               name="name"
               type="text"
               required
-              placeholder="Teljes név"
+              placeholder={labels.namePlaceholder}
               value={formData.name}
               onChange={handleChange}
               className="contact-form__input contact-form__input--with-icon"
@@ -95,7 +114,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
 
         <div className="contact-form__field">
           <label htmlFor="contact-email" className="contact-form__label">
-            Email <span className="contact-form__required">*</span>
+            {labels.emailLabel} <span className="contact-form__required">*</span>
           </label>
           <div className="contact-form__input-wrapper">
             <Mail size={16} className="contact-form__input-icon" />
@@ -104,7 +123,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
               name="email"
               type="email"
               required
-              placeholder="pelda@email.hu"
+              placeholder={labels.emailPlaceholder}
               value={formData.email}
               onChange={handleChange}
               className="contact-form__input contact-form__input--with-icon"
@@ -116,7 +135,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
       <div className="contact-form__row">
         <div className="contact-form__field">
           <label htmlFor="contact-phone" className="contact-form__label">
-            Telefonszám
+            {labels.phoneLabel}
           </label>
           <div className="contact-form__input-wrapper">
             <Phone size={16} className="contact-form__input-icon" />
@@ -124,7 +143,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
               id="contact-phone"
               name="phone"
               type="tel"
-              placeholder="+36 30 123 4567"
+              placeholder={labels.phonePlaceholder}
               value={formData.phone}
               onChange={handleChange}
               className="contact-form__input contact-form__input--with-icon"
@@ -134,7 +153,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
 
         <div className="contact-form__field">
           <label htmlFor="contact-subject" className="contact-form__label">
-            Tárgy <span className="contact-form__required">*</span>
+            {labels.subjectLabel} <span className="contact-form__required">*</span>
           </label>
           <div className="contact-form__input-wrapper">
             <MessageSquare size={16} className="contact-form__input-icon" />
@@ -143,7 +162,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
               name="subject"
               type="text"
               required
-              placeholder="Miben segíthetünk?"
+              placeholder={labels.subjectPlaceholder}
               value={formData.subject}
               onChange={handleChange}
               className="contact-form__input contact-form__input--with-icon"
@@ -154,14 +173,14 @@ export function ContactForm({ successMessage }: ContactFormProps) {
 
       <div className="contact-form__field">
         <label htmlFor="contact-message" className="contact-form__label">
-          Üzenet <span className="contact-form__required">*</span>
+          {labels.messageLabel} <span className="contact-form__required">*</span>
         </label>
         <textarea
           id="contact-message"
           name="message"
           required
           rows={5}
-          placeholder="Írja le kérdését vagy üzenetét..."
+          placeholder={labels.messagePlaceholder}
           value={formData.message}
           onChange={handleChange}
           className="contact-form__input contact-form__textarea"
@@ -182,7 +201,7 @@ export function ContactForm({ successMessage }: ContactFormProps) {
           )
         }
       >
-        {status === "submitting" ? "Küldés..." : "Üzenet küldése"}
+        {status === "submitting" ? labels.submittingButton : labels.submitButton}
       </Button>
     </form>
   )

@@ -7,6 +7,7 @@ import React from "react"
 import { MobileMenu } from "@/components/layout/MobileMenu"
 import { NavLink, type NavItem } from "@/components/layout/NavLink"
 import { Button } from "@/components/ui/Button"
+import { type SiteLabel } from "@/payload-types"
 import { getHref } from "@/utilities/formatLink"
 import { isMediaObject } from "@/utilities/media"
 import configPromise from "@payload-config"
@@ -16,10 +17,10 @@ import { StickyHeader } from "./StickyHeader"
 export async function Header() {
   const payload = await getPayload({ config: configPromise })
 
-  const headerData = await payload.findGlobal({
-    slug: "header",
-    depth: 1,
-  })
+  const [headerData, siteLabels] = await Promise.all([
+    payload.findGlobal({ slug: "header", depth: 1 }),
+    payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
+  ])
 
   const { logo, links, cta } = headerData
 
@@ -85,7 +86,13 @@ export async function Header() {
               </div>
             )}
 
-            <MobileMenu navItems={navItems} cta={ctaItem} />
+            <MobileMenu
+              navItems={navItems}
+              cta={ctaItem}
+              menuOpenLabel={siteLabels.menuOpenLabel ?? "Menü megnyitása"}
+              menuCloseLabel={siteLabels.menuCloseLabel ?? "Menü bezárása"}
+              mobileNavLabel={siteLabels.mobileNavLabel ?? "Mobil navigáció"}
+            />
           </div>
         </div>
       </header>

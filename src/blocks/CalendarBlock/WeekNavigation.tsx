@@ -7,13 +7,27 @@ import { useCallback, useTransition } from "react"
 const MIN_WEEK_OFFSET = -4
 const MAX_WEEK_OFFSET = 4
 
+interface WeekNavigationLabels {
+  prevWeek: string
+  nextWeek: string
+  today: string
+  todayAriaLabel: string
+  currentWeek: string
+}
+
 interface WeekNavigationProps {
   weekRange: string
   isCurrentWeek: boolean
   currentOffset: number
+  labels: WeekNavigationLabels
 }
 
-export function WeekNavigation({ weekRange, isCurrentWeek, currentOffset }: WeekNavigationProps) {
+export function WeekNavigation({
+  weekRange,
+  isCurrentWeek,
+  currentOffset,
+  labels,
+}: WeekNavigationProps) {
   const router = useRouter()
   const searchParams = useSearchParams()
   const [isPending, startTransition] = useTransition()
@@ -40,16 +54,16 @@ export function WeekNavigation({ weekRange, isCurrentWeek, currentOffset }: Week
         className="calendar-nav-button calendar-nav-prev"
         onClick={() => navigateToWeek(currentOffset - 1)}
         disabled={currentOffset <= MIN_WEEK_OFFSET || isPending}
-        aria-label="Előző hét"
+        aria-label={labels.prevWeek}
       >
         {isPending ? <Loader2 size={16} className="calendar-spinner" /> : <ChevronLeft size={16} />}
-        <span>Előző hét</span>
+        <span>{labels.prevWeek}</span>
       </button>
 
       <div className="calendar-week-center">
         <div className="calendar-week-indicator">
           <span className="calendar-week-range">{weekRange}</span>
-          {isCurrentWeek && <span className="calendar-week-current">• Aktuális</span>}
+          {isCurrentWeek && <span className="calendar-week-current">• {labels.currentWeek}</span>}
         </div>
 
         {!isCurrentWeek && (
@@ -57,10 +71,10 @@ export function WeekNavigation({ weekRange, isCurrentWeek, currentOffset }: Week
             className="calendar-today-button"
             onClick={() => navigateToWeek(0)}
             disabled={isPending}
-            aria-label="Ugrás a mai napra"
+            aria-label={labels.todayAriaLabel}
           >
             <CalendarCheck size={13} />
-            <span>Ma</span>
+            <span>{labels.today}</span>
           </button>
         )}
       </div>
@@ -69,9 +83,9 @@ export function WeekNavigation({ weekRange, isCurrentWeek, currentOffset }: Week
         className="calendar-nav-button calendar-nav-next"
         onClick={() => navigateToWeek(currentOffset + 1)}
         disabled={currentOffset >= MAX_WEEK_OFFSET || isPending}
-        aria-label="Következő hét"
+        aria-label={labels.nextWeek}
       >
-        <span>Következő hét</span>
+        <span>{labels.nextWeek}</span>
         {isPending ? (
           <Loader2 size={16} className="calendar-spinner" />
         ) : (

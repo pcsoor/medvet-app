@@ -12,6 +12,9 @@ export type { NavItem }
 type MobileMenuProps = {
   navItems: NavItem[]
   cta?: NavItem | null
+  menuOpenLabel?: string
+  menuCloseLabel?: string
+  mobileNavLabel?: string
 }
 
 const backdropVariants = {
@@ -48,7 +51,13 @@ const navItemVariants = {
   },
 }
 
-export const MobileMenu = ({ navItems, cta }: MobileMenuProps) => {
+export const MobileMenu = ({
+  navItems,
+  cta,
+  menuOpenLabel = "Menü megnyitása",
+  menuCloseLabel = "Menü bezárása",
+  mobileNavLabel = "Mobil navigáció",
+}: MobileMenuProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
 
@@ -70,7 +79,7 @@ export const MobileMenu = ({ navItems, cta }: MobileMenuProps) => {
       <button
         className={`header__menu-toggle ${isOpen ? "header__menu-toggle--open" : ""}`}
         onClick={toggleMenu}
-        aria-label={isOpen ? "Close menu" : "Open menu"}
+        aria-label={isOpen ? menuCloseLabel : menuOpenLabel}
         aria-expanded={isOpen}
         type="button"
       >
@@ -96,7 +105,7 @@ export const MobileMenu = ({ navItems, cta }: MobileMenuProps) => {
             {/* Slide-in menu panel */}
             <motion.nav
               className="header__mobile-menu header__mobile-menu--animated"
-              aria-label="Mobile navigation"
+              aria-label={mobileNavLabel}
               variants={menuVariants}
               initial="hidden"
               animate="visible"

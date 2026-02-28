@@ -12,7 +12,14 @@ import {
 } from "@/lib/googleCalendar"
 import configPromise from "@payload-config"
 
-const DAY_NAMES = ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
+import type { SiteLabel } from "@/payload-types"
+
+function parseDayNames(raw: string | null | undefined): string[] {
+  if (!raw) return ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
+  const parts = raw.split(",").map((s) => s.trim())
+  if (parts.length === 7) return parts
+  return ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
+}
 
 type DoctorAvailability = {
   dayName: string
@@ -22,7 +29,10 @@ type DoctorAvailability = {
   shifts: string[]
 }
 
-async function getDoctorWeeklyAvailability(shortName: string): Promise<DoctorAvailability[]> {
+async function getDoctorWeeklyAvailability(
+  shortName: string,
+  dayNames: string[],
+): Promise<DoctorAvailability[]> {
   let events: Awaited<ReturnType<typeof getCalendarEventsForWeek>> = []
   try {
     events = await getCalendarEventsForWeek(0)
@@ -33,7 +43,7 @@ async function getDoctorWeeklyAvailability(shortName: string): Promise<DoctorAva
   const { start: weekStart } = getWeekRange(0)
   const today = formatLocalDate(new Date())
 
-  return DAY_NAMES.map((dayName, index) => {
+  return dayNames.map((dayName, index) => {
     const date = new Date(weekStart)
     date.setDate(weekStart.getDate() + index)
     const dateString = formatLocalDate(date)
@@ -73,28 +83,31 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
   const { slug } = await params
   const payload = await getPayload({ config: configPromise })
 
-  const result = await payload.find({
-    collection: "doctors",
-    depth: 2,
-    where: {
-      slug: {
-        equals: slug,
-      },
-    },
-  })
+  const [result, siteLabels] = await Promise.all([
+    payload.find({
+      collection: "doctors",
+      depth: 2,
+      where: { slug: { equals: slug } },
+    }),
+    payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
+  ])
 
   const doctor = result.docs[0]
-
   if (!doctor) return notFound()
 
-  const availability = doctor.shortName ? await getDoctorWeeklyAvailability(doctor.shortName) : []
+  const dayNames = parseDayNames(siteLabels.calendarDayNames)
+  const weeklyScheduleLabel = siteLabels.doctorWeeklySchedule ?? "E heti időpontok"
+  const notAvailableLabel = siteLabels.doctorNotAvailable ?? "nem rendel"
+  const sidebarTitle = siteLabels.doctorSidebarTitle ?? "Elérhetőség"
+
+  const availability = doctor.shortName
+    ? await getDoctorWeeklyAvailability(doctor.shortName, dayNames)
+    : []
 
   return (
     <>
-      {/* Hero / Header section */}
       <div className="doctor-profile">
         <div className="doctor-profile__container">
-          {/* Top: Photo + Name + Weekly availability */}
           <div className="doctor-profile__header">
             <div className="doctor-profile__image">
               <ImageMedia resource={doctor.photo} alt={doctor.fullName} fill />
@@ -107,7 +120,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                 <div className="doctor-profile__availability">
                   <div className="doctor-profile__availability-label">
                     <Clock size={14} />
-                    <span>E heti időpontok</span>
+                    <span>{weeklyScheduleLabel}</span>
                   </div>
                   <div className="doctor-profile__availability-grid">
                     {availability.map((day) => (
@@ -123,7 +136,9 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                             ))}
                           </div>
                         ) : (
-                          <span className="doctor-profile__availability-closed">nem rendel</span>
+                          <span className="doctor-profile__availability-closed">
+                            {notAvailableLabel}
+                          </span>
                         )}
                       </div>
                     ))}
@@ -132,14 +147,11 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
               )}
             </div>
           </div>
-
-          {/* Content area: two columns */}
         </div>
       </div>
       <div className="doctor-profile__content-wrapper">
         <div className="doctor-profile__container">
           <div className="doctor-profile__content">
-            {/* Left column: introduction, qualifications */}
             <div className="doctor-profile__main">
               {doctor.introductionSection?.introductionText && (
                 <div className="doctor-profile__section">
@@ -174,9 +186,8 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                 )}
             </div>
 
-            {/* Right column: info block */}
             <div className="doctor-profile__sidebar">
-              <BusinessHoursCard title="Elérhetőség" showPhone />
+              <BusinessHoursCard title={sidebarTitle} showPhone />
             </div>
           </div>
         </div>

@@ -15,7 +15,18 @@ function formatDate(dateString: string): string {
   })
 }
 
-export const BlogCard = ({ title, slug, thumbnail, excerpt, publishedAt }: Blog) => {
+interface BlogCardProps extends Blog {
+  readMoreLabel?: string
+}
+
+export const BlogCard = ({
+  title,
+  slug,
+  thumbnail,
+  excerpt,
+  publishedAt,
+  readMoreLabel,
+}: BlogCardProps) => {
   const thumbnailData =
     thumbnail && isMediaObject(thumbnail) && thumbnail.url
       ? { url: thumbnail.url, alt: thumbnail.alt || title }
@@ -45,7 +56,7 @@ export const BlogCard = ({ title, slug, thumbnail, excerpt, publishedAt }: Blog)
         {excerpt && <p className="blog-card__excerpt">{excerpt}</p>}
 
         <span className="blog-card__link">
-          Tovább olvasom
+          {readMoreLabel ?? "Tovább olvasom"}
           <MoveRight size={16} />
         </span>
       </div>

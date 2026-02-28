@@ -6,6 +6,9 @@ export const Contact: GlobalConfig = {
   access: {
     read: () => true,
   },
+  admin: {
+    group: "Beállítások",
+  },
   fields: [
     {
       name: "companyName",
@@ -55,6 +58,7 @@ export const Contact: GlobalConfig = {
       label: "Kapcsolat oldal szövegek",
       admin: {
         initCollapsed: true,
+        description: "A kapcsolat oldalon megjelenő szekció címek és üzenetek",
       },
       fields: [
         {
@@ -112,6 +116,136 @@ export const Contact: GlobalConfig = {
           type: "text",
           label: "Email megjegyzés",
           defaultValue: "1-2 munkanapon belül válaszolunk Önnek",
+        },
+      ],
+    },
+    {
+      type: "collapsible",
+      label: "Kapcsolat űrlap mezők",
+      admin: {
+        initCollapsed: true,
+        description: "Az űrlap mezőinek címkéi, placeholder szövegei és gombjai",
+      },
+      fields: [
+        {
+          name: "formErrorMessage",
+          type: "text",
+          label: "Hibaüzenet",
+          defaultValue: "Hiba történt az üzenet küldése közben.",
+        },
+        {
+          type: "row",
+          fields: [
+            {
+              name: "formNameLabel",
+              type: "text",
+              label: "Név mező címke",
+              defaultValue: "Név",
+              admin: { width: "50%" },
+            },
+            {
+              name: "formNamePlaceholder",
+              type: "text",
+              label: "Név mező placeholder",
+              defaultValue: "Teljes név",
+              admin: { width: "50%" },
+            },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            {
+              name: "formEmailLabel",
+              type: "text",
+              label: "Email mező címke",
+              defaultValue: "Email",
+              admin: { width: "50%" },
+            },
+            {
+              name: "formEmailPlaceholder",
+              type: "text",
+              label: "Email mező placeholder",
+              defaultValue: "pelda@email.hu",
+              admin: { width: "50%" },
+            },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            {
+              name: "formPhoneLabel",
+              type: "text",
+              label: "Telefon mező címke",
+              defaultValue: "Telefonszám",
+              admin: { width: "50%" },
+            },
+            {
+              name: "formPhonePlaceholder",
+              type: "text",
+              label: "Telefon mező placeholder",
+              defaultValue: "+36 30 123 4567",
+              admin: { width: "50%" },
+            },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            {
+              name: "formSubjectLabel",
+              type: "text",
+              label: "Tárgy mező címke",
+              defaultValue: "Tárgy",
+              admin: { width: "50%" },
+            },
+            {
+              name: "formSubjectPlaceholder",
+              type: "text",
+              label: "Tárgy mező placeholder",
+              defaultValue: "Miben segíthetünk?",
+              admin: { width: "50%" },
+            },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            {
+              name: "formMessageLabel",
+              type: "text",
+              label: "Üzenet mező címke",
+              defaultValue: "Üzenet",
+              admin: { width: "50%" },
+            },
+            {
+              name: "formMessagePlaceholder",
+              type: "text",
+              label: "Üzenet mező placeholder",
+              defaultValue: "Írja le kérdését vagy üzenetét...",
+              admin: { width: "50%" },
+            },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            {
+              name: "formSubmitButton",
+              type: "text",
+              label: "Küldés gomb szöveg",
+              defaultValue: "Üzenet küldése",
+              admin: { width: "50%" },
+            },
+            {
+              name: "formSubmittingButton",
+              type: "text",
+              label: "Küldés közben gomb szöveg",
+              defaultValue: "Küldés...",
+              admin: { width: "50%" },
+            },
+          ],
         },
       ],
     },

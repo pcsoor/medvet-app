@@ -2,12 +2,14 @@ import { GlobalConfig } from "payload"
 
 export const TopBar: GlobalConfig = {
   slug: "top-bar",
-  label: "Top Bar",
+  label: "Felső sáv",
   access: {
     read: () => true,
   },
   admin: {
-    description: "Contact information is managed in the Contact Information global.",
+    group: "Oldal felépítés",
+    description:
+      "Az oldal tetején megjelenő sáv. Az elérhetőségi adatok az Elérhetőség menüpontban szerkeszthetőek.",
   },
   fields: [
     {

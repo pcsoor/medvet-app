@@ -7,20 +7,20 @@ import configPromise from "@payload-config"
 
 import { ContactForm } from "./ContactForm"
 
-import type { BusinessHour, Contact } from "@/payload-types"
+import type { BusinessHour, Contact, SiteLabel } from "@/payload-types"
 
 interface ContactSectionProps {
   mapZoom?: number | null
 }
 
-function HoursRow({ entry }: { entry: MergedHoursEntry }) {
+function HoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; closedLabel: string }) {
   const dayLabel = translateDayRange(entry.days)
 
   if (entry.closed) {
     return (
       <div className="contact-info__hours-row">
         <span className="contact-info__hours-day">{dayLabel}</span>
-        <span className="contact-info__hours-time">Zárva</span>
+        <span className="contact-info__hours-time">{closedLabel}</span>
       </div>
     )
   }
@@ -52,9 +52,10 @@ function HoursRow({ entry }: { entry: MergedHoursEntry }) {
 export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
   const payload = await getPayload({ config: configPromise })
 
-  const [contactData, businessHoursData] = await Promise.all([
+  const [contactData, businessHoursData, siteLabels] = await Promise.all([
     payload.findGlobal({ slug: "contact", depth: 1 }) as Promise<Contact>,
     payload.findGlobal({ slug: "business-hours", depth: 1 }) as Promise<BusinessHour>,
+    payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
   ])
 
   const {
@@ -74,14 +75,31 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
   const mergedHours = mergeBusinessHours(businessHoursData)
   const mapsUrl = googleMapsUrl || `https://maps.google.com/?q=${encodeURIComponent(address)}`
   const zoom = mapZoom ?? 15
+  const closedLabel = siteLabels.calendarClosed ?? "Zárva"
+  const mapTitleSuffix = siteLabels.mapTitleSuffix ?? "térkép"
 
   const embedUrl = `https://www.google.com/maps/embed/v1/place?key=${process.env.GOOGLE_MAPS_API_KEY}&q=${encodeURIComponent(address)}&zoom=${zoom}`
+
+  const formLabels = {
+    nameLabel: contactData.formNameLabel ?? "Név",
+    namePlaceholder: contactData.formNamePlaceholder ?? "Teljes név",
+    emailLabel: contactData.formEmailLabel ?? "Email",
+    emailPlaceholder: contactData.formEmailPlaceholder ?? "pelda@email.hu",
+    phoneLabel: contactData.formPhoneLabel ?? "Telefonszám",
+    phonePlaceholder: contactData.formPhonePlaceholder ?? "+36 30 123 4567",
+    subjectLabel: contactData.formSubjectLabel ?? "Tárgy",
+    subjectPlaceholder: contactData.formSubjectPlaceholder ?? "Miben segíthetünk?",
+    messageLabel: contactData.formMessageLabel ?? "Üzenet",
+    messagePlaceholder: contactData.formMessagePlaceholder ?? "Írja le kérdését vagy üzenetét...",
+    submitButton: contactData.formSubmitButton ?? "Üzenet küldése",
+    submittingButton: contactData.formSubmittingButton ?? "Küldés...",
+    errorMessage: contactData.formErrorMessage ?? "Hiba történt az üzenet küldése közben.",
+  }
 
   return (
     <section className="contact-section">
       <div className="contact-section__inner">
         <div className="contact-grid">
-          {/* Left column: Contact form */}
           <div className="contact-grid__form">
             <h2 className="contact-grid__heading">{formHeading ?? "Írjon nekünk"}</h2>
             <ContactForm
@@ -89,10 +107,10 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                 formSuccessMessage ??
                 "Köszönjük megkeresését! Hamarosan felvesszük Önnel a kapcsolatot."
               }
+              labels={formLabels}
             />
           </div>
 
-          {/* Right column: Contact info */}
           <div className="contact-grid__info">
             <div className="contact-info">
               <div className="contact-info__card">
@@ -137,7 +155,7 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                   <h3 className="contact-info__title">{hoursTitle ?? "Nyitvatartás"}</h3>
                   <div className="contact-info__hours">
                     {mergedHours.map((entry, index) => (
-                      <HoursRow key={index} entry={entry} />
+                      <HoursRow key={index} entry={entry} closedLabel={closedLabel} />
                     ))}
                   </div>
                 </div>
@@ -171,7 +189,7 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
           allowFullScreen
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          title={`${companyName} - térkép`}
+          title={`${companyName} - ${mapTitleSuffix}`}
         />
       </div>
     </section>

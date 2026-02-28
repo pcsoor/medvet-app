@@ -5,16 +5,16 @@ import { getPayload } from "payload"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import configPromise from "@payload-config"
 
-import type { BusinessHour, Contact } from "@/payload-types"
+import type { BusinessHour, Contact, SiteLabel } from "@/payload-types"
 
-function HoursRow({ entry }: { entry: MergedHoursEntry }) {
+function HoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; closedLabel: string }) {
   const dayLabel = translateDayRange(entry.days)
 
   if (entry.closed) {
     return (
       <div className="bh-card__hours-row">
         <span className="bh-card__hours-day">{dayLabel}</span>
-        <span className="bh-card__hours-time">Zárva</span>
+        <span className="bh-card__hours-time">{closedLabel}</span>
       </div>
     )
   }
@@ -48,30 +48,32 @@ interface BusinessHoursCardProps {
   showPhone?: boolean
 }
 
-export async function BusinessHoursCard({
-  title = "Nyitvatartás",
-  showPhone = false,
-}: BusinessHoursCardProps) {
+export async function BusinessHoursCard({ title, showPhone = false }: BusinessHoursCardProps) {
   const payload = await getPayload({ config: configPromise })
 
-  const [businessHoursData, contactData] = await Promise.all([
+  const [businessHoursData, contactData, siteLabels] = await Promise.all([
     payload.findGlobal({ slug: "business-hours", depth: 1 }) as Promise<BusinessHour>,
     showPhone
       ? (payload.findGlobal({ slug: "contact", depth: 1 }) as Promise<Contact>)
       : Promise.resolve(null),
+    payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
   ])
 
   const mergedHours = mergeBusinessHours(businessHoursData)
+  const closedLabel = siteLabels.calendarClosed ?? "Zárva"
+  const cardTitle = title ?? siteLabels.bhCardTitle ?? "Nyitvatartás"
+  const phoneLabel = siteLabels.bhCardPhoneLabel ?? "Telefonszám:"
+  const hoursSubtitle = siteLabels.bhCardHoursSubtitle ?? "Nyitvatartás:"
 
   return (
     <div className="bh-card">
-      <h3 className="bh-card__title">{title}</h3>
+      <h3 className="bh-card__title">{cardTitle}</h3>
 
       {showPhone && contactData?.phoneNumber && (
         <div className="bh-card__contact">
           <div className="bh-card__contact-row">
             <Phone size={14} />
-            <span className="bh-card__contact-label">Telefonszám:</span>
+            <span className="bh-card__contact-label">{phoneLabel}</span>
             <Link href={`tel:${contactData.phoneNumber}`} className="bh-card__contact-value">
               {contactData.phoneNumber}
             </Link>
@@ -82,10 +84,10 @@ export async function BusinessHoursCard({
       <div
         className={`bh-card__hours-section${showPhone ? " bh-card__hours-section--bordered" : ""}`}
       >
-        {showPhone && <span className="bh-card__hours-title">Nyitvatartás:</span>}
+        {showPhone && <span className="bh-card__hours-title">{hoursSubtitle}</span>}
         <div className="bh-card__hours">
           {mergedHours.map((entry, index) => (
-            <HoursRow key={index} entry={entry} />
+            <HoursRow key={index} entry={entry} closedLabel={closedLabel} />
           ))}
         </div>
       </div>

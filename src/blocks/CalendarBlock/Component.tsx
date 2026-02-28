@@ -15,11 +15,12 @@ import configPromise from "@payload-config"
 import { CalendarGrid } from "./CalendarGrid"
 import { WeekNavigation } from "./WeekNavigation"
 
+import type { SiteLabel } from "@/payload-types"
+
 interface CalendarBlockProps {
   weekOffset?: number
 }
 
-const DAY_NAMES = ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
 const DAY_MAP: Record<string, number> = {
   Monday: 0,
   Tuesday: 1,
@@ -35,10 +36,26 @@ function parseTime(time: string): number {
   return hours
 }
 
+function parseDayNames(raw: string | null | undefined): string[] {
+  if (!raw) return ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
+  const parts = raw.split(",").map((s) => s.trim())
+  if (parts.length === 7) return parts
+  return ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
+}
+
 export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
   const payload = await getPayload({ config: configPromise })
 
-  const businessHours = await payload.findGlobal({ slug: "business-hours" })
+  const [businessHours, siteLabels] = await Promise.all([
+    payload.findGlobal({ slug: "business-hours" }),
+    payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
+  ])
+
+  const DAY_NAMES = parseDayNames(siteLabels.calendarDayNames)
+  const closedLabel = siteLabels.calendarClosed ?? "Zárva"
+  const noScheduleLabel = siteLabels.calendarNoSchedule ?? "Még nincs beosztás"
+  const doctorFallbackPosition = siteLabels.calendarDoctorFallbackPosition ?? "Állatorvos"
+
   let events: Awaited<ReturnType<typeof getCalendarEventsForWeek>> = []
   try {
     events = await getCalendarEventsForWeek(weekOffset)
@@ -56,16 +73,14 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
   const weekRange = formatWeekRange(weekStart, weekEnd)
   const isCurrentWeek = weekOffset === 0
 
-  // Build the weekly schedule
   const days: DaySchedule[] = DAY_NAMES.map((dayName, index) => {
     const date = new Date(weekStart)
     date.setDate(weekStart.getDate() + index)
     const dateString = formatLocalDate(date)
 
-    // Check for a special day override first, then fall back to weekday hours
     const specialDay = businessHours.specialDays?.find((sd) => {
       if (!sd.date) return false
-      const sdDate = sd.date.slice(0, 10) // normalize to YYYY-MM-DD
+      const sdDate = sd.date.slice(0, 10)
       return sdDate === dateString
     })
 
@@ -88,7 +103,6 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
       slotsSource = dayHours?.slots ?? []
     }
 
-    // Get slots from business hours
     const slots: SlotWithDoctors[] = []
 
     if (!isClosed && slotsSource) {
@@ -103,17 +117,13 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
           closingHour: parseTime(slotData.closingTime),
         }
 
-        // Find doctors working during this slot on this day
         const doctorsInSlot: DoctorInSlot[] = []
-
         const dayEvents = events.filter((e) => e.date === dateString)
 
         for (const event of dayEvents) {
           const parsed = parseClinicShift(event.summary)
-
           if (!parsed) continue
 
-          // Check if any of the doctor's time ranges overlap with this slot
           const shiftOverlapsSlot = parsed.timeRanges.some(
             (range) => range.startHour < slot.closingHour && range.endHour > slot.openingHour,
           )
@@ -123,15 +133,13 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
               (p) => p.shortName?.toLowerCase() === parsed.name.toLowerCase(),
             )
 
-            // Only display doctors registered in Payload
             if (!profile) continue
 
-            // Avoid duplicates
             if (!doctorsInSlot.some((d) => d.shortName === parsed.name)) {
               doctorsInSlot.push({
                 name: profile.fullName || parsed.name,
                 shortName: parsed.name,
-                position: profile.position || "Állatorvos",
+                position: profile.position || doctorFallbackPosition,
                 fullProfile: profile,
                 sortOrder: profile.sortOrder ?? 999,
               })
@@ -140,7 +148,6 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
         }
 
         doctorsInSlot.sort((a, b) => a.sortOrder - b.sortOrder)
-
         slots.push({ slot, doctors: doctorsInSlot })
       }
     }
@@ -156,11 +163,16 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
     }
   })
 
-  // Get the maximum number of slots across all days to determine grid rows
   const maxSlots = Math.max(...days.map((day) => (day.isClosed ? 1 : day.slots.length)), 1)
-
-  // Pass date strings to the client so it can determine "today" in the user's timezone
   const dateStrings = days.map((day) => day.dateString)
+
+  const navLabels = {
+    prevWeek: siteLabels.calendarPrevWeek ?? "Előző hét",
+    nextWeek: siteLabels.calendarNextWeek ?? "Következő hét",
+    today: siteLabels.calendarToday ?? "Ma",
+    todayAriaLabel: siteLabels.calendarTodayAriaLabel ?? "Ugrás a mai napra",
+    currentWeek: siteLabels.calendarCurrentWeek ?? "Aktuális",
+  }
 
   return (
     <section className="calendar-section">
@@ -168,12 +180,12 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
         weekRange={weekRange}
         isCurrentWeek={isCurrentWeek}
         currentOffset={weekOffset}
+        labels={navLabels}
       />
 
       <CalendarGrid dateStrings={dateStrings} slotRows={maxSlots} weekOffset={weekOffset}>
         {days.map((day) => (
           <div key={day.dateString} className="calendar-day-column" data-date={day.dateString}>
-            {/* Day header with name and date */}
             <div className={`calendar-day-header${day.specialLabel ? " is-special" : ""}`}>
               <span className="calendar-day-name">{day.dayName}</span>
               <span className="calendar-day-date">{day.date.getDate()}</span>
@@ -184,10 +196,9 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
               )}
             </div>
 
-            {/* Day slots */}
             {day.isClosed ? (
               <div className="calendar-closed-card">
-                <span>Zárva</span>
+                <span>{closedLabel}</span>
               </div>
             ) : (
               day.slots.map(({ slot, doctors }) => (
@@ -225,7 +236,7 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
                       )
                     })}
                     {doctors.length === 0 && (
-                      <div className="calendar-no-doctor">Még nincs beosztás</div>
+                      <div className="calendar-no-doctor">{noScheduleLabel}</div>
                     )}
                   </div>
                 </div>

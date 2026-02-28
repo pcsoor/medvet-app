@@ -4,17 +4,57 @@ import { navLinkFields } from "@/fields/navLink"
 
 export const Footer: GlobalConfig = {
   slug: "footer",
-  label: "Footer",
+  label: "Lábléc",
+  access: {
+    read: () => true,
+  },
+  admin: {
+    group: "Oldal felépítés",
+  },
   fields: [
+    {
+      name: "description",
+      type: "textarea",
+      label: "Leírás",
+      admin: {
+        description: "A cég neve alatt megjelenő rövid leírás",
+      },
+    },
+    {
+      type: "row",
+      fields: [
+        {
+          name: "contactColumnTitle",
+          type: "text",
+          label: "Elérhetőségek oszlop cím",
+          defaultValue: "Elérhetőségek",
+          admin: { width: "33%" },
+        },
+        {
+          name: "hoursColumnTitle",
+          type: "text",
+          label: "Nyitvatartás oszlop cím",
+          defaultValue: "Nyitvatartás",
+          admin: { width: "33%" },
+        },
+        {
+          name: "linksColumnTitle",
+          type: "text",
+          label: "Linkek oszlop cím",
+          defaultValue: "Linkek",
+          admin: { width: "33%" },
+        },
+      ],
+    },
     {
       name: "copyrightText",
       type: "text",
-      label: "Copyright Text",
+      label: "Copyright szöveg",
     },
     {
       name: "links",
       type: "array",
-      label: "Links",
+      label: "Linkek",
       fields: navLinkFields,
     },
   ],

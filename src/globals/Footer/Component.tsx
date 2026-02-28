@@ -7,16 +7,16 @@ import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/
 import { getHref } from "@/utilities/formatLink"
 import configPromise from "@payload-config"
 
-import type { BusinessHour, Contact, Footer as FooterType } from "@/payload-types"
+import type { BusinessHour, Contact, Footer as FooterType, SiteLabel } from "@/payload-types"
 
-function MergedHoursRow({ entry }: { entry: MergedHoursEntry }) {
+function MergedHoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; closedLabel: string }) {
   const dayLabel = translateDayRange(entry.days)
 
   if (entry.closed) {
     return (
       <div className="footer__hours-row">
         <span className="footer__hours-day">{dayLabel}</span>
-        <span className="footer__hours-time">Zárva</span>
+        <span className="footer__hours-time">{closedLabel}</span>
       </div>
     )
   }
@@ -48,15 +48,24 @@ function MergedHoursRow({ entry }: { entry: MergedHoursEntry }) {
 export async function Footer() {
   const payload = await getPayload({ config: configPromise })
 
-  const [footerData, contactData, businessHoursData] = await Promise.all([
+  const [footerData, contactData, businessHoursData, siteLabels] = await Promise.all([
     payload.findGlobal({ slug: "footer", depth: 1 }) as Promise<FooterType>,
     payload.findGlobal({ slug: "contact", depth: 1 }) as Promise<Contact>,
     payload.findGlobal({ slug: "business-hours", depth: 1 }) as Promise<BusinessHour>,
+    payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
   ])
 
-  const { copyrightText, links } = footerData
+  const {
+    copyrightText,
+    links,
+    description,
+    contactColumnTitle,
+    hoursColumnTitle,
+    linksColumnTitle,
+  } = footerData
   const { companyName, address, phoneNumber, email, googleMapsUrl } = contactData
   const mergedHours = mergeBusinessHours(businessHoursData)
+  const closedLabel = siteLabels.calendarClosed ?? "Zárva"
 
   const navItems: NavItem[] = (links || [])
     .map((link, index) => {
@@ -79,13 +88,11 @@ export async function Footer() {
         <div className="footer__grid">
           <div className="footer__column">
             <h3 className="footer__brand">{companyName}</h3>
-            <p className="footer__description">
-              Ut enim ad minim veniam, quis nostrud exercitation ullamco
-            </p>
+            {description && <p className="footer__description">{description}</p>}
           </div>
 
           <div className="footer__column">
-            <h5 className="footer__title">Elérhetőségek</h5>
+            <h5 className="footer__title">{contactColumnTitle ?? "Elérhetőségek"}</h5>
             <ul className="footer__contact-list">
               <li>
                 <Link href={`tel:${phoneNumber}`} className="footer__link">
@@ -114,18 +121,18 @@ export async function Footer() {
           </div>
 
           <div className="footer__column">
-            <h5 className="footer__title">Nyitvatartás</h5>
+            <h5 className="footer__title">{hoursColumnTitle ?? "Nyitvatartás"}</h5>
             <div className="footer__hours">
               {mergedHours.map((entry, index) => (
                 <div className="footer__hours-wrapper" key={index}>
-                  <MergedHoursRow key={index} entry={entry} />
+                  <MergedHoursRow key={index} entry={entry} closedLabel={closedLabel} />
                 </div>
               ))}
             </div>
           </div>
 
           <div className="footer__column">
-            <h5 className="footer__title">Linkek</h5>
+            <h5 className="footer__title">{linksColumnTitle ?? "Linkek"}</h5>
             <ul className="footer__nav-list">
               {navItems.map((item) => (
                 <li key={item.id}>
