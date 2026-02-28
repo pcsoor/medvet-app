@@ -23,7 +23,7 @@ export async function TopBar() {
     `https://maps.google.com/?q=${encodeURIComponent(contactData.address)}`
 
   return (
-    <section className="topbar py-2">
+    <section className="topbar">
       <div className="topbar__container">
         <div className="topbar__info">
           {contactData.address && (

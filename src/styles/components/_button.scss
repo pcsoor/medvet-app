@@ -1,14 +1,12 @@
 @use "../base/variables" as *;
 @use "../base/typography" as *;
 
-// Button Component Styles
-
 .btn {
   @include text-button;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: $spacing-2;
   text-decoration: none;
   cursor: pointer;
   transition: all 0.2s ease-in-out;
@@ -24,7 +22,6 @@
     cursor: not-allowed;
   }
 
-  // Variants
   &__default {
     background-color: $primary-gold;
     color: $primary-blue;
@@ -44,7 +41,7 @@
   &__outline {
     background-color: transparent;
     color: $primary-gold;
-    border-radius: 8px;
+    border-radius: $spacing-2;
     border: 2px solid $primary-gold;
     position: relative;
     overflow: hidden;
@@ -80,34 +77,19 @@
     }
   }
 
-  &__outline {
-    background-color: transparent;
-    color: $primary-gold;
-    border-color: $primary-gold;
-
-    &:hover:not(:disabled) {
-      background-color: $primary-gold;
-      color: $primary-blue;
-    }
-
-    &:active:not(:disabled) {
-      background-color: darken-color($primary-gold, 8%);
-    }
-  }
-
   // Sizes
   &__sm {
-    padding: 0.5rem 1rem;
+    padding: $spacing-2 $spacing-4;
     font-size: $font-size-sm;
   }
 
   &__md {
-    padding: 12px 20px;
+    padding: $spacing-3 $spacing-5;
     font-size: $font-size-sm;
   }
 
   &__lg {
-    padding: 14px 24px;
+    padding: 14px $spacing-6;
     font-size: $font-size-base;
   }
 
@@ -117,10 +99,9 @@
   }
 
   &__with-icon {
-    gap: 0.5rem;
+    gap: $spacing-2;
   }
 
-  // Icon styles
   &__icon {
     display: inline-flex;
     align-items: center;
@@ -133,11 +114,11 @@
     }
 
     &--left {
-      margin-right: 0.125rem;
+      margin-right: 2px;
     }
 
     &--right {
-      margin-left: 0.125rem;
+      margin-left: 2px;
       transition: transform 0.2s ease;
     }
   }
@@ -151,14 +132,14 @@
   @include text-body-md;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: $spacing-2;
   color: rgba(white, 0.8);
   background: none;
   border: none;
   cursor: pointer;
   padding: 0;
   transition: all 0.2s ease;
-  margin-bottom: 8px;
+  margin-bottom: $spacing-2;
 
   svg {
     transition: transform 0.2s ease;

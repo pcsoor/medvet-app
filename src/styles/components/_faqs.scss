@@ -5,7 +5,7 @@
   &__title {
     @include text-h4;
     color: $primary-blue;
-    margin: 0 0 16px;
+    margin: 0 0 $spacing-4;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
@@ -13,13 +13,13 @@
   &__list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: $spacing-3;
   }
 
   &__item {
     background: white;
     border: 1px solid $border-gray;
-    border-radius: 16px;
+    border-radius: $spacing-4;
     overflow: hidden;
     transition:
       border-color 0.25s ease,
@@ -39,12 +39,12 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 16px;
+    gap: $spacing-4;
     background: none;
     border: none;
     cursor: pointer;
     text-align: left;
-    padding: 12px;
+    padding: $spacing-5 $spacing-6;
     color: $body-gray;
     font-weight: $font-weight-medium;
     transition:
@@ -52,7 +52,7 @@
       background 0.2s ease;
 
     @media (max-width: $breakpoint-sm) {
-      padding: 16px 18px;
+      padding: $spacing-4 18px;
     }
 
     &:hover {
@@ -74,13 +74,13 @@
 
   &__icon-wrapper {
     flex-shrink: 0;
-    width: 32px;
-    height: 32px;
+    width: $spacing-8;
+    height: $spacing-8;
     display: flex;
     align-items: center;
     justify-content: center;
     background: rgba($primary-blue, 0.05);
-    border-radius: 8px;
+    border-radius: $spacing-2;
     transition:
       background 0.3s ease,
       transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -108,8 +108,8 @@
   &__answer {
     @include text-body;
     position: relative;
-    margin: 0 12px 12px;
-    padding: 20px 24px 20px 56px;
+    margin: 0 $spacing-4 $spacing-4;
+    padding: $spacing-5 $spacing-6 $spacing-5 $spacing-14;
     color: $body-gray;
     line-height: 1.75;
     background: linear-gradient(
@@ -120,16 +120,15 @@
     border-radius: 10px;
 
     @media (max-width: $breakpoint-sm) {
-      margin: 4px 14px 16px;
-      padding: 16px 18px 16px 48px;
+      margin: $spacing-1 $spacing-3 $spacing-3;
+      padding: $spacing-4 18px $spacing-4 $spacing-12;
     }
 
-    // Decorative quote mark
     &::before {
-      content: "“";
+      content: "\201C";
       position: absolute;
-      left: 16px;
-      top: 8px;
+      left: $spacing-4;
+      top: $spacing-2;
       font-family: Georgia, serif;
       font-size: 48px;
       line-height: 1;
@@ -137,7 +136,7 @@
       opacity: 0.6;
 
       @media (max-width: $breakpoint-sm) {
-        left: 12px;
+        left: $spacing-3;
         font-size: 40px;
       }
     }

@@ -1,0 +1,21 @@
+@use "../base/variables" as *;
+@use "../base/typography" as *;
+
+.error-page {
+  text-align: center;
+  padding: $section-spacing $spacing-4;
+
+  &__title {
+    @include text-h3;
+    font-weight: 600;
+    color: $primary-blue;
+    margin-bottom: $spacing-4;
+  }
+
+  &__message {
+    color: $body-light-gray;
+    max-width: 480px;
+    margin: 0 auto $spacing-8;
+    line-height: 1.6;
+  }
+}

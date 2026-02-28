@@ -5,7 +5,7 @@
   &__title {
     @include text-h4;
     color: $primary-blue;
-    margin: 0 0 16px;
+    margin: 0 0 $spacing-4;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
@@ -13,32 +13,27 @@
   &__list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: $spacing-3;
   }
 
   &__item {
     display: flex;
     align-items: center;
-    gap: 16px;
-    padding: 14px;
+    gap: $spacing-4;
+    padding: 14px $spacing-4;
     background: white;
     border: 1px solid rgba($border-gray, 0.7);
-    border-radius: 12px;
+    border-radius: $spacing-3;
     transition: box-shadow 0.2s ease;
 
     &:hover {
-      box-shadow: 0 4px 16px rgba($primary-blue, 0.06);
-    }
-
-    @media (max-width: $breakpoint-sm) {
-      padding: 14px 16px;
-      gap: 14px;
+      box-shadow: 0 4px $spacing-4 rgba($primary-blue, 0.06);
     }
   }
 
   &__number {
-    width: 32px;
-    height: 32px;
+    width: $spacing-8;
+    height: $spacing-8;
     display: flex;
     align-items: center;
     justify-content: center;

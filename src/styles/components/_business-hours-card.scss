@@ -6,12 +6,16 @@
   width: 100%;
   max-width: 380px;
   margin: 0 auto;
-  border-radius: 16px;
-  padding: 28px 24px;
+  border-radius: $spacing-4;
+  padding: $spacing-7 $spacing-6;
   color: white;
 
   @media (max-width: $breakpoint-md) {
     max-width: none;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    padding: $spacing-6 $spacing-5;
   }
 
   @media (min-width: $breakpoint-lg) {
@@ -21,11 +25,11 @@
   &__title {
     font-size: 18px;
     font-weight: 600;
-    margin: 0 0 20px;
+    margin: 0 0 $spacing-5;
   }
 
   &__contact {
-    margin-bottom: 20px;
+    margin-bottom: $spacing-5;
   }
 
   &__contact-row {
@@ -49,16 +53,17 @@
     color: white;
     text-decoration: none;
     opacity: 0.9;
+    transition: opacity 200ms ease;
 
     &:hover {
-      text-decoration: underline;
+      opacity: 0.7;
     }
   }
 
   &__hours-section {
     &--bordered {
       border-top: 1px solid rgba(white, 0.15);
-      padding-top: 20px;
+      padding-top: $spacing-5;
     }
   }
 
@@ -66,13 +71,13 @@
     display: block;
     font-size: 14px;
     font-weight: 600;
-    margin-bottom: 12px;
+    margin-bottom: $spacing-3;
   }
 
   &__hours {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: $spacing-3;
   }
 
   &__hours-entry {

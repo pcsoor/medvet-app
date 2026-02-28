@@ -1,7 +1,7 @@
 @use "../base/variables" as *;
 @use "../base/typography" as *;
 
-// ─── Doctor Card (list view) ────────────────────────────────────────────────
+// Doctor Card (list view)
 
 .doctors-card {
   display: flex;
@@ -15,7 +15,7 @@
 
     .doctors-card__link {
       color: $primary-gold;
-      gap: 8px;
+      gap: $spacing-2;
     }
   }
 
@@ -24,7 +24,7 @@
     width: 100%;
     aspect-ratio: 3 / 4;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: $spacing-3;
     background-color: $background-light-gray;
 
     picture {
@@ -41,20 +41,20 @@
   }
 
   &__content {
-    padding: 16px 4px 0;
+    padding: $spacing-4 $spacing-1 0;
   }
 
   &__name {
     @include text-h5;
     color: $primary-blue;
-    margin: 0 0 4px;
+    margin: 0 0 $spacing-1;
     font-weight: 600;
   }
 
   &__position {
-    font-size: 0.875rem;
+    font-size: 14px;
     color: $body-light-gray;
-    margin: 0 0 12px;
+    margin: 0 0 $spacing-3;
     line-height: 1.4;
     text-transform: capitalize;
   }
@@ -62,23 +62,23 @@
   &__link {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: $spacing-1;
     font-size: 14px;
     font-weight: 600;
     color: $primary-blue;
     transition:
       color 200ms ease,
       gap 200ms ease;
-    margin-top: 4px;
+    margin-top: $spacing-1;
 
     &-icon {
-      width: 16px;
-      height: 16px;
+      width: $spacing-4;
+      height: $spacing-4;
     }
   }
 }
 
-// ─── Doctor Profile Page ────────────────────────────────────────────────────
+// Doctor Profile Page
 
 .doctor-profile {
   &__container {
@@ -91,18 +91,16 @@
     }
   }
 
-  // ── Header: photo + name + availability ───────────────────────────
-
   &__header {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: $spacing-8;
     padding: $section-spacing-sm 0;
 
     @media (min-width: $breakpoint-lg) {
       flex-direction: row;
       align-items: flex-start;
-      gap: 48px;
+      gap: $spacing-12;
     }
   }
 
@@ -111,7 +109,7 @@
     width: 100%;
     max-width: 300px;
     aspect-ratio: 3 / 4;
-    border-radius: 16px;
+    border-radius: $spacing-4;
     overflow: hidden;
     flex-shrink: 0;
 
@@ -138,20 +136,18 @@
   &__name {
     @include text-h2;
     color: $primary-blue;
-    margin: 0 0 8px;
+    margin: 0 0 $spacing-2;
   }
 
   &__position {
     @include text-body-lg;
     color: $primary-gold;
-    margin: 0 0 28px;
+    margin: 0 0 $spacing-7;
     text-transform: capitalize;
   }
 
-  // ── Weekly availability table ─────────────────────────────────────
-
   &__availability {
-    margin-top: 4px;
+    margin-top: $spacing-1;
   }
 
   &__availability-label {
@@ -178,8 +174,8 @@
   &__availability-day {
     display: flex;
     align-items: baseline;
-    gap: 24px;
-    padding: 6px 0 6px 12px;
+    gap: $spacing-6;
+    padding: 6px 0 6px $spacing-3;
     position: relative;
 
     &.is-today::before {
@@ -219,8 +215,6 @@
     font-style: italic;
   }
 
-  // ── Content area (two columns) ────────────────────────────────────
-
   &__content-wrapper {
     padding: $section-spacing 0;
   }
@@ -228,7 +222,7 @@
   &__content {
     display: flex;
     flex-direction: column;
-    gap: 32px;
+    gap: $spacing-8;
 
     @media (min-width: $breakpoint-lg) {
       flex-direction: row;
@@ -239,7 +233,7 @@
   &__main {
     display: flex;
     flex-direction: column;
-    gap: 48px;
+    gap: $spacing-12;
     flex: 2;
     min-width: 0;
   }
@@ -257,7 +251,7 @@
   &__heading {
     @include text-h4;
     color: $primary-blue;
-    margin: 0 0 16px;
+    margin: 0 0 $spacing-4;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
@@ -265,9 +259,9 @@
   &__section {
     .section-card {
       background: #fff;
-      padding: 24px;
+      padding: $spacing-6;
       border: 1px solid $border-gray;
-      border-radius: 16px;
+      border-radius: $spacing-4;
     }
   }
 
@@ -277,12 +271,10 @@
     margin: 0;
   }
 
-  // ── Qualifications grid ───────────────────────────────────────────
-
   &__qualifications {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: $spacing-3;
 
     @media (min-width: $breakpoint-md) {
       grid-template-columns: 1fr 1fr;
@@ -298,8 +290,8 @@
   }
 
   &__qualification-dot {
-    width: 8px;
-    height: 8px;
+    width: $spacing-2;
+    height: $spacing-2;
     border-radius: 50%;
     background: $primary-gold;
     flex-shrink: 0;

@@ -4,8 +4,8 @@
 .topbar {
   background: $primary-blue;
   border-bottom: 1px solid rgba($primary-gold, 0.2);
+  padding: $spacing-2 0;
 
-  // Hide on mobile, show on tablet+
   display: none;
 
   @media (min-width: $breakpoint-md) {
@@ -19,10 +19,10 @@
     justify-content: space-between;
     align-items: center;
     margin: 0 auto;
-    padding: 4px var(--container-padding);
+    padding: 0 var(--container-padding);
 
     @media (min-width: $breakpoint-2xl) {
-      padding: 4px 0;
+      padding: 0;
     }
   }
 
@@ -31,20 +31,20 @@
     display: flex;
     list-style: none;
     color: white;
-    gap: 16px;
+    gap: $spacing-4;
 
     & a {
-      transition: 120ms;
+      transition: color 200ms ease;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: $spacing-2;
 
       & svg {
         color: $primary-gold;
       }
 
       &:hover {
-        opacity: 0.8;
+        color: $primary-gold;
       }
     }
   }
@@ -52,14 +52,14 @@
   &__social {
     @include text-body-sm;
     display: flex;
-    gap: 8px;
+    gap: $spacing-2;
     color: white;
 
     & a {
-      transition: 120ms;
+      transition: color 200ms ease;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: $spacing-2;
 
       &:hover {
         color: $primary-gold;

@@ -6,7 +6,7 @@ $footer-text-color: #d1d5dc;
 .footer {
   background-color: $primary-blue;
   color: $footer-text-color;
-  padding: 64px 0 32px;
+  padding: $spacing-16 0 $spacing-8;
 
   .container {
     width: 100%;
@@ -22,7 +22,7 @@ $footer-text-color: #d1d5dc;
   &__grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 40px;
+    gap: $spacing-10;
     align-items: start;
 
     @media (max-width: $breakpoint-lg) {
@@ -31,6 +31,7 @@ $footer-text-color: #d1d5dc;
 
     @media (max-width: $breakpoint-sm) {
       grid-template-columns: 1fr;
+      gap: $spacing-6;
     }
   }
 
@@ -43,7 +44,7 @@ $footer-text-color: #d1d5dc;
   &__brand {
     @include text-h4;
     color: white;
-    margin-bottom: 12px;
+    margin-bottom: $spacing-3;
   }
 
   &__description {
@@ -56,7 +57,7 @@ $footer-text-color: #d1d5dc;
     @include text-body;
     font-weight: 600;
     color: white;
-    margin-bottom: 16px;
+    margin-bottom: $spacing-4;
   }
 
   &__contact-list,
@@ -66,7 +67,7 @@ $footer-text-color: #d1d5dc;
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: $spacing-3;
   }
 
   &__link {
@@ -75,17 +76,17 @@ $footer-text-color: #d1d5dc;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    transition: opacity 0.2s ease;
+    gap: $spacing-2;
+    transition: opacity 200ms ease;
 
     &:hover {
-      opacity: 0.8;
+      opacity: 0.85;
     }
   }
 
   &__icon {
-    width: 16px;
-    height: 16px;
+    width: $spacing-4;
+    height: $spacing-4;
     flex-shrink: 0;
     color: $footer-text-color;
   }
@@ -93,12 +94,12 @@ $footer-text-color: #d1d5dc;
   &__hours {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: $spacing-2;
     width: 90%;
   }
 
   &__hours-wrapper:not(:last-child) {
-    padding-bottom: 8px;
+    padding-bottom: $spacing-2;
   }
 
   &__hours-entry {
@@ -123,7 +124,7 @@ $footer-text-color: #d1d5dc;
   &__divider {
     height: 1px;
     background-color: rgba(white, 0.15);
-    margin: 32px 0 16px;
+    margin: $spacing-8 0 $spacing-4;
   }
 
   &__copyright {

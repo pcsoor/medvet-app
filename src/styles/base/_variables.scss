@@ -12,9 +12,23 @@ $container-max-width: 1400px;
 $container-padding: 24px;
 $container-padding-sm: 16px;
 
+// Spacing scale
+$spacing-1: 4px;
+$spacing-2: 8px;
+$spacing-3: 12px;
+$spacing-4: 16px;
+$spacing-5: 20px;
+$spacing-6: 24px;
+$spacing-7: 28px;
+$spacing-8: 32px;
+$spacing-10: 40px;
+$spacing-12: 48px;
+$spacing-14: 56px;
+$spacing-16: 64px;
+
 // Section spacing
 $section-spacing: 80px;
-$section-spacing-sm: 56px;
+$section-spacing-sm: $spacing-14;
 
 // Colors
 $primary-blue: #19364d;

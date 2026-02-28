@@ -2,7 +2,7 @@
 @use "../base/typography" as *;
 
 .page-header {
-  padding: $section-spacing-sm 0 2rem;
+  padding: $section-spacing-sm 0 $spacing-8;
   background-color: white;
 
   .container {
@@ -41,7 +41,7 @@
   &__divider {
     width: 80px;
     height: 6px;
-    margin: 24px 0;
+    margin: $spacing-6 0;
     border-radius: 5px;
     background-color: rgba($primary-gold, 0.5);
   }

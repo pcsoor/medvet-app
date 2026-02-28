@@ -11,11 +11,15 @@
   &__inner {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: $spacing-10;
     align-items: center;
     max-width: $container-max-width;
     margin: 0 auto;
     padding: 0 var(--container-padding);
+
+    @media (max-width: $breakpoint-sm) {
+      gap: $spacing-6;
+    }
 
     @media (min-width: $breakpoint-lg) {
       flex-direction: row;
@@ -35,20 +39,20 @@
   &__image {
     flex: 0 0 100%;
     width: 100%;
-    border-radius: 16px;
+    border-radius: $spacing-4;
     overflow: hidden;
 
     @media (min-width: $breakpoint-md) {
       flex: 0 0 45%;
       width: 45%;
-      border-radius: 16px;
+      border-radius: $spacing-4;
     }
   }
 
   &__img {
     width: 100%;
     height: auto;
-    border-radius: 16px;
+    border-radius: $spacing-4;
     object-fit: cover;
   }
 

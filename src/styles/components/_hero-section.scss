@@ -6,7 +6,7 @@
   width: 100%;
   min-height: auto;
   overflow: hidden;
-  padding: 64px 0;
+  padding: $spacing-16 0;
 
   @media (min-width: $breakpoint-md) {
     padding: 96px 0;
@@ -47,16 +47,16 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: $spacing-6;
 
     @media (min-width: $breakpoint-md) {
       width: 75%;
-      gap: 28px;
+      gap: $spacing-7;
     }
 
     @media (min-width: $breakpoint-lg) {
       width: 60%;
-      gap: 32px;
+      gap: $spacing-8;
     }
 
     @media (min-width: $breakpoint-xl) {
@@ -70,7 +70,7 @@
       @media (min-width: $breakpoint-md) {
         @include text-h1;
         font-size: $font-size-4xl;
-        line-height: 56px;
+        line-height: $spacing-14;
       }
 
       @media (min-width: $breakpoint-lg) {
@@ -85,7 +85,7 @@
       @media (min-width: $breakpoint-md) {
         @include text-h2;
         font-size: $font-size-4xl;
-        line-height: 56px;
+        line-height: $spacing-14;
       }
 
       @media (min-width: $breakpoint-lg) {
@@ -106,7 +106,7 @@
     & .cta-group {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: $spacing-4;
 
       & .btn {
         width: 100%;
@@ -124,7 +124,7 @@
   width: 100%;
   min-height: auto;
   overflow: hidden;
-  padding: 48px 0;
+  padding: $spacing-12 0;
 
   & .container {
     width: 100%;
@@ -156,16 +156,16 @@
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: $spacing-6;
 
     @media (min-width: $breakpoint-md) {
       width: 75%;
-      gap: 28px;
+      gap: $spacing-7;
     }
 
     @media (min-width: $breakpoint-lg) {
       width: 70%;
-      gap: 32px;
+      gap: $spacing-8;
     }
 
     @media (min-width: $breakpoint-xl) {
@@ -178,7 +178,7 @@
 
       @media (min-width: $breakpoint-md) {
         @include text-h3;
-        line-height: 56px;
+        line-height: $spacing-14;
       }
 
       @media (min-width: $breakpoint-lg) {
@@ -199,7 +199,7 @@
     & .cta-group {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: $spacing-4;
 
       & .btn {
         width: 100%;

@@ -23,7 +23,7 @@
   &__cards {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: $spacing-8;
 
     @media (min-width: $breakpoint-md) {
       grid-template-columns: repeat(2, 1fr);
@@ -49,13 +49,11 @@
       grid-template-columns: repeat(3, 1fr);
     }
 
-    // When only 2 cards, limit their max width
     &:has(> :nth-child(2):last-child) {
       grid-template-columns: repeat(2, minmax(0, 400px));
       justify-content: center;
     }
 
-    // When only 1 card, limit its max width
     &:has(> :first-child:last-child) {
       grid-template-columns: minmax(0, 400px);
       justify-content: center;
