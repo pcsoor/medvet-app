@@ -216,7 +216,7 @@
   }
 
   &__content-wrapper {
-    padding: $section-spacing 0;
+    padding: $spacing-8 0 $section-spacing;
   }
 
   &__content {
@@ -257,12 +257,6 @@
   }
 
   &__section {
-    .section-card {
-      background: #fff;
-      padding: $spacing-6;
-      border: 1px solid $border-gray;
-      border-radius: $spacing-4;
-    }
   }
 
   &__text {
@@ -272,28 +266,18 @@
   }
 
   &__qualifications {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: $spacing-3;
-
-    @media (min-width: $breakpoint-md) {
-      grid-template-columns: 1fr 1fr;
-    }
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-2;
   }
 
   &__qualification {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 10px;
-    font-size: 15px;
-    color: $body-gray;
-  }
-
-  &__qualification-dot {
-    width: $spacing-2;
-    height: $spacing-2;
-    border-radius: 50%;
-    background: $primary-gold;
-    flex-shrink: 0;
+    font-size: 14px;
+    color: $primary-blue;
+    background: rgba($primary-blue, 0.06);
+    padding: $spacing-2 $spacing-4;
+    border-radius: 50px;
   }
 }

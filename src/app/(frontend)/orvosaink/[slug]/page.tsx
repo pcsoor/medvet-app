@@ -176,7 +176,6 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                       <div className="doctor-profile__qualifications">
                         {doctor.qualificationsSection.qualifications.map((q) => (
                           <div key={q.id} className="doctor-profile__qualification">
-                            <span className="doctor-profile__qualification-dot" />
                             <span>{q.qualification}</span>
                           </div>
                         ))}

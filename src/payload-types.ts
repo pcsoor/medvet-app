@@ -102,6 +102,7 @@ export interface Config {
     contact: Contact;
     'business-hours': BusinessHour;
     'site-labels': SiteLabel;
+    'price-list': PriceList;
   };
   globalsSelect: {
     'top-bar': TopBarSelect<false> | TopBarSelect<true>;
@@ -110,6 +111,7 @@ export interface Config {
     contact: ContactSelect<false> | ContactSelect<true>;
     'business-hours': BusinessHoursSelect<false> | BusinessHoursSelect<true>;
     'site-labels': SiteLabelsSelect<false> | SiteLabelsSelect<true>;
+    'price-list': PriceListSelect<false> | PriceListSelect<true>;
   };
   locale: null;
   user: User & {
@@ -319,6 +321,11 @@ export interface Page {
             id?: string | null;
             blockName?: string | null;
             blockType: 'contactSection';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'priceList';
           }
       )[]
     | null;
@@ -766,6 +773,12 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        priceList?:
+          | T
+          | {
+              id?: T;
+              blockName?: T;
+            };
       };
   meta?:
     | T
@@ -1176,6 +1189,45 @@ export interface SiteLabel {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "price-list".
+ */
+export interface PriceList {
+  id: string;
+  /**
+   * Maximum 3 árcsoport hozható létre
+   */
+  groups?:
+    | {
+        /**
+         * Pl. 'Alapvizsgálatok', 'Sebészet', 'Fogászat'
+         */
+        groupName: string;
+        /**
+         * Rövid leírás a fejlécben (opcionális)
+         */
+        groupDescription?: string | null;
+        items?:
+          | {
+              name: string;
+              /**
+               * Opcionális rövid megjegyzés (pl. 'fajta és méret függvényében')
+               */
+              note?: string | null;
+              /**
+               * Pl. '5 000 Ft', '15 000 Ft-tól', 'egyedi árazás'
+               */
+              price: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "top-bar_select".
  */
 export interface TopBarSelect<T extends boolean = true> {
@@ -1350,6 +1402,30 @@ export interface SiteLabelsSelect<T extends boolean = true> {
   menuOpenLabel?: T;
   menuCloseLabel?: T;
   mobileNavLabel?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "price-list_select".
+ */
+export interface PriceListSelect<T extends boolean = true> {
+  groups?:
+    | T
+    | {
+        groupName?: T;
+        groupDescription?: T;
+        items?:
+          | T
+          | {
+              name?: T;
+              note?: T;
+              price?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

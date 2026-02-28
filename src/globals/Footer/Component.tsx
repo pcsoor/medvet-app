@@ -146,7 +146,9 @@ export async function Footer() {
         </div>
 
         <div className="footer__divider" />
-        <p className="footer__copyright">{copyrightText}</p>
+        <p className="footer__copyright">
+          {copyrightText?.replace(/\d{4}/, String(new Date().getFullYear())) ?? copyrightText}
+        </p>
       </div>
     </footer>
   )

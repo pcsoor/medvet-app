@@ -17,6 +17,7 @@ import { BusinessHours } from "@/globals/BusinessHours/config"
 import { Contact } from "@/globals/Contact/config"
 import { Footer } from "@/globals/Footer/config"
 import { Header } from "@/globals/Header/config"
+import { PriceList } from "@/globals/PriceList/config"
 import { SiteLabels } from "@/globals/SiteLabels/config"
 import { TopBar } from "@/globals/TopBar/config"
 
@@ -32,7 +33,7 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  globals: [TopBar, Header, Footer, Contact, BusinessHours, SiteLabels],
+  globals: [TopBar, Header, Footer, Contact, BusinessHours, SiteLabels, PriceList],
   collections: [Users, Media, Pages, Services, Doctors, Blog],
   editor: lexicalEditor({
     features: ({ rootFeatures }) => {

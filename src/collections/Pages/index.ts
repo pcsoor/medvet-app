@@ -5,6 +5,7 @@ import { ContactSection } from "@/blocks/ContactSection/config"
 import { Content } from "@/blocks/ContentBlock/config"
 import { ImageText } from "@/blocks/ImageTextBlock/config"
 import { List } from "@/blocks/ListBlock/config"
+import { PriceListBlock } from "@/blocks/PriceListBlock/config"
 import { Hero } from "@/heros/config"
 
 export const Pages: CollectionConfig = {
@@ -83,7 +84,7 @@ export const Pages: CollectionConfig = {
       admin: {
         initCollapsed: true,
       },
-      blocks: [List, Calendar, Content, ImageText, ContactSection],
+      blocks: [List, Calendar, Content, ImageText, ContactSection, PriceListBlock],
     },
   ],
 }
