@@ -7,9 +7,16 @@
   align-items: center;
   justify-content: center;
   gap: $spacing-2;
+  border: 2px solid transparent;
+  border-radius: 14px;
   text-decoration: none;
   cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
   font-weight: 600;
 
   &:focus-visible {
@@ -24,56 +31,42 @@
 
   &__default {
     background-color: $primary-gold;
+    border-color: $primary-gold;
     color: $primary-blue;
-    outline-color: $primary-gold;
-    border-radius: 14px;
 
     &:hover:not(:disabled) {
       background-color: darken-color($primary-gold, 8%);
       border-color: darken-color($primary-gold, 8%);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(black, 0.15);
     }
 
     &:active:not(:disabled) {
       background-color: darken-color($primary-gold, 12%);
+      border-color: darken-color($primary-gold, 12%);
+      transform: translateY(0);
+      box-shadow: none;
     }
   }
 
   &__outline {
-    background-color: transparent;
-    color: $primary-gold;
-    border-radius: $spacing-2;
-    border: 2px solid $primary-gold;
-    position: relative;
-    overflow: hidden;
-    z-index: 1;
-
-    &::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-color: $primary-gold;
-      transform: scaleX(0);
-      transform-origin: right;
-      transition: transform 0.3s ease;
-      z-index: -1;
-    }
+    background-color: rgba(white, 0.08);
+    border-color: rgba($primary-gold, 0.35);
+    color: white;
+    backdrop-filter: blur(8px);
 
     &:hover:not(:disabled) {
-      color: $primary-blue;
-
-      &::before {
-        transform: scaleX(1);
-        transform-origin: left;
-      }
+      background-color: rgba(white, 0.15);
+      border-color: rgba($primary-gold, 0.6);
+      transform: translateY(-1px);
+      box-shadow: 0 2px 8px rgba(black, 0.12);
     }
 
     &:active:not(:disabled) {
-      color: $primary-blue;
-
-      &::before {
-        background-color: darken-color($primary-gold, 8%);
-        transform: scaleX(1);
-      }
+      background-color: rgba(white, 0.1);
+      border-color: rgba($primary-gold, 0.5);
+      transform: translateY(0);
+      box-shadow: none;
     }
   }
 

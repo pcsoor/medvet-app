@@ -2,7 +2,7 @@
 @use "./typography" as *;
 
 html {
-  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
   --container-padding: #{$container-padding};
 
   @media (max-width: $breakpoint-sm) {

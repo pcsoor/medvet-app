@@ -3,10 +3,12 @@ import Link from "next/link"
 import { FunctionComponent } from "react"
 
 import { FadeIn } from "@/components/animations/FadeIn"
+import { NavLink } from "@/components/layout/NavLink"
 import { Media } from "@/components/Media"
 import { BackButton } from "@/components/ui/BackButton"
 import { Button } from "@/components/ui/Button"
 import { Page } from "@/payload-types"
+import { getHref } from "@/utilities/formatLink"
 
 export const LowImpactHero: FunctionComponent<Page["hero"]> = ({
   heading,
@@ -49,20 +51,41 @@ export const LowImpactHero: FunctionComponent<Page["hero"]> = ({
               links.length > 0 &&
               links.map(({ link }, i) => {
                 const isSecondary = link.appearance === "outline"
+                const href = link.type === "custom" ? link.url : getHref(link.reference?.value)
+                if (!href) return null
+                const btn = (
+                  <Button
+                    size="lg"
+                    variant={link.appearance || "default"}
+                    iconLeft={isSecondary ? <Calendar size={18} /> : undefined}
+                  >
+                    {link.label}
+                  </Button>
+                )
+                if (href.includes("#")) {
+                  return (
+                    <NavLink
+                      key={i}
+                      item={{
+                        id: `hero-link-${i}`,
+                        label: link.label,
+                        href,
+                        newTab: link.newTab ?? null,
+                      }}
+                      className={`cta-${link.appearance}`}
+                    >
+                      {btn}
+                    </NavLink>
+                  )
+                }
                 return (
                   <Link
                     key={i}
-                    href={link.url || ""}
+                    href={href}
                     target={link.newTab ? "_blank" : "_self"}
                     className={`cta-${link.appearance}`}
                   >
-                    <Button
-                      size="lg"
-                      variant={link.appearance || "default"}
-                      iconLeft={isSecondary ? <Calendar size={18} /> : undefined}
-                    >
-                      {link.label}
-                    </Button>
+                    {btn}
                   </Link>
                 )
               })}
