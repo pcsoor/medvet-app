@@ -49,7 +49,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <div className="service-content">
         <div className="container">
           <div className="left-col">
-            {service.descriptionSection && service.descriptionSection.longDescription && (
+            {service.descriptionSection?.longDescription?.root && (
               <div className="about-section">
                 <h3 className="service-content__heading">
                   {service.descriptionSection.sectionLabel}

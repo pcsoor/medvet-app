@@ -155,7 +155,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
         <div className="doctor-profile__container">
           <div className="doctor-profile__content">
             <div className="doctor-profile__main">
-              {doctor.introductionSection?.introductionText && (
+              {doctor.introductionSection?.introductionText?.root && (
                 <div className="doctor-profile__section">
                   <h3 className="doctor-profile__heading">
                     {doctor.introductionSection.sectionLabel}
