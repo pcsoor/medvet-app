@@ -406,7 +406,21 @@ export interface Service {
      * A szekció fejléce (pl. 'Áttekintés', 'A szolgáltatásról')
      */
     sectionLabel: string;
-    longDescription?: string | null;
+    longDescription?: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
   };
   /**
    * A szolgáltatás lépéseinek bemutatása
@@ -463,7 +477,21 @@ export interface Doctor {
   photo: string | Media;
   introductionSection: {
     sectionLabel: string;
-    introductionText: string;
+    introductionText: {
+      root: {
+        type: string;
+        children: {
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
   };
   qualificationsSection: {
     sectionLabel: string;

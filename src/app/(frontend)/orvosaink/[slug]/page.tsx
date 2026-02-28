@@ -1,3 +1,4 @@
+import { RichText } from "@payloadcms/richtext-lexical/react"
 import { Clock } from "lucide-react"
 import { notFound } from "next/navigation"
 import { getPayload } from "payload"
@@ -10,6 +11,7 @@ import {
   getWeekRange,
   parseClinicShift,
 } from "@/lib/googleCalendar"
+import { richTextConverters } from "@/utilities/richTextConverters"
 import configPromise from "@payload-config"
 
 import type { SiteLabel } from "@/payload-types"
@@ -158,10 +160,11 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                   <h3 className="doctor-profile__heading">
                     {doctor.introductionSection.sectionLabel}
                   </h3>
-                  <div className="section-card">
-                    <p className="doctor-profile__text">
-                      {doctor.introductionSection.introductionText}
-                    </p>
+                  <div className="section-card rich-text">
+                    <RichText
+                      data={doctor.introductionSection.introductionText}
+                      converters={richTextConverters}
+                    />
                   </div>
                 </div>
               )}

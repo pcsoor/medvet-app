@@ -1,3 +1,4 @@
+import { RichText } from "@payloadcms/richtext-lexical/react"
 import { notFound } from "next/navigation"
 import { getPayload } from "payload"
 
@@ -5,6 +6,7 @@ import { BusinessHoursCard } from "@/components/blocks/BusinessHoursCard"
 import { FaqSection } from "@/components/blocks/FaqSection"
 import { ProcessesSection } from "@/components/blocks/ProcessesSection"
 import { RenderHero } from "@/heros/RenderHero"
+import { richTextConverters } from "@/utilities/richTextConverters"
 import configPromise from "@payload-config"
 
 type ServicePageProps = {
@@ -52,10 +54,11 @@ export default async function ServicePage({ params }: ServicePageProps) {
                 <h3 className="service-content__heading">
                   {service.descriptionSection.sectionLabel}
                 </h3>
-                <div className="section-card">
-                  <p className="about-section__content">
-                    {service.descriptionSection.longDescription}
-                  </p>
+                <div className="section-card rich-text">
+                  <RichText
+                    data={service.descriptionSection.longDescription}
+                    converters={richTextConverters}
+                  />
                 </div>
               </div>
             )}

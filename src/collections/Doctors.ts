@@ -79,7 +79,7 @@ export const Doctors: CollectionConfig = {
         },
         {
           name: "introductionText",
-          type: "textarea",
+          type: "richText",
           required: true,
         },
       ],

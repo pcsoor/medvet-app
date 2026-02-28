@@ -116,11 +116,8 @@ export const Services: CollectionConfig = {
                 },
                 {
                   name: "longDescription",
-                  type: "textarea",
+                  type: "richText",
                   label: "Részletes leírás",
-                  admin: {
-                    rows: 6,
-                  },
                 },
               ],
             },
