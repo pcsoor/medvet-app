@@ -1,7 +1,7 @@
 @use "../base/variables" as *;
 
 .contact-section {
-  background: $background-light-gray;
+  background: transparent;
 }
 
 .contact-section__inner {
@@ -86,11 +86,11 @@
 .contact-form__input {
   width: 100%;
   padding: $spacing-3 14px;
-  border: 1px solid $border-gray;
-  border-radius: $spacing-2;
+  border: 1px solid darken-color($border-gray, 4%);
+  border-radius: $spacing-3;
   font-size: 14px;
   color: $body-gray;
-  background: white;
+  background: $background-light-gray;
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
@@ -125,7 +125,7 @@
   color: #dc2626;
   background: #fef2f2;
   border: 1px solid #fecaca;
-  border-radius: $spacing-2;
+  border-radius: $spacing-3;
   padding: $spacing-3 $spacing-4;
 }
 

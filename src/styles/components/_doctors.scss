@@ -197,18 +197,18 @@
   }
 
   &__name {
-    @include text-h3;
+    @include text-h4;
     color: white;
     margin: 0 0 $spacing-1;
 
     @media (min-width: $breakpoint-md) {
-      @include text-h1;
+      @include text-h2;
       margin: 0 0 $spacing-2;
     }
 
     @media (min-width: $breakpoint-lg) {
-      font-size: 3rem;
-      margin: 0 0 $spacing-3;
+      @include text-h1;
+      margin: 0 0 $spacing-1;
     }
   }
 
@@ -448,7 +448,7 @@
   &__heading {
     @include text-h3;
     color: $primary-blue;
-    margin: 0 0 $spacing-4;
+    margin: 0 0 $spacing-8;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
