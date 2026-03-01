@@ -115,10 +115,17 @@ export function NavLink({ item, className, onClick, children }: NavLinkProps) {
     [item.href, currentPathname, router, onClick],
   )
 
+  const parsed = parseHashHref(item.href)
+  const isActive = parsed
+    ? false
+    : currentPathname === item.href || currentPathname.startsWith(item.href + "/")
+
+  const combinedClassName = [className, isActive ? "is-active" : ""].filter(Boolean).join(" ")
+
   return (
     <Link
       href={item.href}
-      className={className}
+      className={combinedClassName}
       target={item.newTab ? "_blank" : "_self"}
       rel={item.newTab ? "noopener noreferrer" : undefined}
       onClick={handleClick}

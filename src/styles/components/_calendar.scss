@@ -144,7 +144,7 @@
   text-align: center;
   background: $background-light-gray;
   border: 1px solid $border-gray;
-  border-radius: $spacing-2;
+  border-radius: $spacing-3;
 
   &.is-today {
     background: $primary-gold;
@@ -197,7 +197,7 @@
   flex-direction: column;
   background: white;
   border: 1px solid $border-gray;
-  border-radius: 10px;
+  border-radius: $spacing-4;
   padding: $spacing-2;
   transition: box-shadow 0.2s ease;
 
@@ -247,7 +247,7 @@
   gap: 2px;
   padding: $spacing-2 10px;
   background: $background-light-gray;
-  border-radius: 6px;
+  border-radius: $spacing-3;
   text-decoration: none;
   transition: all 200ms ease;
 
@@ -298,7 +298,7 @@
   grid-row: span var(--slot-rows, 2);
   background: white;
   border: 1px solid $border-gray;
-  border-radius: 10px;
+  border-radius: $spacing-4;
   font-size: 14px;
   color: $body-light-gray;
 }

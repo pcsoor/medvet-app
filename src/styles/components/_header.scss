@@ -77,6 +77,10 @@
         &:hover {
           color: $primary-gold;
         }
+
+        &.is-active {
+          color: $primary-gold;
+        }
       }
     }
   }
@@ -177,6 +181,10 @@
         transition: color 200ms ease;
 
         &:hover {
+          color: $primary-gold;
+        }
+
+        &.is-active {
           color: $primary-gold;
         }
       }

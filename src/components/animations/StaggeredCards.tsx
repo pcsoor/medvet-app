@@ -41,7 +41,7 @@ export function StaggeredCards({ children, className }: StaggeredCardsProps) {
           observer.disconnect()
         }
       },
-      { threshold: 0.1, rootMargin: "-60px 0px" },
+      { threshold: 0, rootMargin: "0px 0px" },
     )
 
     observer.observe(container)
