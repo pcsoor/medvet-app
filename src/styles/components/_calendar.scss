@@ -131,6 +131,7 @@
   display: grid;
   grid-row: 1 / -1;
   grid-template-rows: subgrid;
+  align-items: start;
   gap: $spacing-3;
 }
 
@@ -290,11 +291,17 @@
   padding: $spacing-2 0;
 }
 
+// Slot spacer (time-aligned positioning on desktop/tablet)
+.calendar-slot-spacer {
+  display: block;
+}
+
 // Closed day
 .calendar-closed-card {
   display: flex;
   align-items: center;
   justify-content: center;
+  align-self: stretch;
   grid-row: span var(--slot-rows, 2);
   background: white;
   border: 1px solid $border-gray;
@@ -436,15 +443,33 @@
   }
 
   .calendar-grid {
-    grid-template-columns: repeat(7, 100%);
-    gap: $spacing-3;
-    align-items: center;
+    display: flex;
+    overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 0;
+    column-gap: $spacing-6;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 
   .calendar-day-column {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex: 0 0 100%;
     scroll-snap-align: center;
+    gap: $spacing-3;
+  }
+
+  .calendar-slot-spacer {
+    display: none;
+  }
+
+  .calendar-closed-card {
+    grid-row: unset;
   }
 
   .calendar-day-header {

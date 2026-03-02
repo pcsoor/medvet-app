@@ -163,8 +163,32 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
     }
   })
 
-  const maxSlots = Math.max(...days.map((day) => (day.isClosed ? 1 : day.slots.length)), 1)
+  let hasMorning = false
+  let hasAfternoon = false
+  for (const day of days) {
+    if (!day.isClosed) {
+      for (const { slot } of day.slots) {
+        if (slot.openingHour < 12) hasMorning = true
+        else hasAfternoon = true
+      }
+    }
+  }
+  const needsBothRows = hasMorning && hasAfternoon
+
+  const maxSlots = needsBothRows ? 2 : 1
   const dateStrings = days.map((day) => day.dateString)
+
+  const daySlotGrids = days.map((day) => {
+    if (day.isClosed) return null
+    if (!needsBothRows) return day.slots.map((sw) => sw)
+
+    const morning = day.slots.filter(({ slot }) => slot.openingHour < 12)
+    const afternoon = day.slots.filter(({ slot }) => slot.openingHour >= 12)
+    return [
+      morning.length > 0 ? morning[0] : null,
+      afternoon.length > 0 ? afternoon[0] : null,
+    ] as (SlotWithDoctors | null)[]
+  })
 
   const navLabels = {
     prevWeek: siteLabels.calendarPrevWeek ?? "Előző hét",
@@ -184,66 +208,83 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
       />
 
       <CalendarGrid dateStrings={dateStrings} slotRows={maxSlots} weekOffset={weekOffset}>
-        {days.map((day) => (
-          <div key={day.dateString} className="calendar-day-column" data-date={day.dateString}>
-            <div className={`calendar-day-header${day.specialLabel ? " is-special" : ""}`}>
-              <span className="calendar-day-name">{day.dayName}</span>
-              <span className="calendar-day-date">{day.date.getDate()}</span>
-              {day.specialLabel && (
-                <span className="calendar-special-info" title={day.specialLabel}>
-                  i
-                </span>
+        {days.map((day, dayIndex) => {
+          const grid = daySlotGrids[dayIndex]
+
+          return (
+            <div key={day.dateString} className="calendar-day-column" data-date={day.dateString}>
+              <div className={`calendar-day-header${day.specialLabel ? " is-special" : ""}`}>
+                <span className="calendar-day-name">{day.dayName}</span>
+                <span className="calendar-day-date">{day.date.getDate()}</span>
+                {day.specialLabel && (
+                  <span className="calendar-special-info" title={day.specialLabel}>
+                    i
+                  </span>
+                )}
+              </div>
+
+              {day.isClosed ? (
+                <div className="calendar-closed-card">
+                  <span>{closedLabel}</span>
+                </div>
+              ) : (
+                grid?.map((cell, cellIndex) => {
+                  if (!cell) {
+                    return (
+                      <div
+                        key={`spacer-${cellIndex}`}
+                        className="calendar-slot-spacer"
+                        aria-hidden="true"
+                      />
+                    )
+                  }
+
+                  const { slot, doctors } = cell
+                  return (
+                    <div key={slot.id} className="calendar-slot-card">
+                      <div className="calendar-slot-time">
+                        <Clock size={15} className="calendar-slot-time-icon" />
+                        {slot.openingTime} - {slot.closingTime}
+                      </div>
+                      <div className="calendar-slot-doctors">
+                        {doctors.map((doctor, idx) => {
+                          const doctorSlug = doctor.fullProfile?.slug
+                          const content = (
+                            <>
+                              <span className="calendar-doctor-name">{doctor.name}</span>
+                              <span className="calendar-doctor-position">{doctor.position}</span>
+                            </>
+                          )
+
+                          if (doctorSlug) {
+                            return (
+                              <Link
+                                key={`${doctor.shortName}-${idx}`}
+                                href={`/orvosaink/${doctorSlug}`}
+                                className="calendar-doctor calendar-doctor-link"
+                              >
+                                {content}
+                              </Link>
+                            )
+                          }
+
+                          return (
+                            <div key={`${doctor.shortName}-${idx}`} className="calendar-doctor">
+                              {content}
+                            </div>
+                          )
+                        })}
+                        {doctors.length === 0 && (
+                          <div className="calendar-no-doctor">{noScheduleLabel}</div>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })
               )}
             </div>
-
-            {day.isClosed ? (
-              <div className="calendar-closed-card">
-                <span>{closedLabel}</span>
-              </div>
-            ) : (
-              day.slots.map(({ slot, doctors }) => (
-                <div key={slot.id} className="calendar-slot-card">
-                  <div className="calendar-slot-time">
-                    <Clock size={15} className="calendar-slot-time-icon" />
-                    {slot.openingTime} - {slot.closingTime}
-                  </div>
-                  <div className="calendar-slot-doctors">
-                    {doctors.map((doctor, idx) => {
-                      const doctorSlug = doctor.fullProfile?.slug
-                      const content = (
-                        <>
-                          <span className="calendar-doctor-name">{doctor.name}</span>
-                          <span className="calendar-doctor-position">{doctor.position}</span>
-                        </>
-                      )
-
-                      if (doctorSlug) {
-                        return (
-                          <Link
-                            key={`${doctor.shortName}-${idx}`}
-                            href={`/orvosaink/${doctorSlug}`}
-                            className="calendar-doctor calendar-doctor-link"
-                          >
-                            {content}
-                          </Link>
-                        )
-                      }
-
-                      return (
-                        <div key={`${doctor.shortName}-${idx}`} className="calendar-doctor">
-                          {content}
-                        </div>
-                      )
-                    })}
-                    {doctors.length === 0 && (
-                      <div className="calendar-no-doctor">{noScheduleLabel}</div>
-                    )}
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        ))}
+          )
+        })}
       </CalendarGrid>
     </section>
   )

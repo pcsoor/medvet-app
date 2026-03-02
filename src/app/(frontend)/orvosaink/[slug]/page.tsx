@@ -99,6 +99,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
 
   const dayNames = parseDayNames(siteLabels.calendarDayNames)
   const weeklyScheduleLabel = siteLabels.doctorWeeklySchedule ?? "E heti időpontok"
+  const notAvailableLabel = siteLabels.doctorNotAvailable ?? "nem rendel"
   const sidebarTitle = siteLabels.doctorSidebarTitle ?? "Elérhetőség"
 
   const availability = doctor.shortName
@@ -143,10 +144,15 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                           key={day.dateString}
                           className={`doctor-profile__availability-day${day.isToday ? " is-today" : ""}${day.shifts.length === 0 ? " is-closed" : ""}`}
                         >
-                          <span className="doctor-profile__availability-day-name">
-                            <span className="doctor-profile__day-full">{day.dayName}</span>
-                            <span className="doctor-profile__day-short">
-                              {day.dayName.slice(0, 2)}
+                          <span className="doctor-profile__availability-day-info">
+                            <span className="doctor-profile__availability-day-name">
+                              <span className="doctor-profile__day-full">{day.dayName}</span>
+                              <span className="doctor-profile__day-short">
+                                {day.dayName.slice(0, 2)}
+                              </span>
+                            </span>
+                            <span className="doctor-profile__availability-date">
+                              {day.date.getDate()}
                             </span>
                           </span>
                           {day.shifts.length > 0 ? (
@@ -156,7 +162,9 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                               ))}
                             </div>
                           ) : (
-                            <span className="doctor-profile__availability-closed">-</span>
+                            <span className="doctor-profile__availability-closed">
+                              {notAvailableLabel}
+                            </span>
                           )}
                         </div>
                       ))}
