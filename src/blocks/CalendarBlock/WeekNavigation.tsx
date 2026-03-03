@@ -33,12 +33,17 @@ export function WeekNavigation({
   const [isPending, startTransition] = useTransition()
 
   const navigateToWeek = useCallback(
-    (offset: number) => {
+    (offset: number, options?: { scrollToDay?: string }) => {
       const params = new URLSearchParams(searchParams.toString())
       if (offset === 0) {
         params.delete("week")
       } else {
         params.set("week", offset.toString())
+      }
+      if (options?.scrollToDay) {
+        params.set("day", options.scrollToDay)
+      } else {
+        params.delete("day")
       }
       const queryString = params.toString()
       startTransition(() => {
@@ -69,7 +74,11 @@ export function WeekNavigation({
         {!isCurrentWeek && (
           <button
             className="calendar-today-button"
-            onClick={() => navigateToWeek(0)}
+            onClick={() => {
+              const now = new Date()
+              const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
+              navigateToWeek(0, { scrollToDay: todayStr })
+            }}
             disabled={isPending}
             aria-label={labels.todayAriaLabel}
           >

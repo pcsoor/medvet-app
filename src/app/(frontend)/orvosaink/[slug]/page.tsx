@@ -148,7 +148,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                             <span className="doctor-profile__availability-day-name">
                               <span className="doctor-profile__day-full">{day.dayName}</span>
                               <span className="doctor-profile__day-short">
-                                {day.dayName.slice(0, 2)}
+                                {day.dayName.slice(0, 3)}
                               </span>
                             </span>
                             <span className="doctor-profile__availability-date">

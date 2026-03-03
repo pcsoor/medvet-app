@@ -19,6 +19,7 @@ import type { SiteLabel } from "@/payload-types"
 
 interface CalendarBlockProps {
   weekOffset?: number
+  scrollToDate?: string | null
 }
 
 const DAY_MAP: Record<string, number> = {
@@ -43,7 +44,7 @@ function parseDayNames(raw: string | null | undefined): string[] {
   return ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
 }
 
-export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
+export async function CalendarBlock({ weekOffset = 0, scrollToDate }: CalendarBlockProps) {
   const payload = await getPayload({ config: configPromise })
 
   const [businessHours, siteLabels] = await Promise.all([
@@ -55,6 +56,8 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
   const closedLabel = siteLabels.calendarClosed ?? "Zárva"
   const noScheduleLabel = siteLabels.calendarNoSchedule ?? "Még nincs beosztás"
   const doctorFallbackPosition = siteLabels.calendarDoctorFallbackPosition ?? "Állatorvos"
+  const morningLabel = "Délelőtt"
+  const afternoonLabel = "Délután"
 
   let events: Awaited<ReturnType<typeof getCalendarEventsForWeek>> = []
   try {
@@ -207,7 +210,19 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
         labels={navLabels}
       />
 
-      <CalendarGrid dateStrings={dateStrings} slotRows={maxSlots} weekOffset={weekOffset}>
+      <CalendarGrid
+        dateStrings={dateStrings}
+        slotRows={maxSlots}
+        weekOffset={weekOffset}
+        scrollToDate={scrollToDate}
+      >
+        {needsBothRows && (
+          <div className="calendar-row-labels">
+            <div className="calendar-row-label-spacer" />
+            <span className="calendar-row-label">{morningLabel}</span>
+            <span className="calendar-row-label is-afternoon">{afternoonLabel}</span>
+          </div>
+        )}
         {days.map((day, dayIndex) => {
           const grid = daySlotGrids[dayIndex]
 
@@ -229,11 +244,12 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
                 </div>
               ) : (
                 grid?.map((cell, cellIndex) => {
+                  const isAfternoon = needsBothRows && cellIndex === 1
                   if (!cell) {
                     return (
                       <div
                         key={`spacer-${cellIndex}`}
-                        className="calendar-slot-spacer"
+                        className={`calendar-slot-spacer${isAfternoon ? " is-afternoon" : ""}`}
                         aria-hidden="true"
                       />
                     )
@@ -241,7 +257,10 @@ export async function CalendarBlock({ weekOffset = 0 }: CalendarBlockProps) {
 
                   const { slot, doctors } = cell
                   return (
-                    <div key={slot.id} className="calendar-slot-card">
+                    <div
+                      key={slot.id}
+                      className={`calendar-slot-card${isAfternoon ? " is-afternoon" : ""}`}
+                    >
                       <div className="calendar-slot-time">
                         <Clock size={15} className="calendar-slot-time-icon" />
                         {slot.openingTime} - {slot.closingTime}

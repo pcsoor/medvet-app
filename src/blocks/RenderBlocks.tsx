@@ -24,6 +24,7 @@ interface RenderBlocksProps {
   blocks: NonNullable<Page["layout"]>
   searchParams?: {
     week?: string
+    day?: string
   }
 }
 
@@ -48,6 +49,7 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
                         -4,
                         Math.min(4, parseInt(searchParams?.week || "0", 10) || 0),
                       ),
+                      scrollToDate: searchParams?.day || null,
                     }
                   : {}
 

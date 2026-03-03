@@ -111,7 +111,7 @@
 
   &__hero {
     background: $background-light-gray;
-    padding-bottom: 50px;
+    padding-bottom: 32px;
     position: relative;
     border-bottom: 1px solid $border-gray;
 
@@ -185,7 +185,7 @@
     min-width: 0;
     width: 100%;
     text-align: center;
-    padding-bottom: $spacing-6;
+    padding-bottom: $spacing-5;
 
     @media (min-width: $breakpoint-md) {
       text-align: left;
@@ -253,11 +253,23 @@
 
   &__availability-grid {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    gap: $spacing-2;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: $spacing-2;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    scrollbar-width: none;
 
     @media (min-width: $breakpoint-md) {
-      flex-direction: row;
-      gap: $spacing-2;
+      overflow-x: visible;
+      scroll-snap-type: none;
+      padding-bottom: 0;
       align-items: stretch;
       justify-content: flex-start;
     }
@@ -265,48 +277,31 @@
 
   &__availability-day {
     display: flex;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: $spacing-2;
-    padding: $spacing-2 $spacing-3;
-    position: relative;
-    border-radius: 0;
-    background: transparent;
-    border: 1px solid transparent;
-    border-bottom: 1px solid rgba($border-gray, 0.6);
+    justify-content: flex-start;
+    gap: $spacing-1;
+    scroll-snap-align: start;
+    flex: 0 0 auto;
+    min-width: 90px;
+    min-height: 100px;
+    padding: $spacing-3 $spacing-3;
+    border-radius: $spacing-3;
+    border: 1px solid $border-gray;
+    background: white;
     transition:
       background-color 150ms ease,
       border-color 150ms ease;
 
-    &:last-child {
-      border-bottom: none;
-    }
-
     @media (min-width: $breakpoint-md) {
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      gap: $spacing-1;
       flex: 1;
       min-width: 0;
-      padding: $spacing-3 $spacing-2;
-      border-radius: $spacing-3;
-      border: 1px solid $border-gray;
-      border-bottom: 1px solid $border-gray;
-      background: white;
+      width: auto;
     }
 
     &.is-today {
-      background: rgba($primary-gold, 0.12);
-      border-radius: $spacing-3;
-      border-bottom-color: transparent;
-
-      @media (min-width: $breakpoint-md) {
-        background: rgba($primary-gold, 0.18);
-        border-color: rgba($primary-gold, 0.35);
-        border-radius: $spacing-3;
-      }
+      background: rgba($primary-gold, 0.18);
+      border-color: rgba($primary-gold, 0.35);
 
       .doctor-profile__availability-day-name {
         color: darken-color($primary-gold, 20%);
@@ -319,6 +314,9 @@
     }
 
     &.is-closed {
+      background: $background-light-gray;
+      border-color: rgba($border-gray, 0.6);
+
       .doctor-profile__availability-day-name {
         color: $body-light-gray;
       }
@@ -327,20 +325,11 @@
         color: $body-light-gray;
         opacity: 0.7;
       }
-
-      @media (min-width: $breakpoint-md) {
-        background: $background-light-gray;
-        border-color: rgba($border-gray, 0.6);
-      }
     }
 
     &.is-today.is-closed {
-      background: rgba($primary-gold, 0.08);
-
-      @media (min-width: $breakpoint-md) {
-        background: rgba($primary-gold, 0.1);
-        border-color: rgba($primary-gold, 0.2);
-      }
+      background: rgba($primary-gold, 0.1);
+      border-color: rgba($primary-gold, 0.2);
 
       .doctor-profile__availability-day-name {
         color: darken-color($primary-gold, 18%);
@@ -351,82 +340,52 @@
 
   &__availability-day-info {
     display: flex;
+    flex-direction: column;
     align-items: center;
-
-    @media (min-width: $breakpoint-md) {
-      flex-direction: column;
-      align-items: center;
-      gap: $spacing-1;
-    }
+    gap: $spacing-1;
   }
 
   &__availability-day-name {
-    font-size: 13px;
-    font-weight: 500;
+    font-size: 11px;
+    font-weight: 700;
     color: $primary-blue;
-    text-align: left;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     line-height: 1.3;
-
-    @media (min-width: $breakpoint-md) {
-      font-size: 11px;
-      font-weight: 700;
-      text-align: center;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
   }
 
   &__availability-date {
-    display: none;
-
-    @media (min-width: $breakpoint-md) {
-      display: block;
-      font-size: 20px;
-      font-weight: 700;
-      color: $primary-blue;
-      line-height: 1;
-      margin-bottom: $spacing-1;
-    }
+    display: block;
+    font-size: 20px;
+    font-weight: 700;
+    color: $primary-blue;
+    line-height: 1;
+    margin-bottom: $spacing-1;
   }
 
   &__day-full {
-    display: inline;
-
-    @media (min-width: $breakpoint-md) {
-      display: none;
-    }
+    display: none;
   }
 
   &__day-short {
-    display: none;
-
-    @media (min-width: $breakpoint-md) {
-      display: inline;
-    }
+    display: inline;
   }
 
   &__availability-times {
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-
-    @media (min-width: $breakpoint-md) {
-      align-items: center;
-      flex: 1;
-      justify-content: center;
-    }
+    align-items: center;
+    flex: 1;
+    justify-content: center;
 
     span {
-      font-size: 13px;
+      font-size: 12px;
       color: $body-gray;
       line-height: 1.6;
       white-space: nowrap;
       font-weight: 600;
       letter-spacing: 0.01em;
-
-      @media (min-width: $breakpoint-md) {
-        font-size: 12px;
-      }
 
       @media (min-width: $breakpoint-lg) {
         font-size: 13px;
@@ -435,18 +394,14 @@
   }
 
   &__availability-closed {
-    font-size: 12px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
     color: $body-light-gray;
     line-height: 1.5;
-
-    @media (min-width: $breakpoint-md) {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 11px;
-      opacity: 0.8;
-    }
+    opacity: 0.8;
   }
 
   // Content area
@@ -528,12 +483,11 @@
     color: $primary-blue;
     background: white;
     border: 1px solid $border-gray;
-    padding: $spacing-1 $spacing-3;
-    border-radius: $spacing-2;
+    padding: $spacing-1 $spacing-2;
+    border-radius: $spacing-3;
 
     @media (min-width: $breakpoint-md) {
       font-size: 13px;
-      padding: 6px $spacing-4;
     }
   }
 }

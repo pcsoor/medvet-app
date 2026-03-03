@@ -6,6 +6,7 @@ interface CalendarGridProps {
   dateStrings: string[]
   slotRows: number
   weekOffset: number
+  scrollToDate?: string | null
   children: React.ReactNode
 }
 
@@ -17,7 +18,13 @@ function getLocalTodayString(): string {
   return `${year}-${month}-${day}`
 }
 
-export function CalendarGrid({ dateStrings, slotRows, weekOffset, children }: CalendarGridProps) {
+export function CalendarGrid({
+  dateStrings,
+  slotRows,
+  weekOffset,
+  scrollToDate,
+  children,
+}: CalendarGridProps) {
   const gridRef = useRef<HTMLDivElement>(null)
   const prevOffsetRef = useRef(weekOffset)
   const [activeDay, setActiveDay] = useState(0)
@@ -43,6 +50,12 @@ export function CalendarGrid({ dateStrings, slotRows, weekOffset, children }: Ca
     return () => grid.removeEventListener("scroll", updateActiveDay)
   }, [updateActiveDay])
 
+  const scrollToColumn = useCallback((grid: HTMLElement, column: HTMLElement) => {
+    const gridLeft = grid.getBoundingClientRect().left
+    const columnLeft = column.getBoundingClientRect().left
+    grid.scrollLeft += columnLeft - gridLeft
+  }, [])
+
   useEffect(() => {
     const grid = gridRef.current
     if (!grid) return
@@ -66,6 +79,18 @@ export function CalendarGrid({ dateStrings, slotRows, weekOffset, children }: Ca
     grid.style.opacity = "1"
     grid.style.transform = "translateX(0)"
 
+    const todayString = getLocalTodayString()
+    const targetDate = scrollToDate || (dateStrings.includes(todayString) ? todayString : null)
+    const targetColumn = targetDate
+      ? grid.querySelector<HTMLElement>(`.calendar-day-column[data-date="${targetDate}"]`)
+      : null
+
+    if (targetColumn) {
+      scrollToColumn(grid, targetColumn)
+    } else {
+      grid.scrollLeft = 0
+    }
+
     const timer = setTimeout(() => {
       grid.style.transition = ""
       grid.style.opacity = ""
@@ -73,7 +98,7 @@ export function CalendarGrid({ dateStrings, slotRows, weekOffset, children }: Ca
     }, duration)
 
     return () => clearTimeout(timer)
-  }, [weekOffset])
+  }, [weekOffset, scrollToDate, dateStrings, scrollToColumn])
 
   useEffect(() => {
     const grid = gridRef.current
@@ -100,14 +125,12 @@ export function CalendarGrid({ dateStrings, slotRows, weekOffset, children }: Ca
       marked.push(card)
     })
 
-    const gridLeft = grid.getBoundingClientRect().left
-    const columnLeft = todayColumn.getBoundingClientRect().left
-    grid.scrollLeft += columnLeft - gridLeft
+    scrollToColumn(grid, todayColumn)
 
     return () => {
       marked.forEach((el) => el.classList.remove("is-today"))
     }
-  }, [dateStrings])
+  }, [dateStrings, scrollToColumn])
 
   return (
     <>

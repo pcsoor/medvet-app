@@ -123,16 +123,69 @@
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   grid-template-rows: auto repeat(var(--slot-rows, 2), auto);
-  gap: $spacing-3;
   align-items: stretch;
+  border: 1px solid $border-gray;
+  border-radius: $spacing-4;
+  background: white;
+
+  @media (min-width: 1281px) {
+    overflow: hidden;
+  }
+
+  @media (min-width: 1281px) {
+    &:has(.calendar-row-labels) {
+      grid-template-columns: auto repeat(7, 1fr);
+    }
+  }
+}
+
+.calendar-row-labels {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
+  border-right: 1px solid $border-gray;
+}
+
+.calendar-row-label-spacer {
+  background: $background-light-gray;
+  border-bottom: 1px solid $border-gray;
+}
+
+.calendar-row-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-2 $spacing-3;
+  font-size: 11px;
+  font-weight: 600;
+  color: $body-light-gray;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  position: relative;
+
+  &.is-afternoon::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: $border-gray;
+  }
 }
 
 .calendar-day-column {
   display: grid;
   grid-row: 1 / -1;
   grid-template-rows: subgrid;
-  align-items: start;
-  gap: $spacing-3;
+  align-items: stretch;
+
+  & + & {
+    border-left: 1px solid $border-gray;
+  }
 }
 
 .calendar-day-header {
@@ -144,12 +197,10 @@
   padding: 10px $spacing-2;
   text-align: center;
   background: $background-light-gray;
-  border: 1px solid $border-gray;
-  border-radius: $spacing-3;
+  border-bottom: 1px solid $border-gray;
 
   &.is-today {
     background: $primary-gold;
-    border-color: $primary-gold;
   }
 }
 
@@ -160,7 +211,7 @@
 }
 
 .calendar-day-date {
-  font-size: 18px;
+  font-size: 22px;
   font-weight: 700;
   color: $primary-blue;
   line-height: 1;
@@ -196,19 +247,7 @@
 .calendar-slot-card {
   display: flex;
   flex-direction: column;
-  background: white;
-  border: 1px solid $border-gray;
-  border-radius: $spacing-4;
   padding: $spacing-2;
-  transition: box-shadow 0.2s ease;
-
-  &:hover {
-    box-shadow: 0 2px $spacing-2 rgba(0, 0, 0, 0.06);
-  }
-
-  &.is-today {
-    border-color: rgba($primary-gold, 0.5);
-  }
 }
 
 .calendar-slot-time {
@@ -296,6 +335,12 @@
   display: block;
 }
 
+// Morning/afternoon divider
+.calendar-slot-card.is-afternoon,
+.calendar-slot-spacer.is-afternoon {
+  border-top: 1px solid $border-gray;
+}
+
 // Closed day
 .calendar-closed-card {
   display: flex;
@@ -304,8 +349,6 @@
   align-self: stretch;
   grid-row: span var(--slot-rows, 2);
   background: white;
-  border: 1px solid $border-gray;
-  border-radius: $spacing-4;
   font-size: 14px;
   color: $body-light-gray;
 }
@@ -342,23 +385,21 @@
 // Responsive
 
 @media (max-width: $breakpoint-xl) {
-  .calendar-grid {
-    gap: $spacing-2;
-  }
-
   .calendar-slot-card {
     padding: $spacing-2;
   }
+
+  .calendar-row-labels {
+    display: none;
+  }
 }
 
-@media (max-width: $breakpoint-lg) {
+@media (max-width: $breakpoint-xl) {
   .calendar-grid {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     -webkit-overflow-scrolling: touch;
     grid-template-columns: repeat(7, calc((100% - $spacing-4) / 3));
-    gap: $spacing-2;
-    padding-bottom: $spacing-3;
 
     scrollbar-width: thin;
     &::-webkit-scrollbar {
@@ -376,7 +417,6 @@
 
   .calendar-day-column {
     scroll-snap-align: start;
-    gap: $spacing-2;
   }
 
   .calendar-nav-button span {
@@ -443,11 +483,10 @@
   }
 
   .calendar-grid {
-    display: flex;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: 0;
-    column-gap: $spacing-6;
+    grid-template-columns: repeat(7, 100%);
     scrollbar-width: none;
 
     &::-webkit-scrollbar {
@@ -456,20 +495,15 @@
   }
 
   .calendar-day-column {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    flex: 0 0 100%;
     scroll-snap-align: center;
-    gap: $spacing-3;
+
+    & + & {
+      border-left: none;
+    }
   }
 
   .calendar-slot-spacer {
-    display: none;
-  }
-
-  .calendar-closed-card {
-    grid-row: unset;
+    display: block;
   }
 
   .calendar-day-header {
@@ -488,7 +522,7 @@
   }
 
   .calendar-slot-card {
-    padding: $spacing-4;
+    padding: $spacing-2;
   }
 
   .calendar-slot-time {
