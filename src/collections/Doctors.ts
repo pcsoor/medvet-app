@@ -98,6 +98,11 @@ export const Doctors: CollectionConfig = {
         {
           name: "qualifications",
           type: "array",
+          admin: {
+            components: {
+              RowLabel: "@/fields/RowLabels#QualificationRowLabel",
+            },
+          },
           fields: [
             {
               name: "qualification",

@@ -55,6 +55,11 @@ export const Footer: GlobalConfig = {
       name: "links",
       type: "array",
       label: "Linkek",
+      admin: {
+        components: {
+          RowLabel: "@/fields/RowLabels#LabelRowLabel",
+        },
+      },
       fields: navLinkFields,
     },
   ],

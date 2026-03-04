@@ -143,7 +143,10 @@ export const Services: CollectionConfig = {
                   label: "Lépések",
                   admin: {
                     description: "A folyamat egyes lépéseinek leírása sorrendben",
-                    initCollapsed: false,
+                    initCollapsed: true,
+                    components: {
+                      RowLabel: "@/fields/RowLabels#StepRowLabel",
+                    },
                   },
                   fields: [
                     {
@@ -179,7 +182,10 @@ export const Services: CollectionConfig = {
                   type: "array",
                   label: "Kérdések",
                   admin: {
-                    initCollapsed: false,
+                    initCollapsed: true,
+                    components: {
+                      RowLabel: "@/fields/RowLabels#QuestionRowLabel",
+                    },
                   },
                   labels: {
                     singular: "Kérdés",

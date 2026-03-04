@@ -5,6 +5,7 @@ import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BlocksFeatureClient as BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { SlugField as SlugField_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
+import { LinkGroupRowLabel as LinkGroupRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/fields/RowLabels'
 import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { UploadFeatureClient as UploadFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BlockquoteFeatureClient as BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
@@ -29,6 +30,15 @@ import { MetaTitleComponent as MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c08
 import { MetaDescriptionComponent as MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { MetaImageComponent as MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
 import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 } from '@payloadcms/plugin-seo/client'
+import { StepRowLabel as StepRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/fields/RowLabels'
+import { QuestionRowLabel as QuestionRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/fields/RowLabels'
+import { QualificationRowLabel as QualificationRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/fields/RowLabels'
+import { LabelRowLabel as LabelRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/fields/RowLabels'
+import { TimeSlotRowLabel as TimeSlotRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/fields/RowLabels'
+import { DayRowLabel as DayRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/fields/RowLabels'
+import { SpecialDayRowLabel as SpecialDayRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/fields/RowLabels'
+import { ItemRowLabel as ItemRowLabel_6035624cffe9d4ed11dc48d58c39633e } from '@/globals/PriceList/ItemRowLabel'
+import { GroupRowLabel as GroupRowLabel_11dfd6912ad62df5e7ce0c3ae7366926 } from '@/globals/PriceList/GroupRowLabel'
 
 export const importMap = {
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -38,6 +48,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BlocksFeatureClient": BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/ui#SlugField": SlugField_3817bf644402e67bfe6577f60ef982de,
+  "@/fields/RowLabels#LinkGroupRowLabel": LinkGroupRowLabel_68d35ead5fc0bb4a6089201e765040fa,
   "@payloadcms/richtext-lexical/client#HorizontalRuleFeatureClient": HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#UploadFeatureClient": UploadFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BlockquoteFeatureClient": BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
@@ -61,5 +72,14 @@ export const importMap = {
   "@payloadcms/plugin-seo/client#MetaTitleComponent": MetaTitleComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaDescriptionComponent": MetaDescriptionComponent_a8a977ebc872c5d5ea7ee689724c0860,
   "@payloadcms/plugin-seo/client#MetaImageComponent": MetaImageComponent_a8a977ebc872c5d5ea7ee689724c0860,
-  "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860
+  "@payloadcms/plugin-seo/client#PreviewComponent": PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860,
+  "@/fields/RowLabels#StepRowLabel": StepRowLabel_68d35ead5fc0bb4a6089201e765040fa,
+  "@/fields/RowLabels#QuestionRowLabel": QuestionRowLabel_68d35ead5fc0bb4a6089201e765040fa,
+  "@/fields/RowLabels#QualificationRowLabel": QualificationRowLabel_68d35ead5fc0bb4a6089201e765040fa,
+  "@/fields/RowLabels#LabelRowLabel": LabelRowLabel_68d35ead5fc0bb4a6089201e765040fa,
+  "@/fields/RowLabels#TimeSlotRowLabel": TimeSlotRowLabel_68d35ead5fc0bb4a6089201e765040fa,
+  "@/fields/RowLabels#DayRowLabel": DayRowLabel_68d35ead5fc0bb4a6089201e765040fa,
+  "@/fields/RowLabels#SpecialDayRowLabel": SpecialDayRowLabel_68d35ead5fc0bb4a6089201e765040fa,
+  "@/globals/PriceList/ItemRowLabel#ItemRowLabel": ItemRowLabel_6035624cffe9d4ed11dc48d58c39633e,
+  "@/globals/PriceList/GroupRowLabel#GroupRowLabel": GroupRowLabel_11dfd6912ad62df5e7ce0c3ae7366926
 }

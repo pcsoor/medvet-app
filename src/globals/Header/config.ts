@@ -23,6 +23,11 @@ export const Header: GlobalConfig = {
       name: "links",
       label: "Linkek",
       type: "array",
+      admin: {
+        components: {
+          RowLabel: "@/fields/RowLabels#LabelRowLabel",
+        },
+      },
       fields: navLinkFields,
       minRows: 1,
       maxRows: 7,

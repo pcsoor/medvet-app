@@ -54,17 +54,16 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
                   : {}
 
               return (
-                <div key={index}>
-                  <Suspense
-                    fallback={
-                      <div className="loading-spinner">
-                        <div className="loading-spinner__icon" />
-                      </div>
-                    }
-                  >
-                    <Block {...block} {...extraProps} blockIndex={index} disableInnerContainer />
-                  </Suspense>
-                </div>
+                <Suspense
+                  key={index}
+                  fallback={
+                    <div className="loading-spinner">
+                      <div className="loading-spinner__icon" />
+                    </div>
+                  }
+                >
+                  <Block {...block} {...extraProps} blockIndex={index} disableInnerContainer />
+                </Suspense>
               )
             }
           }

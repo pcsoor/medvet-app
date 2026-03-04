@@ -11,14 +11,17 @@ export const PriceList: GlobalConfig = {
       name: "groups",
       type: "array",
       label: "Árcsoportok",
-      maxRows: 3,
+      maxRows: 25,
       labels: {
         singular: "Árcsoport",
         plural: "Árcsoportok",
       },
       admin: {
-        description: "Maximum 3 árcsoport hozható létre",
-        initCollapsed: false,
+        description: "Maximum 25 árcsoport hozható létre",
+        initCollapsed: true,
+        components: {
+          RowLabel: "@/globals/PriceList/GroupRowLabel#GroupRowLabel",
+        },
       },
       fields: [
         {
@@ -47,7 +50,10 @@ export const PriceList: GlobalConfig = {
             plural: "Tételek",
           },
           admin: {
-            initCollapsed: false,
+            initCollapsed: true,
+            components: {
+              RowLabel: "@/globals/PriceList/ItemRowLabel#ItemRowLabel",
+            },
           },
           fields: [
             {

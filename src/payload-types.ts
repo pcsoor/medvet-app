@@ -1222,7 +1222,7 @@ export interface SiteLabel {
 export interface PriceList {
   id: string;
   /**
-   * Maximum 3 árcsoport hozható létre
+   * Maximum 25 árcsoport hozható létre
    */
   groups?:
     | {

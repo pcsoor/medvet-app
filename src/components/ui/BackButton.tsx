@@ -1,8 +1,9 @@
 "use client"
 
 import { ArrowLeft } from "lucide-react"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
+
+import { NavLink } from "@/components/layout/NavLink"
 
 interface BackButtonProps {
   label?: string | null
@@ -14,10 +15,13 @@ export function BackButton({ label = "Vissza", url }: BackButtonProps) {
 
   if (url) {
     return (
-      <Link href={url} className="back-button">
+      <NavLink
+        item={{ id: "back-button", label: label || "Vissza", href: url, newTab: null }}
+        className="back-button"
+      >
         <ArrowLeft className="h-5 w-5" />
         <span>{label}</span>
-      </Link>
+      </NavLink>
     )
   }
 
