@@ -1,4 +1,3 @@
-import { Check } from "lucide-react"
 import { getPayload } from "payload"
 
 import configPromise from "@payload-config"
@@ -22,27 +21,25 @@ export const PriceListBlock = async () => {
   return (
     <section className="price-list">
       <div className="container">
-        <div className="price-list__grid">
+        <div className="price-list__inner">
           {groups.map((group: PriceGroup, groupIndex: number) => (
-            <div key={group.id || groupIndex} className="price-list__card">
-              <div className="price-list__card-header">
+            <div key={group.id || groupIndex} className="price-list__group">
+              <div className="price-list__group-header">
                 <h3 className="price-list__group-name">{group.groupName}</h3>
                 {group.groupDescription && (
                   <p className="price-list__group-description">{group.groupDescription}</p>
                 )}
               </div>
-              <div className="price-list__card-body">
+              <div className="price-list__table">
                 {group.items &&
                   group.items.map((item: PriceItem, itemIndex: number) => (
-                    <div key={item.id || itemIndex} className="price-list__item">
-                      <div className="price-list__item-icon">
-                        <Check size={14} strokeWidth={2.5} />
+                    <div key={item.id || itemIndex} className="price-list__row">
+                      <div className="price-list__service">
+                        <span className="price-list__service-name">{item.name}</span>
+                        {item.note && <span className="price-list__service-note">{item.note}</span>}
                       </div>
-                      <div className="price-list__item-details">
-                        <span className="price-list__item-name">{item.name}</span>
-                        {item.note && <span className="price-list__item-note">{item.note}</span>}
-                      </div>
-                      <span className="price-list__item-price">{item.price}</span>
+                      <div className="price-list__separator" />
+                      <span className="price-list__price">{item.price}</span>
                     </div>
                   ))}
               </div>

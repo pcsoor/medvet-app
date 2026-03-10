@@ -1,4 +1,4 @@
-import { Poppins, Inter, DM_Sans } from "next/font/google"
+import { Poppins, Inter, DM_Sans, IBM_Plex_Mono } from "next/font/google"
 import { getPayload } from "payload"
 import React from "react"
 
@@ -30,6 +30,13 @@ const dmSans = DM_Sans({
   display: "swap",
 })
 
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+})
+
 export async function generateMetadata() {
   const payload = await getPayload({ config: configPromise })
   const contact = await payload.findGlobal({ slug: "contact" })
@@ -44,7 +51,10 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
   const { children } = props
 
   return (
-    <html lang="en" className={`${poppins.variable} ${inter.variable} ${dmSans.variable}`}>
+    <html
+      lang="en"
+      className={`${poppins.variable} ${inter.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
+    >
       <body>
         <TopBar />
         <Header />
