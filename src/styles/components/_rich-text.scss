@@ -5,68 +5,182 @@
   padding-top: $spacing-8;
   padding-bottom: $spacing-8;
 
+  &.container {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  // --- Headings ---
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: $primary-blue;
+  }
+
   h1 {
     @include text-h1;
-    color: $primary-blue;
-    margin-bottom: $spacing-4;
+    margin-bottom: $spacing-6;
   }
+
   h2 {
     @include text-h2;
-    color: $primary-blue;
-    margin-bottom: $spacing-4;
-  }
-  h3 {
-    @include text-h3;
-    color: $primary-blue;
+    margin-top: $spacing-10;
     margin-bottom: $spacing-4;
   }
 
-  p {
-    color: $body-gray;
-    line-height: 1.7;
+  h3 {
+    @include text-h3;
+    margin-top: $spacing-8;
     margin-bottom: $spacing-3;
+  }
+
+  h4 {
+    @include text-h4;
+    margin-top: $spacing-6;
+    margin-bottom: $spacing-3;
+  }
+
+  > *:first-child {
+    margin-top: 0;
+  }
+
+  // --- Body text ---
+
+  p {
+    @include text-body-md;
+    color: $body-gray;
+    line-height: 1.75;
+    margin-bottom: $spacing-5;
 
     &:last-child {
       margin-bottom: 0;
     }
   }
 
-  hr {
-    border: 1px solid $border-gray;
+  strong {
+    font-weight: $font-weight-semibold;
+    color: $primary-blue;
   }
 
-  ul,
-  ol {
-    color: $body-gray;
-    line-height: 1.7;
-    padding-left: $spacing-5;
-    margin-bottom: $spacing-3;
-  }
-
-  ul {
-    list-style: disc;
-  }
-
-  ol {
-    list-style: decimal;
-  }
-
-  li {
-    margin-bottom: $spacing-1;
-  }
+  // --- Links ---
 
   a {
     color: $body-gray;
     text-decoration: underline;
     text-underline-offset: 3px;
     text-decoration-color: rgba($primary-gold, 0.4);
+    text-decoration-thickness: 2px;
     transition:
       color 200ms ease,
       text-decoration-color 200ms ease;
 
     &:hover {
-      color: $primary-gold;
+      color: $primary-blue;
       text-decoration-color: $primary-gold;
     }
+  }
+
+  // --- Lists ---
+
+  ul,
+  ol {
+    color: $body-gray;
+    line-height: 1.75;
+    padding-left: $spacing-6;
+    margin-bottom: $spacing-5;
+  }
+
+  ul {
+    list-style: none;
+
+    > li {
+      position: relative;
+      padding-left: $spacing-2;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: -$spacing-4;
+        top: 0.65em;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: rgba($primary-gold, 0.6);
+      }
+
+      &:has(> ul, > ol) {
+        &::before {
+          display: none;
+        }
+      }
+    }
+
+    ul > li::before {
+      width: 5px;
+      height: 5px;
+      background-color: transparent;
+      border: 1.5px solid rgba($primary-gold, 0.5);
+    }
+
+    ul ul > li::before {
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      border: none;
+      background-color: rgba($primary-gold, 0.35);
+    }
+  }
+
+  ol {
+    list-style: none;
+    counter-reset: ol-counter;
+
+    li {
+      counter-increment: ol-counter;
+      position: relative;
+      padding-left: $spacing-2;
+
+      &::before {
+        content: counter(ol-counter) ".";
+        position: absolute;
+        left: -$spacing-5;
+        font-family: $font-primary;
+        font-weight: $font-weight-semibold;
+        color: $primary-blue;
+        font-size: $font-size-sm;
+      }
+    }
+  }
+
+  li {
+    margin-bottom: $spacing-2;
+  }
+
+  // --- Blockquote ---
+
+  blockquote {
+    margin: $spacing-8 0;
+    padding: $spacing-5 $spacing-6;
+    border-left: 4px solid rgba($primary-gold, 0.5);
+    background-color: $background-light-gray;
+    border-radius: 0 $spacing-2 $spacing-2 0;
+
+    p {
+      @include text-body-md;
+      color: $body-light-gray;
+      font-style: italic;
+      margin-bottom: 0;
+    }
+  }
+
+  // --- Horizontal rule ---
+
+  hr {
+    border: none;
+    height: 1px;
+    background-color: $border-gray;
+    margin: $spacing-10 0;
   }
 }
