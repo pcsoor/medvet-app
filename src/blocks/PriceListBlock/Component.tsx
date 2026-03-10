@@ -7,6 +7,39 @@ import type { PriceList } from "@/payload-types"
 type PriceGroup = NonNullable<PriceList["groups"]>[number]
 type PriceItem = NonNullable<PriceGroup["items"]>[number]
 
+function formatThousands(raw: string): string {
+  const digits = raw.replace(/\s/g, "")
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0")
+}
+
+function formatPrice(raw: string): string {
+  const trimmed = raw.trim()
+
+  if (!/\d/.test(trimmed)) return trimmed
+
+  let suffix = "Ft"
+  let body = trimmed
+
+  const ftMatch = body.match(/\s*Ft(-\w+)?\s*$/)
+  if (ftMatch) {
+    suffix = "Ft" + (ftMatch[1] || "")
+    body = body.slice(0, ftMatch.index)
+  }
+
+  const rangeParts = body.split(/\s*[-–]\s*/)
+  if (rangeParts.length === 2 && rangeParts.every((p) => /^\d[\d\s]*$/.test(p.trim()))) {
+    return `${formatThousands(rangeParts[0])} – ${formatThousands(rangeParts[1])} ${suffix}`
+  }
+
+  const numberOnly = body.replace(/\s/g, "")
+  if (/^\d+$/.test(numberOnly)) {
+    return `${formatThousands(numberOnly)} ${suffix}`
+  }
+
+  if (!trimmed.includes("Ft")) return `${trimmed} Ft`
+  return trimmed
+}
+
 export const PriceListBlock = async () => {
   const payload = await getPayload({ config: configPromise })
 
@@ -38,8 +71,7 @@ export const PriceListBlock = async () => {
                         <span className="price-list__service-name">{item.name}</span>
                         {item.note && <span className="price-list__service-note">{item.note}</span>}
                       </div>
-                      <div className="price-list__separator" />
-                      <span className="price-list__price">{item.price}</span>
+                      <span className="price-list__price">{formatPrice(item.price)}</span>
                     </div>
                   ))}
               </div>

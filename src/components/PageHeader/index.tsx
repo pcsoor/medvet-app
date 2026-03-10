@@ -11,7 +11,7 @@ export function PageHeader({ heading, subheading, centered = true }: PageHeaderP
     <div className={`page-header ${centered ? "page-header--centered" : ""}`}>
       <div className="container">
         {heading && <h3 className="page-header__heading">{heading}</h3>}
-        <div className="page-header__divider" />
+        {subheading && <div className="page-header__divider" />}
         {subheading && <p className="page-header__subheading">{subheading}</p>}
       </div>
     </div>
