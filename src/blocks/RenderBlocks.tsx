@@ -1,4 +1,4 @@
-import { Fragment, Suspense } from "react"
+import { Suspense } from "react"
 
 import { CalendarBlock } from "@/blocks/CalendarBlock/Component"
 import { ContactSectionBlock } from "@/blocks/ContactSection/Component"
@@ -33,7 +33,7 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
 
   if (hasBlocks) {
     return (
-      <Fragment>
+      <div className="blocks-layout">
         {blocks.map((block, index) => {
           const { blockType } = block
 
@@ -41,7 +41,6 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
             const Block = blockComponents[blockType] as React.ElementType
 
             if (Block) {
-              // Pass weekOffset to calendar blocks
               const extraProps =
                 blockType === "calendar"
                   ? {
@@ -69,7 +68,7 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
           }
           return null
         })}
-      </Fragment>
+      </div>
     )
   }
 

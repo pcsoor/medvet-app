@@ -4,6 +4,10 @@
   padding: $section-spacing 0;
   width: 100%;
 
+  & + & {
+    padding-top: 0;
+  }
+
   &--gray {
     background-color: $background-light-gray;
   }
@@ -39,6 +43,7 @@
   &__image {
     flex: 0 0 100%;
     width: 100%;
+    max-width: 550px;
     border-radius: $spacing-4;
     overflow: hidden;
 

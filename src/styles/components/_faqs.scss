@@ -28,9 +28,6 @@
     &:hover {
       border-color: rgba($primary-blue, 0.15);
     }
-
-    &:has([data-state="open"]) {
-    }
   }
 
   &__question {
@@ -107,37 +104,35 @@
 
   &__answer {
     @include text-body;
-    position: relative;
-    margin: 0 $spacing-4 $spacing-4;
-    padding: $spacing-5 $spacing-6 $spacing-5 $spacing-14;
+    padding: 0 $spacing-6 $spacing-5;
     color: $body-gray;
     line-height: 1.75;
-    background: linear-gradient(
-      135deg,
-      rgba($primary-blue, 0.03) 0%,
-      rgba($primary-gold, 0.05) 100%
-    );
-    border-radius: 10px;
 
     @media (max-width: $breakpoint-sm) {
-      margin: $spacing-1 $spacing-3 $spacing-3;
-      padding: $spacing-4 18px $spacing-4 $spacing-12;
+      padding: 0 18px $spacing-4;
     }
 
-    &::before {
-      content: "\201C";
-      position: absolute;
-      left: $spacing-4;
-      top: $spacing-2;
-      font-family: Georgia, serif;
-      font-size: 48px;
-      line-height: 1;
-      color: $primary-gold;
-      opacity: 0.6;
+    &.rich-text {
+      padding: 0 $spacing-6 $spacing-5;
 
       @media (max-width: $breakpoint-sm) {
-        left: $spacing-3;
-        font-size: 40px;
+        padding: 0 18px $spacing-4;
+      }
+
+      > *:first-child {
+        margin-top: 0;
+      }
+
+      > *:last-child {
+        margin-bottom: 0;
+      }
+
+      ul,
+      ol,
+      p {
+        &:last-child {
+          margin-bottom: 0;
+        }
       }
     }
   }

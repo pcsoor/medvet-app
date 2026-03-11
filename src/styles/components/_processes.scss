@@ -20,14 +20,14 @@
     display: flex;
     align-items: center;
     gap: $spacing-4;
-    padding: 14px $spacing-4;
+    padding: 8px $spacing-2;
     background: white;
     border: 1px solid rgba($border-gray, 0.7);
-    border-radius: $spacing-3;
-    transition: box-shadow 0.2s ease;
+    border-radius: $spacing-4;
+    transition: border-color 0.25s ease;
 
     &:hover {
-      box-shadow: 0 4px $spacing-4 rgba($primary-blue, 0.06);
+      border-color: rgba($primary-blue, 0.15);
     }
   }
 
@@ -44,10 +44,6 @@
     font-size: $font-size-sm;
     font-weight: $font-weight-semibold;
     flex-shrink: 0;
-  }
-
-  &__content {
-    flex: 1;
   }
 
   &__text {

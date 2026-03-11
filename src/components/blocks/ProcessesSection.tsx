@@ -17,10 +17,8 @@ export function ProcessesSection({ sectionLabel, processes }: Readonly<Processes
       <div className="processs__list">
         {processes.map((process, index) => (
           <div key={process.id || index} className="processs__item">
-            <div className="processs__number">{index + 1}</div>
-            <div className="processs__content">
-              <p className="processs__text">{process.stepDescription}</p>
-            </div>
+            <span className="processs__number">{index + 1}</span>
+            <p className="processs__text">{process.stepDescription}</p>
           </div>
         ))}
       </div>

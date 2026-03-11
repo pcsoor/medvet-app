@@ -1,3 +1,4 @@
+import { lexicalEditor } from "@payloadcms/richtext-lexical"
 import { CollectionConfig, slugField } from "payload"
 
 import { Hero } from "@/heros/config"
@@ -200,12 +201,10 @@ export const Services: CollectionConfig = {
                     },
                     {
                       name: "answer",
-                      type: "textarea",
+                      type: "richText",
                       label: "Válasz",
                       required: true,
-                      admin: {
-                        rows: 4,
-                      },
+                      editor: lexicalEditor(),
                     },
                   ],
                 },

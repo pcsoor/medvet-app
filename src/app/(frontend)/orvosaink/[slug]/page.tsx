@@ -100,7 +100,6 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
   const dayNames = parseDayNames(siteLabels.calendarDayNames)
   const weeklyScheduleLabel = siteLabels.doctorWeeklySchedule ?? "E heti időpontok"
   const notAvailableLabel = siteLabels.doctorNotAvailable ?? "nem rendel"
-  const sidebarTitle = siteLabels.doctorSidebarTitle ?? "Elérhetőség"
 
   const availability = doctor.shortName
     ? await getDoctorWeeklyAvailability(doctor.shortName, dayNames)
@@ -196,7 +195,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
               </div>
 
               <div className="doctor-profile__sidebar">
-                <BusinessHoursCard title={sidebarTitle} showPhone />
+                <BusinessHoursCard />
               </div>
             </div>
           </div>

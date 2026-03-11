@@ -1,4 +1,4 @@
-import { Phone } from "lucide-react"
+import { MapPin, Phone } from "lucide-react"
 import Link from "next/link"
 import { getPayload } from "payload"
 
@@ -43,53 +43,49 @@ function HoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; closedLabel
   )
 }
 
-interface BusinessHoursCardProps {
-  title?: string
-  showPhone?: boolean
-}
-
-export async function BusinessHoursCard({ title, showPhone = false }: BusinessHoursCardProps) {
+export async function BusinessHoursCard() {
   const payload = await getPayload({ config: configPromise })
 
   const [businessHoursData, contactData, siteLabels] = await Promise.all([
     payload.findGlobal({ slug: "business-hours", depth: 1 }) as Promise<BusinessHour>,
-    showPhone
-      ? (payload.findGlobal({ slug: "contact", depth: 1 }) as Promise<Contact>)
-      : Promise.resolve(null),
+    payload.findGlobal({ slug: "contact", depth: 1 }) as Promise<Contact>,
     payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
   ])
 
   const mergedHours = mergeBusinessHours(businessHoursData)
   const closedLabel = siteLabels.calendarClosed ?? "Zárva"
-  const cardTitle = title ?? siteLabels.bhCardTitle ?? "Nyitvatartás"
-  const phoneLabel = siteLabels.bhCardPhoneLabel ?? "Telefonszám:"
-  const hoursSubtitle = siteLabels.bhCardHoursSubtitle ?? "Nyitvatartás:"
+  const cardTitle = siteLabels.bhCardTitle ?? "Nyitvatartás"
+
+  const mapsUrl =
+    contactData.googleMapsUrl ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(contactData.address)}`
 
   return (
     <div className="bh-card">
       <h3 className="bh-card__title">{cardTitle}</h3>
 
-      {showPhone && contactData?.phoneNumber && (
-        <div className="bh-card__contact">
-          <div className="bh-card__contact-row">
-            <Phone size={14} />
-            <span className="bh-card__contact-label">{phoneLabel}</span>
-            <Link href={`tel:${contactData.phoneNumber}`} className="bh-card__contact-value">
-              {contactData.phoneNumber}
-            </Link>
-          </div>
-        </div>
-      )}
+      <div className="bh-card__hours">
+        {mergedHours.map((entry, index) => (
+          <HoursRow key={index} entry={entry} closedLabel={closedLabel} />
+        ))}
+      </div>
 
-      <div
-        className={`bh-card__hours-section${showPhone ? " bh-card__hours-section--bordered" : ""}`}
-      >
-        {showPhone && <span className="bh-card__hours-title">{hoursSubtitle}</span>}
-        <div className="bh-card__hours">
-          {mergedHours.map((entry, index) => (
-            <HoursRow key={index} entry={entry} closedLabel={closedLabel} />
-          ))}
-        </div>
+      <div className="bh-card__actions">
+        {contactData.phoneNumber && (
+          <Link href={`tel:${contactData.phoneNumber}`} className="bh-card__call-btn">
+            <Phone size={16} />
+            <span>{contactData.phoneNumber}</span>
+          </Link>
+        )}
+        <Link
+          href={mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bh-card__directions"
+        >
+          <MapPin size={14} />
+          <span>Útvonaltervezés</span>
+        </Link>
       </div>
     </div>
   )

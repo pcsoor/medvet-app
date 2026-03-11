@@ -28,12 +28,12 @@
   }
 
   &__group-header {
-    padding: $spacing-5 $spacing-6;
+    padding: $spacing-4 $spacing-6;
     background: $background-light-gray;
     border-bottom: 1px solid rgba($border-gray, 0.6);
     display: flex;
     flex-direction: column;
-    gap: $spacing-1;
+    gap: $spacing-3;
 
     @media (max-width: $breakpoint-sm) {
       padding: $spacing-4 $spacing-5;
@@ -46,6 +46,12 @@
     color: $primary-blue;
     margin: 0;
     letter-spacing: 0.01em;
+  }
+
+  @media (max-width: $breakpoint-sm) {
+    &__group-name {
+      font-size: $font-size-lg;
+    }
   }
 
   &__group-description {

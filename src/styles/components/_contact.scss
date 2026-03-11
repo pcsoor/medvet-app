@@ -1,16 +1,21 @@
 @use "../base/variables" as *;
+@use "../base/typography" as *;
 
 .contact-section {
   background: transparent;
 }
 
 .contact-section__inner {
-  max-width: $container-max-width;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: $spacing-12 var(--container-padding);
+  padding: $section-spacing var(--container-padding) $spacing-16;
 
   @media (min-width: $breakpoint-2xl) {
-    padding: $spacing-12 0;
+    padding: $section-spacing 0 80px;
+  }
+
+  @media (max-width: $breakpoint-md) {
+    padding: $section-spacing-sm var(--container-padding) $spacing-12;
   }
 }
 
@@ -18,6 +23,8 @@
   display: grid;
   grid-template-columns: 3fr 2fr;
   gap: $spacing-14;
+  align-items: start;
+  justify-content: space-around;
 
   @media (max-width: $breakpoint-lg) {
     grid-template-columns: 1fr;
@@ -26,14 +33,14 @@
 
 .contact-grid__info {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .contact-grid__heading {
-  font-size: $spacing-6;
-  font-weight: 700;
+  @include text-h4;
+  font-weight: 600;
   color: $primary-blue;
-  margin-bottom: $spacing-6;
+  margin-bottom: $spacing-5;
 }
 
 .contact-form {
@@ -55,14 +62,16 @@
 .contact-form__field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0;
 }
 
 .contact-form__label {
-  font-size: 13px;
-  font-weight: 600;
-  color: $primary-blue;
-  letter-spacing: 0.01em;
+  font-size: 12px;
+  font-weight: $font-weight-semibold;
+  color: $body-light-gray;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: $spacing-1;
 }
 
 .contact-form__required {
@@ -77,36 +86,37 @@
 
 .contact-form__input-icon {
   position: absolute;
-  left: 14px;
-  color: $body-light-gray;
+  left: 0;
+  color: rgba($body-light-gray, 0.5);
   pointer-events: none;
-  transition: color 0.2s ease;
+  transition: color 0.3s ease;
 }
 
 .contact-form__input {
   width: 100%;
-  padding: $spacing-3 14px;
-  border: 1px solid darken-color($border-gray, 4%);
-  border-radius: $spacing-3;
-  font-size: 14px;
+  padding: $spacing-3 0;
+  border: none;
+  border-bottom: 2px solid $border-gray;
+  border-radius: 0;
+  font-size: 15px;
   color: $body-gray;
-  background: $background-light-gray;
+  background: transparent;
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease;
+    border-color 0.3s ease,
+    background-color 0.3s ease;
 
   &:focus {
     outline: none;
-    border-color: $primary-gold;
-    box-shadow: 0 0 0 3px rgba($primary-gold, 0.15);
+    border-bottom-color: $primary-gold;
+    background-color: rgba($primary-gold, 0.03);
   }
 
   &::placeholder {
-    color: lighten-color($body-light-gray, 15%);
+    color: lighten-color($body-light-gray, 18%);
   }
 
   &--with-icon {
-    padding-left: 42px;
+    padding-left: 28px;
   }
 }
 
@@ -116,16 +126,17 @@
 
 .contact-form__textarea {
   resize: vertical;
-  min-height: 140px;
-  padding: 14px;
+  min-height: 110px;
+  padding: $spacing-3 0;
+  line-height: 1.6;
 }
 
 .contact-form__error {
   font-size: 14px;
   color: #dc2626;
   background: #fef2f2;
-  border: 1px solid #fecaca;
-  border-radius: $spacing-3;
+  border-left: 3px solid #dc2626;
+  border-radius: 0;
   padding: $spacing-3 $spacing-4;
 }
 
@@ -166,7 +177,7 @@
 
 .contact-info__card {
   display: flex;
-  gap: $spacing-4;
+  gap: $spacing-5;
   align-items: flex-start;
 }
 
@@ -184,9 +195,9 @@
 
 .contact-info__title {
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
   color: $primary-blue;
-  margin-bottom: $spacing-1;
+  margin-bottom: $spacing-2;
 }
 
 .contact-info__value {
@@ -248,7 +259,7 @@
 .contact-map {
   width: 100vw;
   margin-left: calc(-50vw + 50%);
-  height: 400px;
+  height: 380px;
   filter: grayscale(1);
   overflow: hidden;
 

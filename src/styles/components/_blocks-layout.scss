@@ -1,0 +1,7 @@
+@use "../base/variables" as *;
+
+.blocks-layout {
+  > :not(:first-child) {
+    padding-top: $spacing-12;
+  }
+}

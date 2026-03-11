@@ -45,6 +45,10 @@
   }
 
   &--services &__cards {
+    @media (min-width: $breakpoint-md) {
+      grid-auto-rows: 1fr;
+    }
+
     @media (min-width: $breakpoint-lg) {
       grid-template-columns: repeat(3, 1fr);
     }

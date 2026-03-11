@@ -16,7 +16,7 @@ export const DoctorCard = ({ doc, readMoreLabel }: { doc: Doctor; readMoreLabel?
         <p className="doctors-card__position">{doc.position}</p>
         <span className="doctors-card__link">
           {readMoreLabel ?? "Bővebben"}
-          <MoveRight className="doctors-card__link-icon" />
+          <MoveRight size={16} />
         </span>
       </div>
     </Link>

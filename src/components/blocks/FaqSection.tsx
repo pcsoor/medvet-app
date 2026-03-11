@@ -1,17 +1,18 @@
 "use client"
 
+import { RichText } from "@payloadcms/richtext-lexical/react"
 import * as Accordion from "@radix-ui/react-accordion"
 import { ChevronDown } from "lucide-react"
 
-type FAQ = {
-  question?: string | null
-  answer?: string | null
-  id?: string | null
-}
+import { richTextConverters } from "@/utilities/richTextConverters"
+
+import type { Service } from "@/payload-types"
+
+type FaqQuestion = NonNullable<NonNullable<Service["faqSection"]>["questions"]>[number]
 
 type FaqSectionProps = {
   sectionLabel?: string | null
-  faqs?: FAQ[] | null
+  faqs?: FaqQuestion[] | null
 }
 
 export function FaqSection({ sectionLabel, faqs }: Readonly<FaqSectionProps>) {
@@ -30,7 +31,11 @@ export function FaqSection({ sectionLabel, faqs }: Readonly<FaqSectionProps>) {
               </div>
             </Accordion.Trigger>
             <Accordion.Content className="faq__answer-wrapper">
-              <p className="faq__answer">{item.answer}</p>
+              {item.answer && typeof item.answer === "object" && (
+                <div className="faq__answer rich-text">
+                  <RichText data={item.answer} converters={richTextConverters} />
+                </div>
+              )}
             </Accordion.Content>
           </Accordion.Item>
         ))}
