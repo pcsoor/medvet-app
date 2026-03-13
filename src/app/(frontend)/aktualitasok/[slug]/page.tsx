@@ -43,7 +43,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
   return (
     <>
       <RenderHero {...post.hero} />
-      <div className="blog-content bg-light-2">
+      <div className="blog-content">
         <div className="container rich-text">
           {post.content && <RichText data={post.content} converters={richTextConverters} />}
         </div>

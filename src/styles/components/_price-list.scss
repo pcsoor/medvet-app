@@ -2,69 +2,70 @@
 @use "../base/typography" as *;
 
 .price-list {
-  padding: $spacing-12 0 $section-spacing;
-
-  @media (max-width: $breakpoint-md) {
-    padding: $spacing-8 0 $section-spacing-sm;
+  .container {
+    max-width: $breakpoint-lg;
   }
 
   &__inner {
-    max-width: 720px;
-    margin: 0 auto;
-    display: flex;
-    flex-direction: column;
-    gap: $spacing-10;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $spacing-12;
 
-    @media (max-width: $breakpoint-md) {
-      gap: $spacing-8;
+    @media (min-width: $breakpoint-lg) {
+      grid-template-columns: repeat(2, 1fr);
+      gap: $spacing-12 $spacing-10;
     }
   }
 
   &__group {
-    background: white;
-    border: 1px solid rgba($border-gray, 0.6);
-    border-radius: $spacing-4;
-    overflow: hidden;
+    display: flex;
+    flex-direction: column;
   }
 
   &__group-header {
-    padding: $spacing-4 $spacing-6;
-    background: $background-light-gray;
-    border-bottom: 1px solid rgba($border-gray, 0.6);
     display: flex;
     flex-direction: column;
-    gap: $spacing-3;
+    gap: $spacing-2;
+    margin-bottom: $spacing-5;
+  }
 
-    @media (max-width: $breakpoint-sm) {
-      padding: $spacing-4 $spacing-5;
-    }
+  &__group-title-row {
+    display: flex;
+    align-items: center;
+    gap: $spacing-2;
+  }
+
+  &__group-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    object-fit: contain;
+    flex-shrink: 0;
   }
 
   &__group-name {
-    @include text-h4;
-    font-weight: $font-weight-semibold;
-    color: $primary-blue;
+    font-family: $font-body;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-bold;
+    color: #2c3e50;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
     margin: 0;
-    letter-spacing: 0.01em;
+    white-space: nowrap;
   }
 
-  @media (max-width: $breakpoint-sm) {
-    &__group-name {
-      font-size: $font-size-lg;
-    }
+  &__group-divider {
+    flex: 1;
+    height: 1px;
+    background: rgba(#ece7e2, 0.6);
   }
 
   &__group-description {
-    @include text-body;
-    color: $body-light-gray;
+    font-family: $font-body;
+    font-size: 13px;
+    color: rgba(#4a5568, 0.7);
     margin: 0;
-    max-width: 58ch;
     line-height: 1.45;
-
-    @media (max-width: $breakpoint-sm) {
-      font-size: $font-size-sm;
-      line-height: 1.4;
-    }
+    max-width: 58ch;
   }
 
   &__table {
@@ -72,54 +73,51 @@
     flex-direction: column;
   }
 
-  &__row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: $spacing-4;
-    padding: $spacing-3 $spacing-6;
-
-    &:not(:last-child) {
-      border-bottom: 1px solid rgba($border-gray, 0.35);
-    }
-
-    @media (max-width: $breakpoint-sm) {
-      padding: $spacing-3 $spacing-5;
-      gap: $spacing-3;
-    }
+  &__item {
+    padding: $spacing-3 0;
   }
 
-  &__service {
+  &__row {
     display: flex;
-    flex-direction: column;
-    gap: 2px;
-    min-width: 0;
+    align-items: center;
+    gap: $spacing-3;
   }
 
   &__service-name {
-    @include text-body;
-    color: $body-gray;
-    line-height: 1.35;
+    font-family: $font-body;
+    font-size: 15px;
+    font-weight: $font-weight-medium;
+    color: #4a5568;
+    line-height: 1.5;
+    flex: 0 1 auto;
   }
 
   &__service-note {
-    @include text-body-sm;
-    color: $body-light-gray;
+    font-family: $font-body;
+    font-size: $font-size-xs;
+    color: rgba(#4a5568, 0.6);
     font-style: italic;
+    margin-top: 2px;
+    display: block;
+  }
+
+  &__row-divider {
+    flex: 1 0 $spacing-8;
+    height: 1px;
+    background: rgba(#e2e7ec, 0.6);
   }
 
   &__price {
-    @include text-body;
-    font-family: var(--font-mono), monospace;
-    font-weight: $font-weight-bold;
-    color: $primary-blue;
+    font-family: $font-body;
+    font-size: 15px;
+    font-weight: $font-weight-semibold;
+    color: #2c3e50;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
     text-align: right;
     flex-shrink: 0;
-
-    @media (max-width: $breakpoint-sm) {
-      font-size: $font-size-sm;
-    }
+    background: rgba(#2c3e50, 0.04);
+    padding: 4px 12px;
+    border-radius: $spacing-3;
   }
 }

@@ -1245,6 +1245,10 @@ export interface PriceList {
          */
         groupName: string;
         /**
+         * Opcionális ikon a csoportnév előtt (ajánlott: SVG vagy kis PNG)
+         */
+        icon?: (string | null) | Media;
+        /**
          * Rövid leírás a fejlécben (opcionális)
          */
         groupDescription?: string | null;
@@ -1457,6 +1461,7 @@ export interface PriceListSelect<T extends boolean = true> {
     | T
     | {
         groupName?: T;
+        icon?: T;
         groupDescription?: T;
         items?:
           | T

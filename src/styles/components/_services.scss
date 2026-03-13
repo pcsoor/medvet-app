@@ -2,8 +2,6 @@
 @use "../base/typography" as *;
 
 .services {
-  padding: $section-spacing 0;
-  background: linear-gradient(180deg, $background-light-gray 0%, white 100%);
   width: 100%;
 
   & .container {
@@ -144,6 +142,24 @@
   }
 }
 
+.service-page-header {
+  padding-top: $spacing-12;
+
+  @media (max-width: $breakpoint-md) {
+    padding-top: 36px;
+  }
+
+  &__title {
+    @include text-h2;
+    color: $primary-blue;
+    margin: 0;
+
+    @media (max-width: $breakpoint-md) {
+      font-size: 36px;
+    }
+  }
+}
+
 .service-content {
   padding: $section-spacing 0;
 
@@ -167,7 +183,7 @@
     .left-col {
       display: flex;
       flex-direction: column;
-      gap: $spacing-12;
+      gap: $spacing-14;
       flex: 2;
       min-width: 0;
       max-width: 850px;
@@ -190,7 +206,11 @@
       }
 
       &.rich-text {
-        padding-top: 0;
+        padding: 0;
+
+        p {
+          font-size: $font-size-base;
+        }
       }
     }
 

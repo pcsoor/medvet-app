@@ -1,7 +1,21 @@
 @use "../base/variables" as *;
 
 .blocks-layout {
-  > :not(:first-child) {
-    padding-top: $spacing-12;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-16;
+  padding: $spacing-16 0;
+  min-width: 0;
+
+  > * {
+    min-width: 0;
   }
+}
+
+.page-header + .blocks-layout {
+  padding-top: 0;
+}
+
+.blocks-layout:has(> .contact-section:last-child) {
+  padding-bottom: 0;
 }

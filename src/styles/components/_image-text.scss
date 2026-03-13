@@ -1,16 +1,7 @@
 @use "../base/variables" as *;
 
 .image-text {
-  padding: $section-spacing 0;
   width: 100%;
-
-  & + & {
-    padding-top: 0;
-  }
-
-  &--gray {
-    background-color: $background-light-gray;
-  }
 
   &__inner {
     display: flex;

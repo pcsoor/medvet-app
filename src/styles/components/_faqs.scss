@@ -17,8 +17,8 @@
   }
 
   &__item {
-    background: white;
-    border: 1px solid $border-gray;
+    background: transparent;
+    border: 1px solid rgba($border-gray, 0.7);
     border-radius: $spacing-4;
     overflow: hidden;
     transition:
@@ -31,7 +31,8 @@
   }
 
   &__question {
-    @include text-body;
+    font-family: $font-body;
+    font-size: $font-size-base;
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -41,16 +42,11 @@
     border: none;
     cursor: pointer;
     text-align: left;
-    padding: $spacing-5 $spacing-6;
-    color: $body-gray;
-    font-weight: $font-weight-medium;
+    padding: 8px $spacing-2 8px $spacing-3;
+    color: #2c3e50;
     transition:
       color 0.2s ease,
       background 0.2s ease;
-
-    @media (max-width: $breakpoint-sm) {
-      padding: $spacing-4 18px;
-    }
 
     &:hover {
       color: $primary-blue;
@@ -104,19 +100,17 @@
 
   &__answer {
     @include text-body;
-    padding: 0 $spacing-6 $spacing-5;
+    padding: $spacing-4 $spacing-2 8px $spacing-3;
     color: $body-gray;
     line-height: 1.75;
 
-    @media (max-width: $breakpoint-sm) {
-      padding: 0 18px $spacing-4;
-    }
-
     &.rich-text {
-      padding: 0 $spacing-6 $spacing-5;
+      padding: $spacing-4 $spacing-2 8px $spacing-3;
 
-      @media (max-width: $breakpoint-sm) {
-        padding: 0 18px $spacing-4;
+      p,
+      ul,
+      ol {
+        font-size: $font-size-base;
       }
 
       > *:first-child {

@@ -2,8 +2,8 @@
 @use "../base/typography" as *;
 
 .page-header {
-  padding: $section-spacing-lg 0 $spacing-8;
-  background-color: white;
+  padding: $spacing-16 0;
+  background-color: transparent;
 
   .container {
     max-width: $container-max-width;

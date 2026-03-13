@@ -6,8 +6,8 @@
   padding-bottom: $spacing-8;
 
   &:where(section) {
-    padding-top: $section-spacing;
-    padding-bottom: $section-spacing;
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   &.container {
@@ -99,6 +99,7 @@
 
   ul,
   ol {
+    @include text-body-md;
     color: $body-gray;
     line-height: 1.75;
     padding-left: $spacing-6;

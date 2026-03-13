@@ -61,7 +61,7 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
                     </div>
                   }
                 >
-                  <Block {...block} {...extraProps} blockIndex={index} disableInnerContainer />
+                  <Block {...block} {...extraProps} disableInnerContainer />
                 </Suspense>
               )
             }

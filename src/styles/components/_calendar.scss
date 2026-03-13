@@ -2,8 +2,10 @@
 
 .calendar-section {
   max-width: $container-max-width;
+  width: 100%;
   margin: 0 auto;
-  padding: $spacing-8 var(--container-padding) $spacing-12;
+  padding: 0 var(--container-padding) !important;
+  overflow: hidden;
 
   @media (min-width: $breakpoint-2xl) {
     padding: $spacing-8 0 $spacing-12;
@@ -24,7 +26,7 @@
   align-items: center;
   gap: $spacing-2;
   padding: $spacing-2 $spacing-4;
-  background: white;
+  background: transparent;
   border: 1px solid $border-gray;
   border-radius: 50px;
   font-size: 14px;
@@ -98,7 +100,7 @@
   align-items: center;
   gap: 6px;
   padding: $spacing-2 14px;
-  background: white;
+  background: transparent;
   border: 1px solid $border-gray;
   border-radius: 50px;
   font-size: 13px;
@@ -126,7 +128,7 @@
   align-items: stretch;
   border: 1px solid $border-gray;
   border-radius: $spacing-4;
-  background: white;
+  background: transparent;
 
   @media (min-width: 1281px) {
     overflow: hidden;
@@ -286,20 +288,20 @@
   flex-direction: column;
   gap: 2px;
   padding: $spacing-2 10px;
-  background: $background-light-gray;
+  background: #eef1f5;
   border-radius: $spacing-3;
   text-decoration: none;
   transition: all 200ms ease;
 
   .is-today & {
-    background: rgba($primary-gold, 0.15);
+    background: rgba($primary-gold, 0.2);
   }
 
   &.calendar-doctor-link {
     cursor: pointer;
 
     &:hover {
-      background: darken-color($background-light-gray, 3%);
+      background: #e4e8ee;
 
       .calendar-doctor-name {
         text-decoration: underline;
@@ -307,7 +309,7 @@
     }
 
     .is-today &:hover {
-      background: rgba($primary-gold, 0.25);
+      background: rgba($primary-gold, 0.3);
     }
   }
 }
@@ -348,7 +350,7 @@
   justify-content: center;
   align-self: stretch;
   grid-row: span var(--slot-rows, 2);
-  background: white;
+  background: transparent;
   font-size: 14px;
   color: $body-light-gray;
 }
@@ -430,7 +432,7 @@
 
 @media (max-width: $breakpoint-md) {
   .calendar-section {
-    padding: $spacing-6 var(--container-padding) $spacing-8;
+    padding: 0 var(--container-padding) !important;
   }
 
   .calendar-week-indicator {

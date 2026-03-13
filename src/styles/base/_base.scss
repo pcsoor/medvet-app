@@ -33,6 +33,7 @@ body {
   font-weight: $font-weight-regular;
   line-height: $line-height-normal;
   color: $body-gray;
+  background-color: #fafcfe;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -80,12 +81,6 @@ h5 {
   }
 }
 
-.bg-light-1 {
-  background-color: #fff;
-}
-.bg-light-2 {
-  background-color: #f9fafb;
-}
 .body-gray {
   color: $body-gray;
 }

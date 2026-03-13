@@ -10,16 +10,9 @@ import { ServiceCard } from "./ServiceCard"
 
 import type { Page, SiteLabel } from "@/payload-types"
 
-type ListBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockType: "list" }> & {
-  blockIndex?: number
-}
+type ListBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockType: "list" }>
 
-export const ListBlock = async ({
-  heading,
-  subheading,
-  collectionToDisplay,
-  blockIndex = 0,
-}: ListBlockProps) => {
+export const ListBlock = async ({ heading, subheading, collectionToDisplay }: ListBlockProps) => {
   const payload = await getPayload({ config: configPromise })
 
   const siteLabels = (await payload.findGlobal({ slug: "site-labels" })) as SiteLabel
@@ -51,13 +44,8 @@ export const ListBlock = async ({
         : {},
   })
 
-  const isOdd = blockIndex % 2 === 1
-
   return (
-    <section
-      className={`lists lists--${collectionToDisplay} ${isOdd || collectionToDisplay == "blog" ? "" : "lists--gray"}`}
-      id={collectionToDisplay || ""}
-    >
+    <section className={`lists lists--${collectionToDisplay}`} id={collectionToDisplay || ""}>
       <div className="container">
         {heading && <SectionHeading heading={heading} subheading={subheading} />}
 

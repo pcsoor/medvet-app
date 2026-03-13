@@ -123,16 +123,16 @@
 
   &__hero {
     background: $background-light-gray;
-    padding-bottom: 32px;
+    padding: 32px 0;
     position: relative;
     border-bottom: 1px solid $border-gray;
 
     @media (min-width: $breakpoint-md) {
-      padding-bottom: 80px;
+      padding: 80px 0;
     }
 
     @media (min-width: $breakpoint-lg) {
-      padding-bottom: 60px;
+      padding: 60px 0;
     }
   }
 
@@ -141,13 +141,12 @@
     flex-direction: column;
     align-items: center;
     gap: $spacing-6;
-    padding: $spacing-8 0 0;
 
     @media (min-width: $breakpoint-lg) {
       flex-direction: row;
       align-items: flex-start;
       gap: $spacing-10;
-      padding: $spacing-12 0 0;
+      // padding: $spacing-12 0 0;
     }
   }
 
@@ -164,7 +163,7 @@
 
   &__image {
     position: relative;
-    width: 200px;
+    width: 260px;
     aspect-ratio: 3 / 4;
     border-radius: $spacing-3;
     overflow: hidden;
@@ -229,11 +228,11 @@
     color: $body-light-gray;
     margin: 0 0 $spacing-6;
     text-transform: capitalize;
-    font-weight: 500;
     letter-spacing: 0.03em;
+    font-weight: 400 !important;
 
     @media (min-width: $breakpoint-md) {
-      font-size: 20px;
+      @include text-body-md;
       margin: 0 0 $spacing-8;
     }
   }
@@ -491,15 +490,18 @@
   &__qualification {
     display: inline-flex;
     align-items: center;
-    font-size: 12px;
+    font-size: 10px;
     color: $primary-blue;
     background: white;
     border: 1px solid $border-gray;
-    padding: $spacing-1 $spacing-2;
-    border-radius: $spacing-3;
+    padding: 4px 12px;
+    border-radius: $spacing-5;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: $font-weight-semibold;
 
     @media (min-width: $breakpoint-md) {
-      font-size: 13px;
+      font-size: 11px;
     }
   }
 }

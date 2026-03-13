@@ -5,24 +5,13 @@ import { richTextConverters } from "@/utilities/richTextConverters"
 
 import type { Page } from "@/payload-types"
 
-type ImageTextBlockProps = Extract<
-  NonNullable<Page["layout"]>[number],
-  { blockType: "imageText" }
-> & {
-  blockIndex?: number
-}
+type ImageTextBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockType: "imageText" }>
 
-export function ImageTextBlock({
-  orientation,
-  image,
-  richText,
-  blockIndex = 0,
-}: ImageTextBlockProps) {
+export function ImageTextBlock({ orientation, image, richText }: ImageTextBlockProps) {
   const imageOnLeft = orientation === "imageLeft"
-  const isOdd = blockIndex % 2 === 1
 
   return (
-    <section className={`image-text ${isOdd ? "image-text--gray" : ""}`}>
+    <section className="image-text">
       <div
         className={`image-text__inner container ${imageOnLeft ? "" : "image-text__inner--reversed"}`}
       >

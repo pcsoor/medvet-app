@@ -5,7 +5,6 @@ import { getPayload } from "payload"
 import { BusinessHoursCard } from "@/components/blocks/BusinessHoursCard"
 import { FaqSection } from "@/components/blocks/FaqSection"
 import { ProcessesSection } from "@/components/blocks/ProcessesSection"
-import { RenderHero } from "@/heros/RenderHero"
 import { richTextConverters } from "@/utilities/richTextConverters"
 import configPromise from "@payload-config"
 
@@ -45,7 +44,11 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   return (
     <>
-      <RenderHero {...service.hero} />
+      <div className="service-page-header">
+        <div className="container">
+          <h1 className="service-page-header__title">{service.title}</h1>
+        </div>
+      </div>
       <div className="service-content">
         <div className="container">
           <div className="left-col">

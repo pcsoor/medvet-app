@@ -1,5 +1,6 @@
 import { getPayload } from "payload"
 
+import { Media } from "@/components/Media"
 import configPromise from "@payload-config"
 
 import type { PriceList } from "@/payload-types"
@@ -58,7 +59,17 @@ export const PriceListBlock = async () => {
           {groups.map((group: PriceGroup, groupIndex: number) => (
             <div key={group.id || groupIndex} className="price-list__group">
               <div className="price-list__group-header">
-                <h3 className="price-list__group-name">{group.groupName}</h3>
+                <div className="price-list__group-title-row">
+                  {group.icon && typeof group.icon === "object" && (
+                    <Media
+                      resource={group.icon}
+                      imgClassName="price-list__group-icon"
+                      htmlElement={null}
+                    />
+                  )}
+                  <h3 className="price-list__group-name">{group.groupName}</h3>
+                  <div className="price-list__group-divider" />
+                </div>
                 {group.groupDescription && (
                   <p className="price-list__group-description">{group.groupDescription}</p>
                 )}
@@ -66,12 +77,13 @@ export const PriceListBlock = async () => {
               <div className="price-list__table">
                 {group.items &&
                   group.items.map((item: PriceItem, itemIndex: number) => (
-                    <div key={item.id || itemIndex} className="price-list__row">
-                      <div className="price-list__service">
+                    <div key={item.id || itemIndex} className="price-list__item">
+                      <div className="price-list__row">
                         <span className="price-list__service-name">{item.name}</span>
-                        {item.note && <span className="price-list__service-note">{item.note}</span>}
+                        <span className="price-list__row-divider" />
+                        <span className="price-list__price">{formatPrice(item.price)}</span>
                       </div>
-                      <span className="price-list__price">{formatPrice(item.price)}</span>
+                      {item.note && <span className="price-list__service-note">{item.note}</span>}
                     </div>
                   ))}
               </div>

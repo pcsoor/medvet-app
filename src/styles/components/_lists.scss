@@ -2,13 +2,7 @@
 @use "../base/typography" as *;
 
 .lists {
-  padding: $section-spacing 0;
   width: 100%;
-  background-color: white;
-
-  &--gray {
-    background-color: $background-light-gray;
-  }
 
   & .container {
     max-width: $container-max-width;

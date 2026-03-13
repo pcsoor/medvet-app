@@ -34,6 +34,15 @@ export const PriceList: GlobalConfig = {
           },
         },
         {
+          name: "icon",
+          type: "upload",
+          relationTo: "media",
+          label: "Ikon",
+          admin: {
+            description: "Opcionális ikon a csoportnév előtt (ajánlott: SVG vagy kis PNG)",
+          },
+        },
+        {
           name: "groupDescription",
           type: "text",
           label: "Csoport leírása",
