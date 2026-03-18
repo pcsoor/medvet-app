@@ -108,72 +108,71 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
   return (
     <>
       <div className="doctor-profile">
-        <div className="doctor-profile__hero">
+        <header className="doctor-profile__hero">
           <div className="doctor-profile__container">
-            <div className="doctor-profile__header">
-              <div className="doctor-profile__image-wrapper">
-                <div className="doctor-profile__image">
-                  <ImageMedia resource={doctor.photo} alt={doctor.fullName} fill />
-                </div>
+            <div className="doctor-profile__hero-layout">
+              <div className="doctor-profile__image">
+                <ImageMedia resource={doctor.photo} alt={doctor.fullName} fill />
               </div>
+
               <div className="doctor-profile__header-content">
                 <h1 className="doctor-profile__name">{doctor.fullName}</h1>
                 <p className="doctor-profile__position">{doctor.position}</p>
+              </div>
 
-                {doctor.qualificationsSection?.qualifications &&
-                  doctor.qualificationsSection.qualifications.length > 0 && (
-                    <div className="doctor-profile__qualifications">
-                      {doctor.qualificationsSection.qualifications.map((q) => (
-                        <div key={q.id} className="doctor-profile__qualification">
-                          <span>{q.qualification}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                {availability.length > 0 && (
-                  <div className="doctor-profile__availability">
-                    <div className="doctor-profile__availability-label">
-                      <Clock size={14} />
-                      <span>{weeklyScheduleLabel}</span>
-                    </div>
-                    <div className="doctor-profile__availability-grid">
-                      {availability.map((day) => (
-                        <div
-                          key={day.dateString}
-                          className={`doctor-profile__availability-day${day.isToday ? " is-today" : ""}${day.shifts.length === 0 ? " is-closed" : ""}`}
-                        >
-                          <span className="doctor-profile__availability-day-info">
-                            <span className="doctor-profile__availability-day-name">
-                              <span className="doctor-profile__day-full">{day.dayName}</span>
-                              <span className="doctor-profile__day-short">
-                                {day.dayName.slice(0, 3)}
-                              </span>
-                            </span>
-                            <span className="doctor-profile__availability-date">
-                              {day.date.getDate()}
-                            </span>
-                          </span>
-                          {day.shifts.length > 0 ? (
-                            <div className="doctor-profile__availability-times">
-                              {day.shifts.map((shift) => (
-                                <span key={shift}>{shift}</span>
-                              ))}
-                            </div>
-                          ) : (
-                            <span className="doctor-profile__availability-closed">
-                              {notAvailableLabel}
-                            </span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
+              {doctor.qualificationsSection?.qualifications &&
+                doctor.qualificationsSection.qualifications.length > 0 && (
+                  <div className="doctor-profile__qualifications">
+                    {doctor.qualificationsSection.qualifications.map((q) => (
+                      <div key={q.id} className="doctor-profile__qualification">
+                        <span>{q.qualification}</span>
+                      </div>
+                    ))}
                   </div>
                 )}
-              </div>
+
+              {availability.length > 0 && (
+                <div className="doctor-profile__availability">
+                  <div className="doctor-profile__availability-label">
+                    <Clock size={14} />
+                    <span>{weeklyScheduleLabel}</span>
+                  </div>
+                  <div className="doctor-profile__availability-grid">
+                    {availability.map((day) => (
+                      <div
+                        key={day.dateString}
+                        className={`doctor-profile__availability-day${day.isToday ? " is-today" : ""}${day.shifts.length === 0 ? " is-closed" : ""}`}
+                      >
+                        <span className="doctor-profile__availability-day-info">
+                          <span className="doctor-profile__availability-day-name">
+                            <span className="doctor-profile__day-full">{day.dayName}</span>
+                            <span className="doctor-profile__day-short">
+                              {day.dayName.slice(0, 3)}
+                            </span>
+                          </span>
+                          <span className="doctor-profile__availability-date">
+                            {day.date.getDate()}
+                          </span>
+                        </span>
+                        {day.shifts.length > 0 ? (
+                          <div className="doctor-profile__availability-times">
+                            {day.shifts.map((shift) => (
+                              <span key={shift}>{shift}</span>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="doctor-profile__availability-closed">
+                            {notAvailableLabel}
+                          </span>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
-        </div>
+        </header>
 
         <div className="doctor-profile__content-wrapper">
           <div className="doctor-profile__container">
