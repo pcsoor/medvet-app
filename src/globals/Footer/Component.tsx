@@ -85,7 +85,7 @@ export async function Footer() {
 
   const mapsUrl = googleMapsUrl || `https://maps.google.com/?q=${encodeURIComponent(address)}`
 
-  const isDeveloperExists = developerText && developerReferenceUrl && developedByText;
+  const isDeveloperExists = developerText && developerReferenceUrl && developedByText
 
   return (
     <footer className="footer">
@@ -158,7 +158,12 @@ export async function Footer() {
           {isDeveloperExists && (
             <span>
               {developedByText}{" "}
-              <Link href={developerReferenceUrl} target="_blank" rel="noopener noreferrer" className="footer__link">
+              <Link
+                href={developerReferenceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="footer__link"
+              >
                 {developerText}
               </Link>
             </span>
