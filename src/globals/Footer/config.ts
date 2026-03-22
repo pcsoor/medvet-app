@@ -52,6 +52,26 @@ export const Footer: GlobalConfig = {
       label: "Copyright szöveg",
     },
     {
+      type: "row",
+      fields: [
+        {
+          name: "developedByText",
+          type: "text",
+          label: "A weboldal készítette szöveg",
+        },
+        {
+          name: "developerText",
+          type: "text",
+          label: "A fejlesztő neve",
+        },
+        {
+          name: "developerReferenceUrl",
+          type: "text",
+          label: "Link",
+        },
+      ],
+    },
+    {
       name: "links",
       type: "array",
       label: "Linkek",

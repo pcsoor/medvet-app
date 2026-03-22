@@ -62,6 +62,9 @@ export async function Footer() {
     contactColumnTitle,
     hoursColumnTitle,
     linksColumnTitle,
+    developedByText,
+    developerText,
+    developerReferenceUrl,
   } = footerData
   const { companyName, address, phoneNumber, email, googleMapsUrl } = contactData
   const mergedHours = mergeBusinessHours(businessHoursData)
@@ -81,6 +84,8 @@ export async function Footer() {
     .filter((item): item is NavItem => item !== null)
 
   const mapsUrl = googleMapsUrl || `https://maps.google.com/?q=${encodeURIComponent(address)}`
+
+  const isDeveloperExists = developerText && developerReferenceUrl && developedByText;
 
   return (
     <footer className="footer">
@@ -146,9 +151,19 @@ export async function Footer() {
         </div>
 
         <div className="footer__divider" />
-        <p className="footer__copyright">
-          {copyrightText?.replace(/\d{4}/, String(new Date().getFullYear())) ?? copyrightText}
-        </p>
+        <div className="footer__bottom-section">
+          <p className="footer__copyright">
+            {copyrightText?.replace(/\d{4}/, String(new Date().getFullYear())) ?? copyrightText}
+          </p>
+          {isDeveloperExists && (
+            <span>
+              {developedByText}{" "}
+              <Link href={developerReferenceUrl} target="_blank" rel="noopener noreferrer" className="footer__link">
+                {developerText}
+              </Link>
+            </span>
+          )}
+        </div>
       </div>
     </footer>
   )

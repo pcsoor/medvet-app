@@ -1084,6 +1084,9 @@ export interface Footer {
   hoursColumnTitle?: string | null;
   linksColumnTitle?: string | null;
   copyrightText?: string | null;
+  developedByText?: string | null;
+  developerText?: string | null;
+  developerReferenceUrl?: string | null;
   links?:
     | {
         label: string;
@@ -1329,6 +1332,9 @@ export interface FooterSelect<T extends boolean = true> {
   hoursColumnTitle?: T;
   linksColumnTitle?: T;
   copyrightText?: T;
+  developedByText?: T;
+  developerText?: T;
+  developerReferenceUrl?: T;
   links?:
     | T
     | {
