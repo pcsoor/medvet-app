@@ -49,7 +49,10 @@ export const ListBlock = async ({ heading, subheading, collectionToDisplay }: Li
       <div className="container">
         {heading && <SectionHeading heading={heading} subheading={subheading} />}
 
-        <StaggeredCards className="lists__cards">
+        <StaggeredCards
+          className="lists__cards"
+          animationId={collectionToDisplay ?? "default-list"}
+        >
           {docs.map((doc: DataFromCollectionSlug<"doctors" | "services" | "blog">) => {
             if (collectionToDisplay === "doctors") {
               return (

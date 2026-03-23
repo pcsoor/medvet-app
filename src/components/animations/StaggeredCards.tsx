@@ -2,17 +2,15 @@
 
 import React, { useEffect, useRef } from "react"
 
+const animatedLists = new Set<string>()
+
 interface StaggeredCardsProps {
   children: React.ReactNode
   className?: string
+  animationId: string
 }
 
-/**
- * Wraps a list of cards and staggers their entrance when scrolled into view.
- * Uses Intersection Observer + CSS classes to avoid heavy JS animation libraries
- * on the server/client boundary.
- */
-export function StaggeredCards({ children, className }: StaggeredCardsProps) {
+export function StaggeredCards({ children, className, animationId }: StaggeredCardsProps) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -21,7 +19,15 @@ export function StaggeredCards({ children, className }: StaggeredCardsProps) {
 
     const items = Array.from(container.children) as HTMLElement[]
 
-    // Set initial hidden state via inline styles (avoids flash of unstyled content)
+    if (animatedLists.has(animationId)) {
+      items.forEach((item) => {
+        item.style.opacity = "1"
+        item.style.transform = "translateY(0)"
+        item.style.transition = "none"
+      })
+      return
+    }
+
     items.forEach((item) => {
       item.style.opacity = "0"
       item.style.transform = "translateY(30px)"
@@ -32,6 +38,8 @@ export function StaggeredCards({ children, className }: StaggeredCardsProps) {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+          animatedLists.add(animationId)
+
           items.forEach((item, i) => {
             setTimeout(() => {
               item.style.opacity = "1"
@@ -47,7 +55,7 @@ export function StaggeredCards({ children, className }: StaggeredCardsProps) {
     observer.observe(container)
 
     return () => observer.disconnect()
-  }, [])
+  }, [animationId])
 
   return (
     <div ref={ref} className={className}>
