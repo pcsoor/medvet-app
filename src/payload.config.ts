@@ -4,6 +4,7 @@ import { fileURLToPath } from "url"
 import { mongooseAdapter } from "@payloadcms/db-mongodb"
 import { seoPlugin } from "@payloadcms/plugin-seo"
 import { BlocksFeature, lexicalEditor } from "@payloadcms/richtext-lexical"
+import { s3Storage } from "@payloadcms/storage-s3"
 import { buildConfig } from "payload"
 import sharp from "sharp"
 
@@ -60,6 +61,19 @@ export default buildConfig({
       generateTitle: ({ doc }) => `${doc.title || ""}`,
       generateDescription: ({ doc }) => doc.title || "",
       tabbedUI: true,
+    }),
+    s3Storage({
+      collections: {
+        media: true,
+      },
+      bucket: process.env.S3_BUCKET as string,
+      config: {
+        credentials: {
+          accessKeyId: process.env.S3_ACCESS_KEY_ID as string,
+          secretAccessKey: process.env.S3_SECRET_ACCESS_KEY as string,
+        },
+        region: process.env.S3_REGION,
+      },
     }),
   ],
 })

@@ -4,7 +4,7 @@ import { LexicalDiffComponent as LexicalDiffComponent_44fe37237e0ebf4470c9990d8c
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { BlocksFeatureClient as BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
-import { SlugField as SlugField_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
+import { SlugField as SlugField_2b8867833a34864a02ddf429b0728a40 } from '@payloadcms/next/client'
 import { LinkGroupRowLabel as LinkGroupRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/fields/RowLabels'
 import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { UploadFeatureClient as UploadFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
@@ -39,6 +39,8 @@ import { DayRowLabel as DayRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/f
 import { SpecialDayRowLabel as SpecialDayRowLabel_68d35ead5fc0bb4a6089201e765040fa } from '@/fields/RowLabels'
 import { ItemRowLabel as ItemRowLabel_6035624cffe9d4ed11dc48d58c39633e } from '@/globals/PriceList/ItemRowLabel'
 import { GroupRowLabel as GroupRowLabel_11dfd6912ad62df5e7ce0c3ae7366926 } from '@/globals/PriceList/GroupRowLabel'
+import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
+import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 
 export const importMap = {
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -47,7 +49,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#BlocksFeatureClient": BlocksFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
-  "@payloadcms/ui#SlugField": SlugField_3817bf644402e67bfe6577f60ef982de,
+  "@payloadcms/next/client#SlugField": SlugField_2b8867833a34864a02ddf429b0728a40,
   "@/fields/RowLabels#LinkGroupRowLabel": LinkGroupRowLabel_68d35ead5fc0bb4a6089201e765040fa,
   "@payloadcms/richtext-lexical/client#HorizontalRuleFeatureClient": HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#UploadFeatureClient": UploadFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
@@ -81,5 +83,7 @@ export const importMap = {
   "@/fields/RowLabels#DayRowLabel": DayRowLabel_68d35ead5fc0bb4a6089201e765040fa,
   "@/fields/RowLabels#SpecialDayRowLabel": SpecialDayRowLabel_68d35ead5fc0bb4a6089201e765040fa,
   "@/globals/PriceList/ItemRowLabel#ItemRowLabel": ItemRowLabel_6035624cffe9d4ed11dc48d58c39633e,
-  "@/globals/PriceList/GroupRowLabel#GroupRowLabel": GroupRowLabel_11dfd6912ad62df5e7ce0c3ae7366926
+  "@/globals/PriceList/GroupRowLabel#GroupRowLabel": GroupRowLabel_11dfd6912ad62df5e7ce0c3ae7366926,
+  "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
+  "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1
 }
