@@ -14,15 +14,16 @@ import { Doctors } from "@/collections/Doctors"
 import { Media } from "@/collections/Media"
 import { Services } from "@/collections/Services"
 import { Users } from "@/collections/Users"
-import { BusinessHours } from "@/globals/BusinessHours/config"
-import { Contact } from "@/globals/Contact/config"
-import { Footer } from "@/globals/Footer/config"
-import { Header } from "@/globals/Header/config"
-import { PriceList } from "@/globals/PriceList/config"
-import { SiteLabels } from "@/globals/SiteLabels/config"
-import { TopBar } from "@/globals/TopBar/config"
+import { BusinessHours } from "@/payload/globals/BusinessHours/config"
+import { Contact } from "@/payload/globals/Contact/config"
+import { Footer } from "@/payload/globals/Footer/config"
+import { Header } from "@/payload/globals/Header/config"
+import { PriceList } from "@/payload/globals/PriceList/config"
+import { SiteLabels } from "@/payload/globals/SiteLabels/config"
+import { TopBar } from "@/payload/globals/TopBar/config"
 
 import { Pages } from "./collections/Pages"
+import { Reviews } from "@/collections/Reviews"
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -35,7 +36,7 @@ export default buildConfig({
     },
   },
   globals: [TopBar, Header, Footer, Contact, BusinessHours, SiteLabels, PriceList],
-  collections: [Users, Media, Pages, Services, Doctors, Blog],
+  collections: [Users, Media, Pages, Services, Doctors, Blog, Reviews],
   editor: lexicalEditor({
     features: ({ rootFeatures }) => {
       return [
