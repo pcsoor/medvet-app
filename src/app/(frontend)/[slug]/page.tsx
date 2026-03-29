@@ -4,9 +4,9 @@ import { notFound } from "next/navigation"
 import { getPayload } from "payload"
 import { cache } from "react"
 
-import { RenderBlocks } from "@/blocks/RenderBlocks"
-import { PageHeader } from "@/components/PageHeader"
-import { RenderHero } from "@/heros/RenderHero"
+import { PageHeader } from "@/components/layout/PageHeader"
+import { RenderBlocks } from "@/components/layout/RenderBlocks"
+import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { generateMeta } from "@/utilities/generateMeta"
 import configPromise from "@payload-config"
 

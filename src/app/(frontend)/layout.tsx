@@ -4,9 +4,9 @@ import React from "react"
 
 import "@/styles/theme.css"
 import "@/styles/main.scss"
-import { Footer } from "@/payload/globals/Footer/Component"
-import { Header } from "@/payload/globals/Header/Component"
-import { TopBar } from "@/payload/globals/TopBar/Component"
+import { Footer } from "@/components/layout/Footer"
+import { Header } from "@/components/layout/Header"
+import { TopBar } from "@/components/layout/TopBar"
 import configPromise from "@payload-config"
 
 const poppins = Poppins({

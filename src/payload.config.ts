@@ -8,35 +8,35 @@ import { s3Storage } from "@payloadcms/storage-s3"
 import { buildConfig } from "payload"
 import sharp from "sharp"
 
-import { MediaBlock } from "@/blocks/MediaBlock/config"
-import { Blog } from "@/collections/Blog"
-import { Doctors } from "@/collections/Doctors"
-import { Media } from "@/collections/Media"
-import { Services } from "@/collections/Services"
-import { Users } from "@/collections/Users"
-import { BusinessHours } from "@/payload/globals/BusinessHours/config"
-import { Contact } from "@/payload/globals/Contact/config"
-import { Footer } from "@/payload/globals/Footer/config"
-import { Header } from "@/payload/globals/Header/config"
-import { PriceList } from "@/payload/globals/PriceList/config"
-import { SiteLabels } from "@/payload/globals/SiteLabels/config"
-import { TopBar } from "@/payload/globals/TopBar/config"
+import { MediaBlock } from "@/payload/blocks/MediaBlock"
+import { Doctors } from "@/payload/collections/Doctors"
+import { Media } from "@/payload/collections/Media"
+import { Posts } from "@/payload/collections/Posts"
+import { Reviews } from "@/payload/collections/Reviews"
+import { Services } from "@/payload/collections/Services"
+import { Index } from "@/payload/collections/Users"
+import { BusinessHours } from "@/payload/globals/BusinessHours"
+import { Contact } from "@/payload/globals/Contact"
+import { Footer } from "@/payload/globals/Footer"
+import { Header } from "@/payload/globals/Header"
+import { PriceList } from "@/payload/globals/PriceList"
+import { SiteLabels } from "@/payload/globals/SiteLabels"
+import { TopBar } from "@/payload/globals/TopBar"
 
-import { Pages } from "./collections/Pages"
-import { Reviews } from "@/collections/Reviews"
+import { Pages } from "./payload/collections/Pages"
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 export default buildConfig({
   admin: {
-    user: Users.slug,
+    user: Index.slug,
     importMap: {
       baseDir: path.resolve(dirname),
     },
   },
   globals: [TopBar, Header, Footer, Contact, BusinessHours, SiteLabels, PriceList],
-  collections: [Users, Media, Pages, Services, Doctors, Blog, Reviews],
+  collections: [Index, Media, Pages, Services, Doctors, Posts, Reviews],
   editor: lexicalEditor({
     features: ({ rootFeatures }) => {
       return [

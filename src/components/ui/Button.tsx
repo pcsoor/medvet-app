@@ -1,6 +1,6 @@
 import { ButtonHTMLAttributes, forwardRef, ReactNode } from "react"
 
-import { LinkAppearances } from "@/fields/link"
+import { LinkAppearances } from "@/payload/fields/linkField"
 
 type ButtonSize = "sm" | "md" | "lg"
 

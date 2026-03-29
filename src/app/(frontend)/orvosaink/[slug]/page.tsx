@@ -3,8 +3,8 @@ import { Clock } from "lucide-react"
 import { notFound } from "next/navigation"
 import { getPayload } from "payload"
 
-import { BusinessHoursCard } from "@/components/blocks/BusinessHoursCard"
-import { ImageMedia } from "@/components/Media/ImageMedia"
+import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
+import { ImageMedia } from "@/components/media/ImageMedia"
 import {
   formatLocalDate,
   getCalendarEventsForWeek,

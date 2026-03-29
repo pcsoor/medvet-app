@@ -2,7 +2,7 @@ import { RichText } from "@payloadcms/richtext-lexical/react"
 import { notFound } from "next/navigation"
 import { getPayload } from "payload"
 
-import { RenderHero } from "@/heros/RenderHero"
+import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { richTextConverters } from "@/utilities/richTextConverters"
 import configPromise from "@payload-config"
 

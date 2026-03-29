@@ -1,0 +1,58 @@
+import { MapPin, Phone } from "lucide-react"
+import Link from "next/link"
+import { getPayload } from "payload"
+import React from "react"
+
+import { Media } from "@/components/media"
+import configPromise from "@payload-config"
+
+import type { Contact, TopBar as TopBarType } from "@/payload-types"
+
+export async function TopBar() {
+  const payload = await getPayload({ config: configPromise })
+
+  const [topBarData, contactData] = await Promise.all([
+    payload.findGlobal({ slug: "top-bar" }) as Promise<TopBarType>,
+    payload.findGlobal({ slug: "contact" }) as Promise<Contact>,
+  ])
+
+  if (!topBarData?.isEnabled) return null
+
+  const mapsUrl =
+    contactData.googleMapsUrl ||
+    `https://maps.google.com/?q=${encodeURIComponent(contactData.address)}`
+
+  return (
+    <section className="topbar">
+      <div className="topbar__container">
+        <div className="topbar__info">
+          {contactData.address && (
+            <a href={mapsUrl} target="_blank" rel="noopener noreferrer">
+              <MapPin className="h-4 w-4" />
+              <span className="hidden sm:inline text-sm">{contactData.address}</span>
+            </a>
+          )}
+          {contactData.phoneNumber && (
+            <a href={`tel:${contactData.phoneNumber.replace(/[^0-9+]/g, "")}`}>
+              <Phone className="h-4 w-4" />
+              <span className="text-sm">{contactData.phoneNumber}</span>
+            </a>
+          )}
+        </div>
+
+        <div className="topbar__social">
+          {topBarData.socialLink?.url && (
+            <Link href={topBarData.socialLink.url} target="_blank">
+              {topBarData.socialLink.icon && typeof topBarData.socialLink.icon === "object" && (
+                <div className="w-4 h-4 relative">
+                  <Media resource={topBarData.socialLink.icon} fill />
+                </div>
+              )}
+              <span>{topBarData.socialLink.text}</span>
+            </Link>
+          )}
+        </div>
+      </div>
+    </section>
+  )
+}

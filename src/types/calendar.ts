@@ -10,11 +10,6 @@ export interface ParsedShift {
   timeRanges: { startHour: number; endHour: number }[]
 }
 
-export interface DoctorScheduleEntry extends ParsedShift {
-  fullProfile: Doctor | null
-  isCurrentlyIn: boolean
-}
-
 export interface TimeSlot {
   id: string
   openingTime: string
@@ -44,11 +39,4 @@ export interface DoctorInSlot {
   position: string
   fullProfile: Doctor | null
   sortOrder: number
-}
-
-export interface WeekSchedule {
-  weekOffset: number
-  weekRange: string
-  isCurrentWeek: boolean
-  days: DaySchedule[]
 }

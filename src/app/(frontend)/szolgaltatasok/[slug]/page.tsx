@@ -2,9 +2,9 @@ import { RichText } from "@payloadcms/richtext-lexical/react"
 import { notFound } from "next/navigation"
 import { getPayload } from "payload"
 
-import { BusinessHoursCard } from "@/components/blocks/BusinessHoursCard"
-import { FaqSection } from "@/components/blocks/FaqSection"
-import { ProcessesSection } from "@/components/blocks/ProcessesSection"
+import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
+import { FaqSection } from "@/components/features/faq/FaqSection"
+import { ProcessesSection } from "@/components/features/process/ProcessesSection"
 import { richTextConverters } from "@/utilities/richTextConverters"
 import configPromise from "@payload-config"
 
