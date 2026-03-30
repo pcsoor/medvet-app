@@ -37,8 +37,8 @@ import { LabelRowLabel as LabelRowLabel_426e2dafa82b161d5b401f220cd74841 } from 
 import { TimeSlotRowLabel as TimeSlotRowLabel_426e2dafa82b161d5b401f220cd74841 } from "@/payload/admin/RowLabels"
 import { DayRowLabel as DayRowLabel_426e2dafa82b161d5b401f220cd74841 } from "@/payload/admin/RowLabels"
 import { SpecialDayRowLabel as SpecialDayRowLabel_426e2dafa82b161d5b401f220cd74841 } from "@/payload/admin/RowLabels"
-import { ItemRowLabel as ItemRowLabel_6035624cffe9d4ed11dc48d58c39633e } from "@/globals/PriceList/ItemRowLabel"
-import { GroupRowLabel as GroupRowLabel_11dfd6912ad62df5e7ce0c3ae7366926 } from "@/globals/PriceList/GroupRowLabel"
+import { ItemRowLabel as ItemRowLabel_b092eaa41d1d7095d5e90e058fe70e2f } from "@/payload/globals/PriceList/ItemRowLabel"
+import { GroupRowLabel as GroupRowLabel_2d5cb79c7ebc421dd646699be69f4c6f } from "@/payload/globals/PriceList/GroupRowLabel"
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from "@payloadcms/storage-s3/client"
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from "@payloadcms/next/rsc"
 
@@ -114,8 +114,10 @@ export const importMap = {
   "@/payload/admin/RowLabels#DayRowLabel": DayRowLabel_426e2dafa82b161d5b401f220cd74841,
   "@/payload/admin/RowLabels#SpecialDayRowLabel":
     SpecialDayRowLabel_426e2dafa82b161d5b401f220cd74841,
-  "@/globals/PriceList/ItemRowLabel#ItemRowLabel": ItemRowLabel_6035624cffe9d4ed11dc48d58c39633e,
-  "@/globals/PriceList/GroupRowLabel#GroupRowLabel": GroupRowLabel_11dfd6912ad62df5e7ce0c3ae7366926,
+  "@/payload/globals/PriceList/ItemRowLabel#ItemRowLabel":
+    ItemRowLabel_b092eaa41d1d7095d5e90e058fe70e2f,
+  "@/payload/globals/PriceList/GroupRowLabel#GroupRowLabel":
+    GroupRowLabel_2d5cb79c7ebc421dd646699be69f4c6f,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler":
     S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,

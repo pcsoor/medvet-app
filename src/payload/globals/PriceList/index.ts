@@ -20,7 +20,7 @@ export const PriceList: GlobalConfig = {
         description: "Maximum 25 árcsoport hozható létre",
         initCollapsed: true,
         components: {
-          RowLabel: "@/globals/PriceList/GroupRowLabel#GroupRowLabel",
+          RowLabel: "@/payload/globals/PriceList/GroupRowLabel#GroupRowLabel",
         },
       },
       fields: [
@@ -61,7 +61,7 @@ export const PriceList: GlobalConfig = {
           admin: {
             initCollapsed: true,
             components: {
-              RowLabel: "@/globals/PriceList/ItemRowLabel#ItemRowLabel",
+              RowLabel: "@/payload/globals/PriceList/ItemRowLabel#ItemRowLabel",
             },
           },
           fields: [
