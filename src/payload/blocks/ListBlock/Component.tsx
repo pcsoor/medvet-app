@@ -1,12 +1,11 @@
 import { DataFromCollectionSlug, getPayload } from "payload"
 
+import { BlogCard } from "@/components/features/blog/BlogCard"
+import { DoctorCard } from "@/components/features/doctors/DoctorCard"
+import { ServiceCard } from "@/components/features/services/ServiceCard"
 import { StaggeredChildren } from "@/components/ui/animations/StaggeredChildren"
 import { SectionHeading } from "@/components/ui/SectionHeading"
 import configPromise from "@payload-config"
-
-import { BlogCard } from "../../../components/features/blog/BlogCard"
-import { DoctorCard } from "../../../components/features/doctors/DoctorCard"
-import { ServiceCard } from "../../../components/features/services/ServiceCard"
 
 import type { Page, SiteLabel } from "@/payload-types"
 
@@ -18,15 +17,15 @@ export const ListBlock = async ({ heading, subheading, collectionToDisplay }: Li
   const siteLabels = (await payload.findGlobal({ slug: "site-labels" })) as SiteLabel
 
   const { docs } = await payload.find({
-    collection: collectionToDisplay as "services" | "doctors" | "blog",
+    collection: collectionToDisplay as "services" | "doctors" | "posts",
     sort:
       collectionToDisplay === "services"
         ? "sortOrder"
-        : collectionToDisplay === "blog"
+        : collectionToDisplay === "posts"
           ? "-publishedAt"
           : undefined,
     where:
-      collectionToDisplay === "services" || collectionToDisplay === "blog"
+      collectionToDisplay === "services" || collectionToDisplay === "posts"
         ? {
             or: [
               {
@@ -53,7 +52,7 @@ export const ListBlock = async ({ heading, subheading, collectionToDisplay }: Li
           className="lists__cards"
           animationId={collectionToDisplay ?? "default-list"}
         >
-          {docs.map((doc: DataFromCollectionSlug<"doctors" | "services" | "blog">) => {
+          {docs.map((doc: DataFromCollectionSlug<"doctors" | "services" | "posts">) => {
             if (collectionToDisplay === "doctors") {
               return (
                 <DoctorCard
@@ -68,11 +67,11 @@ export const ListBlock = async ({ heading, subheading, collectionToDisplay }: Li
               return <ServiceCard key={doc.id} {...(doc as DataFromCollectionSlug<"services">)} />
             }
 
-            if (collectionToDisplay === "blog") {
+            if (collectionToDisplay === "posts") {
               return (
                 <BlogCard
                   key={doc.id}
-                  {...(doc as DataFromCollectionSlug<"blog">)}
+                  {...(doc as DataFromCollectionSlug<"posts">)}
                   readMoreLabel={siteLabels.blogCardReadMore ?? undefined}
                 />
               )

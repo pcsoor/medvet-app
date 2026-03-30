@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import React from "react"
 
-import { Blog } from "@/payload-types"
+import { Post } from "@/payload-types"
 import { isMediaObject } from "@/utilities/media"
 
 function formatDate(dateString: string): string {
@@ -15,7 +15,7 @@ function formatDate(dateString: string): string {
   })
 }
 
-interface BlogCardProps extends Blog {
+interface BlogCardProps extends Post {
   readMoreLabel?: string
 }
 

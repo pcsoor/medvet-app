@@ -15,7 +15,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
   const payload = await getPayload({ config: configPromise })
 
   const result = await payload.find({
-    collection: "blog",
+    collection: "posts",
     depth: 2,
     where: {
       slug: {
