@@ -100,7 +100,7 @@ export const Doctors: CollectionConfig = {
           type: "array",
           admin: {
             components: {
-              RowLabel: "@/fields/RowLabels#QualificationRowLabel",
+              RowLabel: "@/payload/admin/RowLabels#QualificationRowLabel",
             },
           },
           fields: [

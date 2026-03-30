@@ -77,7 +77,7 @@ export const Footer: GlobalConfig = {
       label: "Linkek",
       admin: {
         components: {
-          RowLabel: "@/fields/RowLabels#LabelRowLabel",
+          RowLabel: "@/payload/admin/RowLabels#LabelRowLabel",
         },
       },
       fields: navLinkFields,

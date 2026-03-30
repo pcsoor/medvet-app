@@ -27,7 +27,7 @@ export const BusinessHours: GlobalConfig = {
       maxRows: 7,
       admin: {
         components: {
-          RowLabel: "@/fields/RowLabels#DayRowLabel",
+          RowLabel: "@/payload/admin/RowLabels#DayRowLabel",
         },
       },
       fields: [
@@ -50,7 +50,7 @@ export const BusinessHours: GlobalConfig = {
           admin: {
             initCollapsed: true,
             components: {
-              RowLabel: "@/fields/RowLabels#TimeSlotRowLabel",
+              RowLabel: "@/payload/admin/RowLabels#TimeSlotRowLabel",
             },
           },
           fields: [
@@ -92,7 +92,7 @@ export const BusinessHours: GlobalConfig = {
       admin: {
         description: "Dátum-specifikus nyitvatartás (pl. ünnepnapok, rendkívüli nyitvatartás)",
         components: {
-          RowLabel: "@/fields/RowLabels#SpecialDayRowLabel",
+          RowLabel: "@/payload/admin/RowLabels#SpecialDayRowLabel",
         },
       },
       fields: [
@@ -138,7 +138,7 @@ export const BusinessHours: GlobalConfig = {
             initCollapsed: true,
             condition: (data, siblingData) => !siblingData.closed,
             components: {
-              RowLabel: "@/fields/RowLabels#TimeSlotRowLabel",
+              RowLabel: "@/payload/admin/RowLabels#TimeSlotRowLabel",
             },
           },
           fields: [

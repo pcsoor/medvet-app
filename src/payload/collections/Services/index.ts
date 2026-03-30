@@ -146,7 +146,7 @@ export const Services: CollectionConfig = {
                     description: "A folyamat egyes lépéseinek leírása sorrendben",
                     initCollapsed: true,
                     components: {
-                      RowLabel: "@/fields/RowLabels#StepRowLabel",
+                      RowLabel: "@/payload/admin/RowLabels#StepRowLabel",
                     },
                   },
                   fields: [
@@ -185,7 +185,7 @@ export const Services: CollectionConfig = {
                   admin: {
                     initCollapsed: true,
                     components: {
-                      RowLabel: "@/fields/RowLabels#QuestionRowLabel",
+                      RowLabel: "@/payload/admin/RowLabels#QuestionRowLabel",
                     },
                   },
                   labels: {

@@ -21,7 +21,7 @@ export const linkGroupField: LinkGroupType = ({ appearances, overrides = {} } = 
     admin: {
       initCollapsed: true,
       components: {
-        RowLabel: "@/fields/RowLabels#LinkGroupRowLabel",
+        RowLabel: "@/payload/admin/RowLabels#LinkGroupRowLabel",
       },
     },
   }

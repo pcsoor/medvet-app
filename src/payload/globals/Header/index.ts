@@ -25,7 +25,7 @@ export const Header: GlobalConfig = {
       type: "array",
       admin: {
         components: {
-          RowLabel: "@/fields/RowLabels#LabelRowLabel",
+          RowLabel: "@/payload/admin/RowLabels#LabelRowLabel",
         },
       },
       fields: navLinkFields,
