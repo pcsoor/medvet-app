@@ -9,11 +9,11 @@
   &__inner {
     display: grid;
     grid-template-columns: 1fr;
-    gap: $spacing-12;
+    gap: $spacing-16;
 
     @media (min-width: $breakpoint-lg) {
       grid-template-columns: repeat(2, 1fr);
-      gap: $spacing-12 $spacing-10;
+      gap: $spacing-12 $spacing-14;
     }
   }
 
@@ -32,7 +32,7 @@
   &__group-title-row {
     display: flex;
     align-items: center;
-    gap: $spacing-2;
+    gap: $spacing-3;
   }
 
   &__group-icon {
@@ -44,7 +44,7 @@
 
   &__group-name {
     font-family: $font-body;
-    font-size: $font-size-sm;
+    font-size: $font-size-base;
     font-weight: $font-weight-bold;
     color: #2c3e50;
     text-transform: uppercase;
