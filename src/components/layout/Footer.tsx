@@ -141,9 +141,9 @@ export async function Footer() {
             <ul className="footer__nav-list">
               {navItems.map((item) => (
                 <li key={item.id}>
-                  <a href={item.href} className="footer__link">
-                    {item.label}
-                  </a>
+                  <Link href={item.href} className="footer__link">
+                    <a>{item.label}</a>
+                  </Link>
                 </li>
               ))}
             </ul>

@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 
-import ScrollHandler from "@/components/ui/ScrollHandler"
+// import ScrollHandler from "@/components/ui/ScrollHandler"
 import { CalendarBlock } from "@/payload/blocks/CalendarBlock/Component"
 import { ContactSectionBlock } from "@/payload/blocks/ContactBlock/Component"
 import { ContentBlock } from "@/payload/blocks/ContentBlock/Component"
@@ -35,7 +35,7 @@ export function RenderBlocks({ blocks, searchParams }: RenderBlocksProps) {
   if (hasBlocks) {
     return (
       <div className="blocks-layout">
-        <ScrollHandler />
+        {/*<ScrollHandler />*/}
 
         {blocks.map((block, index) => {
           const { blockType } = block
