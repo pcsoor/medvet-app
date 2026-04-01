@@ -7,6 +7,7 @@ import { ImageTextBlock } from "@/payload/blocks/ImageTextBlock/Component"
 import { ListBlock } from "@/payload/blocks/ListBlock/Component"
 import { MediaBlock } from "@/payload/blocks/MediaBlock/Component"
 import { PriceListBlock } from "@/payload/blocks/PriceListBlock/Component"
+import { ReviewsBlock } from "@/payload/blocks/ReviewsBlock/Component"
 
 import type { Page } from "@/payload-types"
 
@@ -18,6 +19,7 @@ const blockComponents = {
   list: ListBlock,
   mediaBlock: MediaBlock,
   priceList: PriceListBlock,
+  reviews: ReviewsBlock,
 }
 
 interface RenderBlocksProps {

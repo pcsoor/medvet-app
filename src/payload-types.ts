@@ -13,397 +13,405 @@
  * via the `definition` "supportedTimezones".
  */
 export type SupportedTimezones =
-  | "Pacific/Midway"
-  | "Pacific/Niue"
-  | "Pacific/Honolulu"
-  | "Pacific/Rarotonga"
-  | "America/Anchorage"
-  | "Pacific/Gambier"
-  | "America/Los_Angeles"
-  | "America/Tijuana"
-  | "America/Denver"
-  | "America/Phoenix"
-  | "America/Chicago"
-  | "America/Guatemala"
-  | "America/New_York"
-  | "America/Bogota"
-  | "America/Caracas"
-  | "America/Santiago"
-  | "America/Buenos_Aires"
-  | "America/Sao_Paulo"
-  | "Atlantic/South_Georgia"
-  | "Atlantic/Azores"
-  | "Atlantic/Cape_Verde"
-  | "Europe/London"
-  | "Europe/Berlin"
-  | "Africa/Lagos"
-  | "Europe/Athens"
-  | "Africa/Cairo"
-  | "Europe/Moscow"
-  | "Asia/Riyadh"
-  | "Asia/Dubai"
-  | "Asia/Baku"
-  | "Asia/Karachi"
-  | "Asia/Tashkent"
-  | "Asia/Calcutta"
-  | "Asia/Dhaka"
-  | "Asia/Almaty"
-  | "Asia/Jakarta"
-  | "Asia/Bangkok"
-  | "Asia/Shanghai"
-  | "Asia/Singapore"
-  | "Asia/Tokyo"
-  | "Asia/Seoul"
-  | "Australia/Brisbane"
-  | "Australia/Sydney"
-  | "Pacific/Guam"
-  | "Pacific/Noumea"
-  | "Pacific/Auckland"
-  | "Pacific/Fiji"
+  | 'Pacific/Midway'
+  | 'Pacific/Niue'
+  | 'Pacific/Honolulu'
+  | 'Pacific/Rarotonga'
+  | 'America/Anchorage'
+  | 'Pacific/Gambier'
+  | 'America/Los_Angeles'
+  | 'America/Tijuana'
+  | 'America/Denver'
+  | 'America/Phoenix'
+  | 'America/Chicago'
+  | 'America/Guatemala'
+  | 'America/New_York'
+  | 'America/Bogota'
+  | 'America/Caracas'
+  | 'America/Santiago'
+  | 'America/Buenos_Aires'
+  | 'America/Sao_Paulo'
+  | 'Atlantic/South_Georgia'
+  | 'Atlantic/Azores'
+  | 'Atlantic/Cape_Verde'
+  | 'Europe/London'
+  | 'Europe/Berlin'
+  | 'Africa/Lagos'
+  | 'Europe/Athens'
+  | 'Africa/Cairo'
+  | 'Europe/Moscow'
+  | 'Asia/Riyadh'
+  | 'Asia/Dubai'
+  | 'Asia/Baku'
+  | 'Asia/Karachi'
+  | 'Asia/Tashkent'
+  | 'Asia/Calcutta'
+  | 'Asia/Dhaka'
+  | 'Asia/Almaty'
+  | 'Asia/Jakarta'
+  | 'Asia/Bangkok'
+  | 'Asia/Shanghai'
+  | 'Asia/Singapore'
+  | 'Asia/Tokyo'
+  | 'Asia/Seoul'
+  | 'Australia/Brisbane'
+  | 'Australia/Sydney'
+  | 'Pacific/Guam'
+  | 'Pacific/Noumea'
+  | 'Pacific/Auckland'
+  | 'Pacific/Fiji';
 
 export interface Config {
   auth: {
-    users: UserAuthOperations
-  }
-  blocks: {}
+    users: UserAuthOperations;
+  };
+  blocks: {};
   collections: {
-    users: User
-    media: Media
-    pages: Page
-    services: Service
-    doctors: Doctor
-    posts: Post
-    reviews: Review
-    "payload-kv": PayloadKv
-    "payload-locked-documents": PayloadLockedDocument
-    "payload-preferences": PayloadPreference
-    "payload-migrations": PayloadMigration
-  }
-  collectionsJoins: {}
+    users: User;
+    media: Media;
+    pages: Page;
+    services: Service;
+    doctors: Doctor;
+    posts: Post;
+    reviews: Review;
+    'payload-kv': PayloadKv;
+    'payload-locked-documents': PayloadLockedDocument;
+    'payload-preferences': PayloadPreference;
+    'payload-migrations': PayloadMigration;
+  };
+  collectionsJoins: {};
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>
-    media: MediaSelect<false> | MediaSelect<true>
-    pages: PagesSelect<false> | PagesSelect<true>
-    services: ServicesSelect<false> | ServicesSelect<true>
-    doctors: DoctorsSelect<false> | DoctorsSelect<true>
-    posts: PostsSelect<false> | PostsSelect<true>
-    reviews: ReviewsSelect<false> | ReviewsSelect<true>
-    "payload-kv": PayloadKvSelect<false> | PayloadKvSelect<true>
-    "payload-locked-documents":
-      | PayloadLockedDocumentsSelect<false>
-      | PayloadLockedDocumentsSelect<true>
-    "payload-preferences": PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>
-    "payload-migrations": PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>
-  }
+    users: UsersSelect<false> | UsersSelect<true>;
+    media: MediaSelect<false> | MediaSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
+    services: ServicesSelect<false> | ServicesSelect<true>;
+    doctors: DoctorsSelect<false> | DoctorsSelect<true>;
+    posts: PostsSelect<false> | PostsSelect<true>;
+    reviews: ReviewsSelect<false> | ReviewsSelect<true>;
+    'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
+    'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
+    'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
+    'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
+  };
   db: {
-    defaultIDType: string
-  }
-  fallbackLocale: null
+    defaultIDType: string;
+  };
+  fallbackLocale: null;
   globals: {
-    "top-bar": TopBar
-    header: Header
-    footer: Footer
-    contact: Contact
-    "business-hours": BusinessHour
-    "site-labels": SiteLabel
-    "price-list": PriceList
-  }
+    'top-bar': TopBar;
+    header: Header;
+    footer: Footer;
+    contact: Contact;
+    'business-hours': BusinessHour;
+    'site-labels': SiteLabel;
+    'price-list': PriceList;
+  };
   globalsSelect: {
-    "top-bar": TopBarSelect<false> | TopBarSelect<true>
-    header: HeaderSelect<false> | HeaderSelect<true>
-    footer: FooterSelect<false> | FooterSelect<true>
-    contact: ContactSelect<false> | ContactSelect<true>
-    "business-hours": BusinessHoursSelect<false> | BusinessHoursSelect<true>
-    "site-labels": SiteLabelsSelect<false> | SiteLabelsSelect<true>
-    "price-list": PriceListSelect<false> | PriceListSelect<true>
-  }
-  locale: null
+    'top-bar': TopBarSelect<false> | TopBarSelect<true>;
+    header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
+    contact: ContactSelect<false> | ContactSelect<true>;
+    'business-hours': BusinessHoursSelect<false> | BusinessHoursSelect<true>;
+    'site-labels': SiteLabelsSelect<false> | SiteLabelsSelect<true>;
+    'price-list': PriceListSelect<false> | PriceListSelect<true>;
+  };
+  locale: null;
   widgets: {
-    collections: CollectionsWidget
-  }
-  user: User
+    collections: CollectionsWidget;
+  };
+  user: User;
   jobs: {
-    tasks: unknown
-    workflows: unknown
-  }
+    tasks: unknown;
+    workflows: unknown;
+  };
 }
 export interface UserAuthOperations {
   forgotPassword: {
-    email: string
-    password: string
-  }
+    email: string;
+    password: string;
+  };
   login: {
-    email: string
-    password: string
-  }
+    email: string;
+    password: string;
+  };
   registerFirstUser: {
-    email: string
-    password: string
-  }
+    email: string;
+    password: string;
+  };
   unlock: {
-    email: string
-    password: string
-  }
+    email: string;
+    password: string;
+  };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
-  id: string
-  updatedAt: string
-  createdAt: string
-  email: string
-  resetPasswordToken?: string | null
-  resetPasswordExpiration?: string | null
-  salt?: string | null
-  hash?: string | null
-  loginAttempts?: number | null
-  lockUntil?: string | null
+  id: string;
+  updatedAt: string;
+  createdAt: string;
+  email: string;
+  resetPasswordToken?: string | null;
+  resetPasswordExpiration?: string | null;
+  salt?: string | null;
+  hash?: string | null;
+  loginAttempts?: number | null;
+  lockUntil?: string | null;
   sessions?:
     | {
-        id: string
-        createdAt?: string | null
-        expiresAt: string
+        id: string;
+        createdAt?: string | null;
+        expiresAt: string;
       }[]
-    | null
-  password?: string | null
-  collection: "users"
+    | null;
+  password?: string | null;
+  collection: 'users';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media".
  */
 export interface Media {
-  id: string
+  id: string;
   /**
    * Képernyőolvasók és SEO számára
    */
-  alt: string
+  alt: string;
   caption?: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ("ltr" | "rtl") | null
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | ""
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  } | null
-  updatedAt: string
-  createdAt: string
-  url?: string | null
-  thumbnailURL?: string | null
-  filename?: string | null
-  mimeType?: string | null
-  filesize?: number | null
-  width?: number | null
-  height?: number | null
-  focalX?: number | null
-  focalY?: number | null
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  url?: string | null;
+  thumbnailURL?: string | null;
+  filename?: string | null;
+  mimeType?: string | null;
+  filesize?: number | null;
+  width?: number | null;
+  height?: number | null;
+  focalX?: number | null;
+  focalY?: number | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages".
  */
 export interface Page {
-  id: string
+  id: string;
   /**
    * Belső használatra (admin felületen jelenik meg)
    */
-  title?: string | null
+  title?: string | null;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
-  generateSlug?: boolean | null
-  slug: string
+  generateSlug?: boolean | null;
+  slug: string;
   hero: {
-    type: "none" | "lowImpact" | "highImpact"
-    heading?: string | null
-    subheading?: string | null
-    image?: (string | null) | Media
+    type: 'none' | 'lowImpact' | 'highImpact';
+    heading?: string | null;
+    subheading?: string | null;
+    image?: (string | null) | Media;
     links?:
       | {
           link: {
-            type?: ("reference" | "custom") | null
-            newTab?: boolean | null
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
             reference?: {
-              relationTo: "pages"
-              value: string | Page
-            } | null
-            url?: string | null
-            label: string
+              relationTo: 'pages';
+              value: string | Page;
+            } | null;
+            url?: string | null;
+            label: string;
             /**
              * Choose how the link should be rendered.
              */
-            appearance?: ("default" | "outline") | null
-          }
-          id?: string | null
+            appearance?: ('default' | 'outline') | null;
+          };
+          id?: string | null;
         }[]
-      | null
+      | null;
     backButton?: {
-      enabled?: boolean | null
-      label?: string | null
-      url?: string | null
-    }
-  }
+      enabled?: boolean | null;
+      label?: string | null;
+      url?: string | null;
+    };
+  };
   /**
    * Opcionális fejléc a hero és a tartalom között
    */
   pageHeader?: {
-    enabled?: boolean | null
-    heading?: string | null
-    subheading?: string | null
-    centered?: boolean | null
-  }
+    enabled?: boolean | null;
+    heading?: string | null;
+    subheading?: string | null;
+    centered?: boolean | null;
+  };
   layout?:
     | (
         | {
-            heading?: string | null
-            subheading?: string | null
-            collectionToDisplay?: ("doctors" | "services" | "posts") | null
-            limit?: number | null
-            id?: string | null
-            blockName?: string | null
-            blockType: "list"
+            heading?: string | null;
+            subheading?: string | null;
+            collectionToDisplay?: ('doctors' | 'services' | 'posts') | null;
+            limit?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'list';
           }
         | {
-            id?: string | null
-            blockName?: string | null
-            blockType: "calendar"
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'calendar';
           }
         | {
             richText: {
               root: {
-                type: string
+                type: string;
                 children: {
-                  type: any
-                  version: number
-                  [k: string]: unknown
-                }[]
-                direction: ("ltr" | "rtl") | null
-                format: "left" | "start" | "center" | "right" | "end" | "justify" | ""
-                indent: number
-                version: number
-              }
-              [k: string]: unknown
-            }
-            id?: string | null
-            blockName?: string | null
-            blockType: "content"
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'content';
           }
         | {
-            orientation: "imageLeft" | "imageRight"
-            image: string | Media
+            orientation: 'imageLeft' | 'imageRight';
+            image: string | Media;
             richText: {
               root: {
-                type: string
+                type: string;
                 children: {
-                  type: any
-                  version: number
-                  [k: string]: unknown
-                }[]
-                direction: ("ltr" | "rtl") | null
-                format: "left" | "start" | "center" | "right" | "end" | "justify" | ""
-                indent: number
-                version: number
-              }
-              [k: string]: unknown
-            }
-            id?: string | null
-            blockName?: string | null
-            blockType: "imageText"
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'imageText';
           }
         | {
             /**
              * Google Maps nagyítási szint (1-20)
              */
-            mapZoom?: number | null
-            id?: string | null
-            blockName?: string | null
-            blockType: "contactSection"
+            mapZoom?: number | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactSection';
           }
         | {
-            id?: string | null
-            blockName?: string | null
-            blockType: "priceList"
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'priceList';
+          }
+        | {
+            heading?: string | null;
+            /**
+             * A címsor egy szava, ami ki lesz emelve (pl. arany színnel)
+             */
+            highlightedWord?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'reviews';
           }
       )[]
-    | null
+    | null;
   meta?: {
-    title?: string | null
-    description?: string | null
+    title?: string | null;
+    description?: string | null;
     /**
      * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
      */
-    image?: (string | null) | Media
-  }
-  updatedAt: string
-  createdAt: string
+    image?: (string | null) | Media;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services".
  */
 export interface Service {
-  id: string
-  title: string
+  id: string;
+  title: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
-  generateSlug?: boolean | null
-  slug: string
+  generateSlug?: boolean | null;
+  slug: string;
   /**
    * Kisebb szám = előrébb jelenik meg
    */
-  sortOrder?: number | null
+  sortOrder?: number | null;
   /**
    * Ha nincs bejelölve, a szolgáltatás nem jelenik meg a weboldalon
    */
-  isVisible?: boolean | null
+  isVisible?: boolean | null;
   /**
    * A szolgáltatás ikonja (kártyákon jelenik meg)
    */
-  icon: string | Media
+  icon: string | Media;
   /**
    * Rövid bemutató szöveg, ami a szolgáltatás kártyákon jelenik meg
    */
-  shortDescription: string
+  shortDescription: string;
   hero: {
-    type: "none" | "lowImpact" | "highImpact"
-    heading?: string | null
-    subheading?: string | null
-    image?: (string | null) | Media
+    type: 'none' | 'lowImpact' | 'highImpact';
+    heading?: string | null;
+    subheading?: string | null;
+    image?: (string | null) | Media;
     links?:
       | {
           link: {
-            type?: ("reference" | "custom") | null
-            newTab?: boolean | null
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
             reference?: {
-              relationTo: "pages"
-              value: string | Page
-            } | null
-            url?: string | null
-            label: string
+              relationTo: 'pages';
+              value: string | Page;
+            } | null;
+            url?: string | null;
+            label: string;
             /**
              * Choose how the link should be rendered.
              */
-            appearance?: ("default" | "outline") | null
-          }
-          id?: string | null
+            appearance?: ('default' | 'outline') | null;
+          };
+          id?: string | null;
         }[]
-      | null
+      | null;
     backButton?: {
-      enabled?: boolean | null
-      label?: string | null
-      url?: string | null
-    }
-  }
+      enabled?: boolean | null;
+      label?: string | null;
+      url?: string | null;
+    };
+  };
   /**
    * A szolgáltatás részletes bemutatása
    */
@@ -411,658 +419,666 @@ export interface Service {
     /**
      * A szekció fejléce (pl. 'Áttekintés', 'A szolgáltatásról')
      */
-    sectionLabel: string
+    sectionLabel: string;
     longDescription?: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ("ltr" | "rtl") | null
-        format: "left" | "start" | "center" | "right" | "end" | "justify" | ""
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    } | null
-  }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    } | null;
+  };
   /**
    * A szolgáltatás lépéseinek bemutatása
    */
   processSection: {
-    sectionLabel: string
+    sectionLabel: string;
     /**
      * A folyamat egyes lépéseinek leírása sorrendben
      */
     steps?:
       | {
-          stepDescription?: string | null
-          id?: string | null
+          stepDescription?: string | null;
+          id?: string | null;
         }[]
-      | null
-  }
+      | null;
+  };
   /**
    * Gyakran ismételt kérdések a szolgáltatásról
    */
   faqSection: {
-    sectionLabel: string
+    sectionLabel: string;
     questions?:
       | {
-          question: string
+          question: string;
           answer: {
             root: {
-              type: string
+              type: string;
               children: {
-                type: any
-                version: number
-                [k: string]: unknown
-              }[]
-              direction: ("ltr" | "rtl") | null
-              format: "left" | "start" | "center" | "right" | "end" | "justify" | ""
-              indent: number
-              version: number
-            }
-            [k: string]: unknown
-          }
-          id?: string | null
+                type: any;
+                version: number;
+                [k: string]: unknown;
+              }[];
+              direction: ('ltr' | 'rtl') | null;
+              format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+              indent: number;
+              version: number;
+            };
+            [k: string]: unknown;
+          };
+          id?: string | null;
         }[]
-      | null
-  }
-  updatedAt: string
-  createdAt: string
+      | null;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "doctors".
  */
 export interface Doctor {
-  id: string
+  id: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
-  generateSlug?: boolean | null
-  slug: string
-  fullName: string
+  generateSlug?: boolean | null;
+  slug: string;
+  fullName: string;
   /**
    * Pontosan úgy írd be, ahogy a Google Naptárban szerepel (pl. Pisti)
    */
-  shortName?: string | null
-  position: string
+  shortName?: string | null;
+  position: string;
   /**
    * Kisebb szám = előrébb jelenik meg
    */
-  sortOrder?: number | null
-  photo: string | Media
+  sortOrder?: number | null;
+  photo: string | Media;
   introductionSection: {
-    sectionLabel: string
+    sectionLabel: string;
     introductionText: {
       root: {
-        type: string
+        type: string;
         children: {
-          type: any
-          version: number
-          [k: string]: unknown
-        }[]
-        direction: ("ltr" | "rtl") | null
-        format: "left" | "start" | "center" | "right" | "end" | "justify" | ""
-        indent: number
-        version: number
-      }
-      [k: string]: unknown
-    }
-  }
+          type: any;
+          version: number;
+          [k: string]: unknown;
+        }[];
+        direction: ('ltr' | 'rtl') | null;
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+        indent: number;
+        version: number;
+      };
+      [k: string]: unknown;
+    };
+  };
   qualificationsSection: {
-    sectionLabel: string
+    sectionLabel: string;
     qualifications?:
       | {
-          qualification: string
-          id?: string | null
+          qualification: string;
+          id?: string | null;
         }[]
-      | null
-  }
-  updatedAt: string
-  createdAt: string
+      | null;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
 export interface Post {
-  id: string
-  title: string
+  id: string;
+  title: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
-  generateSlug?: boolean | null
-  slug: string
+  generateSlug?: boolean | null;
+  slug: string;
   /**
    * Kisebb szám = előrébb jelenik meg
    */
-  sortOrder?: number | null
+  sortOrder?: number | null;
   /**
    * Ha nincs bejelölve, a bejegyzés nem jelenik meg a weboldalon
    */
-  isVisible?: boolean | null
-  publishedAt: string
+  isVisible?: boolean | null;
+  publishedAt: string;
   /**
    * A bejegyzés borítóképe (kártyákon jelenik meg)
    */
-  thumbnail: string | Media
+  thumbnail: string | Media;
   /**
    * Rövid bemutató szöveg, ami a blog kártyákon jelenik meg
    */
-  excerpt?: string | null
+  excerpt?: string | null;
   hero: {
-    type: "none" | "lowImpact" | "highImpact"
-    heading?: string | null
-    subheading?: string | null
-    image?: (string | null) | Media
+    type: 'none' | 'lowImpact' | 'highImpact';
+    heading?: string | null;
+    subheading?: string | null;
+    image?: (string | null) | Media;
     links?:
       | {
           link: {
-            type?: ("reference" | "custom") | null
-            newTab?: boolean | null
+            type?: ('reference' | 'custom') | null;
+            newTab?: boolean | null;
             reference?: {
-              relationTo: "pages"
-              value: string | Page
-            } | null
-            url?: string | null
-            label: string
+              relationTo: 'pages';
+              value: string | Page;
+            } | null;
+            url?: string | null;
+            label: string;
             /**
              * Choose how the link should be rendered.
              */
-            appearance?: ("default" | "outline") | null
-          }
-          id?: string | null
+            appearance?: ('default' | 'outline') | null;
+          };
+          id?: string | null;
         }[]
-      | null
+      | null;
     backButton?: {
-      enabled?: boolean | null
-      label?: string | null
-      url?: string | null
-    }
-  }
+      enabled?: boolean | null;
+      label?: string | null;
+      url?: string | null;
+    };
+  };
   content: {
     root: {
-      type: string
+      type: string;
       children: {
-        type: any
-        version: number
-        [k: string]: unknown
-      }[]
-      direction: ("ltr" | "rtl") | null
-      format: "left" | "start" | "center" | "right" | "end" | "justify" | ""
-      indent: number
-      version: number
-    }
-    [k: string]: unknown
-  }
-  updatedAt: string
-  createdAt: string
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "reviews".
  */
 export interface Review {
-  id: string
-  authorName: string
-  profilePhoto?: (string | null) | Media
-  rating: number
-  displayOrder?: number | null
-  isVisible?: boolean | null
-  text?: string | null
-  updatedAt: string
-  createdAt: string
+  id: string;
+  authorName: string;
+  profilePhoto?: (string | null) | Media;
+  rating: number;
+  displayOrder?: number | null;
+  isVisible?: boolean | null;
+  text?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string
-  key: string
+  id: string;
+  key: string;
   data:
     | {
-        [k: string]: unknown
+        [k: string]: unknown;
       }
     | unknown[]
     | string
     | number
     | boolean
-    | null
+    | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string
+  id: string;
   document?:
     | ({
-        relationTo: "users"
-        value: string | User
+        relationTo: 'users';
+        value: string | User;
       } | null)
     | ({
-        relationTo: "media"
-        value: string | Media
+        relationTo: 'media';
+        value: string | Media;
       } | null)
     | ({
-        relationTo: "pages"
-        value: string | Page
+        relationTo: 'pages';
+        value: string | Page;
       } | null)
     | ({
-        relationTo: "services"
-        value: string | Service
+        relationTo: 'services';
+        value: string | Service;
       } | null)
     | ({
-        relationTo: "doctors"
-        value: string | Doctor
+        relationTo: 'doctors';
+        value: string | Doctor;
       } | null)
     | ({
-        relationTo: "posts"
-        value: string | Post
+        relationTo: 'posts';
+        value: string | Post;
       } | null)
     | ({
-        relationTo: "reviews"
-        value: string | Review
-      } | null)
-  globalSlug?: string | null
+        relationTo: 'reviews';
+        value: string | Review;
+      } | null);
+  globalSlug?: string | null;
   user: {
-    relationTo: "users"
-    value: string | User
-  }
-  updatedAt: string
-  createdAt: string
+    relationTo: 'users';
+    value: string | User;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string
+  id: string;
   user: {
-    relationTo: "users"
-    value: string | User
-  }
-  key?: string | null
+    relationTo: 'users';
+    value: string | User;
+  };
+  key?: string | null;
   value?:
     | {
-        [k: string]: unknown
+        [k: string]: unknown;
       }
     | unknown[]
     | string
     | number
     | boolean
-    | null
-  updatedAt: string
-  createdAt: string
+    | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string
-  name?: string | null
-  batch?: number | null
-  updatedAt: string
-  createdAt: string
+  id: string;
+  name?: string | null;
+  batch?: number | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
-  updatedAt?: T
-  createdAt?: T
-  email?: T
-  resetPasswordToken?: T
-  resetPasswordExpiration?: T
-  salt?: T
-  hash?: T
-  loginAttempts?: T
-  lockUntil?: T
+  updatedAt?: T;
+  createdAt?: T;
+  email?: T;
+  resetPasswordToken?: T;
+  resetPasswordExpiration?: T;
+  salt?: T;
+  hash?: T;
+  loginAttempts?: T;
+  lockUntil?: T;
   sessions?:
     | T
     | {
-        id?: T
-        createdAt?: T
-        expiresAt?: T
-      }
+        id?: T;
+        createdAt?: T;
+        expiresAt?: T;
+      };
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
-  alt?: T
-  caption?: T
-  updatedAt?: T
-  createdAt?: T
-  url?: T
-  thumbnailURL?: T
-  filename?: T
-  mimeType?: T
-  filesize?: T
-  width?: T
-  height?: T
-  focalX?: T
-  focalY?: T
+  alt?: T;
+  caption?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  url?: T;
+  thumbnailURL?: T;
+  filename?: T;
+  mimeType?: T;
+  filesize?: T;
+  width?: T;
+  height?: T;
+  focalX?: T;
+  focalY?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
-  title?: T
-  generateSlug?: T
-  slug?: T
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
   hero?:
     | T
     | {
-        type?: T
-        heading?: T
-        subheading?: T
-        image?: T
+        type?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
         links?:
           | T
           | {
               link?:
                 | T
                 | {
-                    type?: T
-                    newTab?: T
-                    reference?: T
-                    url?: T
-                    label?: T
-                    appearance?: T
-                  }
-              id?: T
-            }
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+            };
         backButton?:
           | T
           | {
-              enabled?: T
-              label?: T
-              url?: T
-            }
-      }
+              enabled?: T;
+              label?: T;
+              url?: T;
+            };
+      };
   pageHeader?:
     | T
     | {
-        enabled?: T
-        heading?: T
-        subheading?: T
-        centered?: T
-      }
+        enabled?: T;
+        heading?: T;
+        subheading?: T;
+        centered?: T;
+      };
   layout?:
     | T
     | {
         list?:
           | T
           | {
-              heading?: T
-              subheading?: T
-              collectionToDisplay?: T
-              limit?: T
-              id?: T
-              blockName?: T
-            }
+              heading?: T;
+              subheading?: T;
+              collectionToDisplay?: T;
+              limit?: T;
+              id?: T;
+              blockName?: T;
+            };
         calendar?:
           | T
           | {
-              id?: T
-              blockName?: T
-            }
+              id?: T;
+              blockName?: T;
+            };
         content?:
           | T
           | {
-              richText?: T
-              id?: T
-              blockName?: T
-            }
+              richText?: T;
+              id?: T;
+              blockName?: T;
+            };
         imageText?:
           | T
           | {
-              orientation?: T
-              image?: T
-              richText?: T
-              id?: T
-              blockName?: T
-            }
+              orientation?: T;
+              image?: T;
+              richText?: T;
+              id?: T;
+              blockName?: T;
+            };
         contactSection?:
           | T
           | {
-              mapZoom?: T
-              id?: T
-              blockName?: T
-            }
+              mapZoom?: T;
+              id?: T;
+              blockName?: T;
+            };
         priceList?:
           | T
           | {
-              id?: T
-              blockName?: T
-            }
-      }
+              id?: T;
+              blockName?: T;
+            };
+        reviews?:
+          | T
+          | {
+              heading?: T;
+              highlightedWord?: T;
+              id?: T;
+              blockName?: T;
+            };
+      };
   meta?:
     | T
     | {
-        title?: T
-        description?: T
-        image?: T
-      }
-  updatedAt?: T
-  createdAt?: T
+        title?: T;
+        description?: T;
+        image?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "services_select".
  */
 export interface ServicesSelect<T extends boolean = true> {
-  title?: T
-  generateSlug?: T
-  slug?: T
-  sortOrder?: T
-  isVisible?: T
-  icon?: T
-  shortDescription?: T
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  sortOrder?: T;
+  isVisible?: T;
+  icon?: T;
+  shortDescription?: T;
   hero?:
     | T
     | {
-        type?: T
-        heading?: T
-        subheading?: T
-        image?: T
+        type?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
         links?:
           | T
           | {
               link?:
                 | T
                 | {
-                    type?: T
-                    newTab?: T
-                    reference?: T
-                    url?: T
-                    label?: T
-                    appearance?: T
-                  }
-              id?: T
-            }
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+            };
         backButton?:
           | T
           | {
-              enabled?: T
-              label?: T
-              url?: T
-            }
-      }
+              enabled?: T;
+              label?: T;
+              url?: T;
+            };
+      };
   descriptionSection?:
     | T
     | {
-        sectionLabel?: T
-        longDescription?: T
-      }
+        sectionLabel?: T;
+        longDescription?: T;
+      };
   processSection?:
     | T
     | {
-        sectionLabel?: T
+        sectionLabel?: T;
         steps?:
           | T
           | {
-              stepDescription?: T
-              id?: T
-            }
-      }
+              stepDescription?: T;
+              id?: T;
+            };
+      };
   faqSection?:
     | T
     | {
-        sectionLabel?: T
+        sectionLabel?: T;
         questions?:
           | T
           | {
-              question?: T
-              answer?: T
-              id?: T
-            }
-      }
-  updatedAt?: T
-  createdAt?: T
+              question?: T;
+              answer?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "doctors_select".
  */
 export interface DoctorsSelect<T extends boolean = true> {
-  generateSlug?: T
-  slug?: T
-  fullName?: T
-  shortName?: T
-  position?: T
-  sortOrder?: T
-  photo?: T
+  generateSlug?: T;
+  slug?: T;
+  fullName?: T;
+  shortName?: T;
+  position?: T;
+  sortOrder?: T;
+  photo?: T;
   introductionSection?:
     | T
     | {
-        sectionLabel?: T
-        introductionText?: T
-      }
+        sectionLabel?: T;
+        introductionText?: T;
+      };
   qualificationsSection?:
     | T
     | {
-        sectionLabel?: T
+        sectionLabel?: T;
         qualifications?:
           | T
           | {
-              qualification?: T
-              id?: T
-            }
-      }
-  updatedAt?: T
-  createdAt?: T
+              qualification?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts_select".
  */
 export interface PostsSelect<T extends boolean = true> {
-  title?: T
-  generateSlug?: T
-  slug?: T
-  sortOrder?: T
-  isVisible?: T
-  publishedAt?: T
-  thumbnail?: T
-  excerpt?: T
+  title?: T;
+  generateSlug?: T;
+  slug?: T;
+  sortOrder?: T;
+  isVisible?: T;
+  publishedAt?: T;
+  thumbnail?: T;
+  excerpt?: T;
   hero?:
     | T
     | {
-        type?: T
-        heading?: T
-        subheading?: T
-        image?: T
+        type?: T;
+        heading?: T;
+        subheading?: T;
+        image?: T;
         links?:
           | T
           | {
               link?:
                 | T
                 | {
-                    type?: T
-                    newTab?: T
-                    reference?: T
-                    url?: T
-                    label?: T
-                    appearance?: T
-                  }
-              id?: T
-            }
+                    type?: T;
+                    newTab?: T;
+                    reference?: T;
+                    url?: T;
+                    label?: T;
+                    appearance?: T;
+                  };
+              id?: T;
+            };
         backButton?:
           | T
           | {
-              enabled?: T
-              label?: T
-              url?: T
-            }
-      }
-  content?: T
-  updatedAt?: T
-  createdAt?: T
+              enabled?: T;
+              label?: T;
+              url?: T;
+            };
+      };
+  content?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "reviews_select".
  */
 export interface ReviewsSelect<T extends boolean = true> {
-  authorName?: T
-  profilePhoto?: T
-  rating?: T
-  displayOrder?: T
-  isVisible?: T
-  text?: T
-  updatedAt?: T
-  createdAt?: T
+  authorName?: T;
+  profilePhoto?: T;
+  rating?: T;
+  displayOrder?: T;
+  isVisible?: T;
+  text?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
-  key?: T
-  data?: T
+  key?: T;
+  data?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-locked-documents_select".
  */
 export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
-  document?: T
-  globalSlug?: T
-  user?: T
-  updatedAt?: T
-  createdAt?: T
+  document?: T;
+  globalSlug?: T;
+  user?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-preferences_select".
  */
 export interface PayloadPreferencesSelect<T extends boolean = true> {
-  user?: T
-  key?: T
-  value?: T
-  updatedAt?: T
-  createdAt?: T
+  user?: T;
+  key?: T;
+  value?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-migrations_select".
  */
 export interface PayloadMigrationsSelect<T extends boolean = true> {
-  name?: T
-  batch?: T
-  updatedAt?: T
-  createdAt?: T
+  name?: T;
+  batch?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * Az oldal tetején megjelenő sáv. Az elérhetőségi adatok az Elérhetőség menüpontban szerkeszthetőek.
@@ -1071,156 +1087,154 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  * via the `definition` "top-bar".
  */
 export interface TopBar {
-  id: string
-  isEnabled?: boolean | null
+  id: string;
+  isEnabled?: boolean | null;
   socialLink: {
-    icon?: (string | null) | Media
-    text: string
-    url: string
-  }
-  updatedAt?: string | null
-  createdAt?: string | null
+    icon?: (string | null) | Media;
+    text: string;
+    url: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header".
  */
 export interface Header {
-  id: string
-  logo: string | Media
+  id: string;
+  logo: string | Media;
   links?:
     | {
-        label: string
-        linkType?: ("reference" | "custom") | null
-        destination?: (string | null) | Page
-        url?: string | null
-        newTab?: boolean | null
-        id?: string | null
+        label: string;
+        linkType?: ('reference' | 'custom') | null;
+        destination?: (string | null) | Page;
+        url?: string | null;
+        newTab?: boolean | null;
+        id?: string | null;
       }[]
-    | null
+    | null;
   cta: {
-    label: string
-    linkType?: ("reference" | "custom") | null
-    destination?: (string | null) | Page
-    url?: string | null
-    newTab?: boolean | null
-    id?: string | null
-  }
-  updatedAt?: string | null
-  createdAt?: string | null
+    label: string;
+    linkType?: ('reference' | 'custom') | null;
+    destination?: (string | null) | Page;
+    url?: string | null;
+    newTab?: boolean | null;
+    id?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "footer".
  */
 export interface Footer {
-  id: string
+  id: string;
   /**
    * A cég neve alatt megjelenő rövid leírás
    */
-  description?: string | null
-  contactColumnTitle?: string | null
-  hoursColumnTitle?: string | null
-  linksColumnTitle?: string | null
-  copyrightText?: string | null
-  developedByText?: string | null
-  developerText?: string | null
-  developerReferenceUrl?: string | null
+  description?: string | null;
+  contactColumnTitle?: string | null;
+  hoursColumnTitle?: string | null;
+  linksColumnTitle?: string | null;
+  copyrightText?: string | null;
+  developedByText?: string | null;
+  developerText?: string | null;
+  developerReferenceUrl?: string | null;
   links?:
     | {
-        label: string
-        linkType?: ("reference" | "custom") | null
-        destination?: (string | null) | Page
-        url?: string | null
-        newTab?: boolean | null
-        id?: string | null
+        label: string;
+        linkType?: ('reference' | 'custom') | null;
+        destination?: (string | null) | Page;
+        url?: string | null;
+        newTab?: boolean | null;
+        id?: string | null;
       }[]
-    | null
-  updatedAt?: string | null
-  createdAt?: string | null
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contact".
  */
 export interface Contact {
-  id: string
+  id: string;
   /**
    * Megjelenik a footerben, az oldal címében és a meta adatokban
    */
-  companyName: string
-  phoneNumber: string
-  email: string
-  address: string
+  companyName: string;
+  phoneNumber: string;
+  email: string;
+  address: string;
   /**
    * Hagyd üresen ha azt szeretnéd, hogy a lakcím mezőből generálja ki
    */
-  googleMapsUrl?: string | null
-  formHeading?: string | null
-  formSuccessMessage?: string | null
-  addressTitle?: string | null
-  phoneTitle?: string | null
-  hoursTitle?: string | null
-  emailTitle?: string | null
-  emailNote?: string | null
-  formErrorMessage?: string | null
-  formNameLabel?: string | null
-  formNamePlaceholder?: string | null
-  formEmailLabel?: string | null
-  formEmailPlaceholder?: string | null
-  formPhoneLabel?: string | null
-  formPhonePlaceholder?: string | null
-  formSubjectLabel?: string | null
-  formSubjectPlaceholder?: string | null
-  formMessageLabel?: string | null
-  formMessagePlaceholder?: string | null
-  formSubmitButton?: string | null
-  formSubmittingButton?: string | null
-  updatedAt?: string | null
-  createdAt?: string | null
+  googleMapsUrl?: string | null;
+  formHeading?: string | null;
+  formSuccessMessage?: string | null;
+  addressTitle?: string | null;
+  phoneTitle?: string | null;
+  hoursTitle?: string | null;
+  emailTitle?: string | null;
+  emailNote?: string | null;
+  formErrorMessage?: string | null;
+  formNameLabel?: string | null;
+  formNamePlaceholder?: string | null;
+  formEmailLabel?: string | null;
+  formEmailPlaceholder?: string | null;
+  formPhoneLabel?: string | null;
+  formPhonePlaceholder?: string | null;
+  formSubjectLabel?: string | null;
+  formSubjectPlaceholder?: string | null;
+  formMessageLabel?: string | null;
+  formMessagePlaceholder?: string | null;
+  formSubmitButton?: string | null;
+  formSubmittingButton?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "business-hours".
  */
 export interface BusinessHour {
-  id: string
+  id: string;
   days?:
     | {
-        day?:
-          | ("Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday" | "Saturday" | "Sunday")
-          | null
-        closed?: boolean | null
+        day?: ('Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday') | null;
+        closed?: boolean | null;
         slots?:
           | {
-              openingTime?: string | null
-              closingTime?: string | null
-              id?: string | null
+              openingTime?: string | null;
+              closingTime?: string | null;
+              id?: string | null;
             }[]
-          | null
-        id?: string | null
+          | null;
+        id?: string | null;
       }[]
-    | null
+    | null;
   /**
    * Dátum-specifikus nyitvatartás (pl. ünnepnapok, rendkívüli nyitvatartás)
    */
   specialDays?:
     | {
-        date: string
-        label?: string | null
-        closed?: boolean | null
+        date: string;
+        label?: string | null;
+        closed?: boolean | null;
         slots?:
           | {
-              openingTime?: string | null
-              closingTime?: string | null
-              id?: string | null
+              openingTime?: string | null;
+              closingTime?: string | null;
+              id?: string | null;
             }[]
-          | null
-        id?: string | null
+          | null;
+        id?: string | null;
       }[]
-    | null
-  updatedAt?: string | null
-  createdAt?: string | null
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * Az oldalon megjelenő feliratok, címkék és gombok szövegeinek szerkesztése.
@@ -1229,56 +1243,56 @@ export interface BusinessHour {
  * via the `definition` "site-labels".
  */
 export interface SiteLabel {
-  id: string
+  id: string;
   /**
    * A hét napjai vesszővel elválasztva, hétfőtől vasárnapig
    */
-  calendarDayNames?: string | null
-  calendarClosed?: string | null
-  calendarNoSchedule?: string | null
-  calendarDoctorFallbackPosition?: string | null
-  calendarCurrentWeek?: string | null
-  calendarPrevWeek?: string | null
-  calendarNextWeek?: string | null
-  calendarToday?: string | null
+  calendarDayNames?: string | null;
+  calendarClosed?: string | null;
+  calendarNoSchedule?: string | null;
+  calendarDoctorFallbackPosition?: string | null;
+  calendarCurrentWeek?: string | null;
+  calendarPrevWeek?: string | null;
+  calendarNextWeek?: string | null;
+  calendarToday?: string | null;
   /**
    * Képernyőolvasók számára megjelenő leírás
    */
-  calendarTodayAriaLabel?: string | null
-  blogCardReadMore?: string | null
-  doctorCardReadMore?: string | null
-  bhCardTitle?: string | null
-  bhCardPhoneLabel?: string | null
-  bhCardHoursSubtitle?: string | null
-  doctorWeeklySchedule?: string | null
-  doctorNotAvailable?: string | null
+  calendarTodayAriaLabel?: string | null;
+  blogCardReadMore?: string | null;
+  doctorCardReadMore?: string | null;
+  bhCardTitle?: string | null;
+  bhCardPhoneLabel?: string | null;
+  bhCardHoursSubtitle?: string | null;
+  doctorWeeklySchedule?: string | null;
+  doctorNotAvailable?: string | null;
   /**
    * Az orvos profil oldalán, az oldalsávban megjelenő nyitvatartás kártya címe
    */
-  doctorSidebarTitle?: string | null
-  notFoundTitle?: string | null
-  notFoundMessage?: string | null
-  notFoundButton?: string | null
-  errorTitle?: string | null
-  errorMessage?: string | null
-  errorButton?: string | null
-  backButtonLabel?: string | null
+  doctorSidebarTitle?: string | null;
+  notFoundTitle?: string | null;
+  notFoundMessage?: string | null;
+  notFoundButton?: string | null;
+  errorTitle?: string | null;
+  errorMessage?: string | null;
+  errorButton?: string | null;
+  backButtonLabel?: string | null;
   /**
    * A kapcsolat oldalon a térkép címében jelenik meg (pl. "Med.Vet. - térkép")
    */
-  mapTitleSuffix?: string | null
-  menuOpenLabel?: string | null
-  menuCloseLabel?: string | null
-  mobileNavLabel?: string | null
-  updatedAt?: string | null
-  createdAt?: string | null
+  mapTitleSuffix?: string | null;
+  menuOpenLabel?: string | null;
+  menuCloseLabel?: string | null;
+  mobileNavLabel?: string | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "price-list".
  */
 export interface PriceList {
-  id: string
+  id: string;
   /**
    * Maximum 25 árcsoport hozható létre
    */
@@ -1287,142 +1301,142 @@ export interface PriceList {
         /**
          * Pl. 'Alapvizsgálatok', 'Sebészet', 'Fogászat'
          */
-        groupName: string
+        groupName: string;
         /**
          * Opcionális ikon a csoportnév előtt (ajánlott: SVG vagy kis PNG)
          */
-        icon?: (string | null) | Media
+        icon?: (string | null) | Media;
         /**
          * Rövid leírás a fejlécben (opcionális)
          */
-        groupDescription?: string | null
+        groupDescription?: string | null;
         items?:
           | {
-              name: string
+              name: string;
               /**
                * Opcionális rövid megjegyzés (pl. 'fajta és méret függvényében')
                */
-              note?: string | null
+              note?: string | null;
               /**
                * Pl. '5 000 Ft', '15 000 Ft-tól', 'egyedi árazás'
                */
-              price: string
-              id?: string | null
+              price: string;
+              id?: string | null;
             }[]
-          | null
-        id?: string | null
+          | null;
+        id?: string | null;
       }[]
-    | null
-  updatedAt?: string | null
-  createdAt?: string | null
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "top-bar_select".
  */
 export interface TopBarSelect<T extends boolean = true> {
-  isEnabled?: T
+  isEnabled?: T;
   socialLink?:
     | T
     | {
-        icon?: T
-        text?: T
-        url?: T
-      }
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+        icon?: T;
+        text?: T;
+        url?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "header_select".
  */
 export interface HeaderSelect<T extends boolean = true> {
-  logo?: T
+  logo?: T;
   links?:
     | T
     | {
-        label?: T
-        linkType?: T
-        destination?: T
-        url?: T
-        newTab?: T
-        id?: T
-      }
+        label?: T;
+        linkType?: T;
+        destination?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
   cta?:
     | T
     | {
-        label?: T
-        linkType?: T
-        destination?: T
-        url?: T
-        newTab?: T
-        id?: T
-      }
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+        label?: T;
+        linkType?: T;
+        destination?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "footer_select".
  */
 export interface FooterSelect<T extends boolean = true> {
-  description?: T
-  contactColumnTitle?: T
-  hoursColumnTitle?: T
-  linksColumnTitle?: T
-  copyrightText?: T
-  developedByText?: T
-  developerText?: T
-  developerReferenceUrl?: T
+  description?: T;
+  contactColumnTitle?: T;
+  hoursColumnTitle?: T;
+  linksColumnTitle?: T;
+  copyrightText?: T;
+  developedByText?: T;
+  developerText?: T;
+  developerReferenceUrl?: T;
   links?:
     | T
     | {
-        label?: T
-        linkType?: T
-        destination?: T
-        url?: T
-        newTab?: T
-        id?: T
-      }
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+        label?: T;
+        linkType?: T;
+        destination?: T;
+        url?: T;
+        newTab?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "contact_select".
  */
 export interface ContactSelect<T extends boolean = true> {
-  companyName?: T
-  phoneNumber?: T
-  email?: T
-  address?: T
-  googleMapsUrl?: T
-  formHeading?: T
-  formSuccessMessage?: T
-  addressTitle?: T
-  phoneTitle?: T
-  hoursTitle?: T
-  emailTitle?: T
-  emailNote?: T
-  formErrorMessage?: T
-  formNameLabel?: T
-  formNamePlaceholder?: T
-  formEmailLabel?: T
-  formEmailPlaceholder?: T
-  formPhoneLabel?: T
-  formPhonePlaceholder?: T
-  formSubjectLabel?: T
-  formSubjectPlaceholder?: T
-  formMessageLabel?: T
-  formMessagePlaceholder?: T
-  formSubmitButton?: T
-  formSubmittingButton?: T
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+  companyName?: T;
+  phoneNumber?: T;
+  email?: T;
+  address?: T;
+  googleMapsUrl?: T;
+  formHeading?: T;
+  formSuccessMessage?: T;
+  addressTitle?: T;
+  phoneTitle?: T;
+  hoursTitle?: T;
+  emailTitle?: T;
+  emailNote?: T;
+  formErrorMessage?: T;
+  formNameLabel?: T;
+  formNamePlaceholder?: T;
+  formEmailLabel?: T;
+  formEmailPlaceholder?: T;
+  formPhoneLabel?: T;
+  formPhonePlaceholder?: T;
+  formSubjectLabel?: T;
+  formSubjectPlaceholder?: T;
+  formMessageLabel?: T;
+  formMessagePlaceholder?: T;
+  formSubmitButton?: T;
+  formSubmittingButton?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1432,72 +1446,72 @@ export interface BusinessHoursSelect<T extends boolean = true> {
   days?:
     | T
     | {
-        day?: T
-        closed?: T
+        day?: T;
+        closed?: T;
         slots?:
           | T
           | {
-              openingTime?: T
-              closingTime?: T
-              id?: T
-            }
-        id?: T
-      }
+              openingTime?: T;
+              closingTime?: T;
+              id?: T;
+            };
+        id?: T;
+      };
   specialDays?:
     | T
     | {
-        date?: T
-        label?: T
-        closed?: T
+        date?: T;
+        label?: T;
+        closed?: T;
         slots?:
           | T
           | {
-              openingTime?: T
-              closingTime?: T
-              id?: T
-            }
-        id?: T
-      }
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+              openingTime?: T;
+              closingTime?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-labels_select".
  */
 export interface SiteLabelsSelect<T extends boolean = true> {
-  calendarDayNames?: T
-  calendarClosed?: T
-  calendarNoSchedule?: T
-  calendarDoctorFallbackPosition?: T
-  calendarCurrentWeek?: T
-  calendarPrevWeek?: T
-  calendarNextWeek?: T
-  calendarToday?: T
-  calendarTodayAriaLabel?: T
-  blogCardReadMore?: T
-  doctorCardReadMore?: T
-  bhCardTitle?: T
-  bhCardPhoneLabel?: T
-  bhCardHoursSubtitle?: T
-  doctorWeeklySchedule?: T
-  doctorNotAvailable?: T
-  doctorSidebarTitle?: T
-  notFoundTitle?: T
-  notFoundMessage?: T
-  notFoundButton?: T
-  errorTitle?: T
-  errorMessage?: T
-  errorButton?: T
-  backButtonLabel?: T
-  mapTitleSuffix?: T
-  menuOpenLabel?: T
-  menuCloseLabel?: T
-  mobileNavLabel?: T
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+  calendarDayNames?: T;
+  calendarClosed?: T;
+  calendarNoSchedule?: T;
+  calendarDoctorFallbackPosition?: T;
+  calendarCurrentWeek?: T;
+  calendarPrevWeek?: T;
+  calendarNextWeek?: T;
+  calendarToday?: T;
+  calendarTodayAriaLabel?: T;
+  blogCardReadMore?: T;
+  doctorCardReadMore?: T;
+  bhCardTitle?: T;
+  bhCardPhoneLabel?: T;
+  bhCardHoursSubtitle?: T;
+  doctorWeeklySchedule?: T;
+  doctorNotAvailable?: T;
+  doctorSidebarTitle?: T;
+  notFoundTitle?: T;
+  notFoundMessage?: T;
+  notFoundButton?: T;
+  errorTitle?: T;
+  errorMessage?: T;
+  errorButton?: T;
+  backButtonLabel?: T;
+  mapTitleSuffix?: T;
+  menuOpenLabel?: T;
+  menuCloseLabel?: T;
+  mobileNavLabel?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1507,22 +1521,22 @@ export interface PriceListSelect<T extends boolean = true> {
   groups?:
     | T
     | {
-        groupName?: T
-        icon?: T
-        groupDescription?: T
+        groupName?: T;
+        icon?: T;
+        groupDescription?: T;
         items?:
           | T
           | {
-              name?: T
-              note?: T
-              price?: T
-              id?: T
-            }
-        id?: T
-      }
-  updatedAt?: T
-  createdAt?: T
-  globalType?: T
+              name?: T;
+              note?: T;
+              price?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1530,28 +1544,29 @@ export interface PriceListSelect<T extends boolean = true> {
  */
 export interface CollectionsWidget {
   data?: {
-    [k: string]: unknown
-  }
-  width: "full"
+    [k: string]: unknown;
+  };
+  width: 'full';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "MediaBlock".
  */
 export interface MediaBlock {
-  media: string | Media
-  id?: string | null
-  blockName?: string | null
-  blockType: "mediaBlock"
+  media: string | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mediaBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {
-  [k: string]: unknown
+  [k: string]: unknown;
 }
 
-declare module "payload" {
+
+declare module 'payload' {
   export interface GeneratedTypes extends Config {}
 }

@@ -7,6 +7,7 @@ import { Hero } from "@/payload/blocks/HeroBlock"
 import { ImageText } from "@/payload/blocks/ImageTextBlock"
 import { List } from "@/payload/blocks/ListBlock"
 import { PriceListBlock } from "@/payload/blocks/PriceListBlock"
+import { ReviewsBlock } from "@/payload/blocks/ReviewsBlock"
 
 export const Pages: CollectionConfig = {
   slug: "pages",
@@ -84,7 +85,7 @@ export const Pages: CollectionConfig = {
       admin: {
         initCollapsed: true,
       },
-      blocks: [List, Calendar, Content, ImageText, ContactSection, PriceListBlock],
+      blocks: [List, Calendar, Content, ImageText, ContactSection, PriceListBlock, ReviewsBlock],
     },
   ],
 }

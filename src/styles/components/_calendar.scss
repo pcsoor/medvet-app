@@ -4,7 +4,7 @@
   max-width: $container-max-width;
   width: 100%;
   margin: 0 auto;
-  padding: 0 var(--container-padding) !important;
+  padding: 0 var(--container-padding) $spacing-16 !important;
   overflow: hidden;
 
   @media (min-width: $breakpoint-2xl) {
