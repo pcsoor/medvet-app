@@ -116,20 +116,22 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
               </div>
 
               <div className="doctor-profile__header-content">
-                <h1 className="doctor-profile__name">{doctor.fullName}</h1>
-                <p className="doctor-profile__position">{doctor.position}</p>
-              </div>
+                <div className="flex flex-col gap-0">
+                  <h1 className="doctor-profile__name">{doctor.fullName}</h1>
+                  <p className="doctor-profile__position">{doctor.position}</p>
+                </div>
 
-              {doctor.qualificationsSection?.qualifications &&
-                doctor.qualificationsSection.qualifications.length > 0 && (
-                  <div className="doctor-profile__qualifications">
-                    {doctor.qualificationsSection.qualifications.map((q) => (
-                      <div key={q.id} className="doctor-profile__qualification">
-                        <span>{q.qualification}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                {doctor.qualificationsSection?.qualifications &&
+                  doctor.qualificationsSection.qualifications.length > 0 && (
+                    <div className="doctor-profile__qualifications">
+                      {doctor.qualificationsSection.qualifications.map((q) => (
+                        <div key={q.id} className="doctor-profile__qualification">
+                          <span>{q.qualification}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+              </div>
 
               {availability.length > 0 && (
                 <div className="doctor-profile__availability">

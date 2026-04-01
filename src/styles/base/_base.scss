@@ -2,8 +2,9 @@
 @use "./typography" as *;
 
 html {
-  scroll-padding-top: 20px;
+  scroll-behavior: smooth;
   --container-padding: #{$container-padding};
+  --header-height: 48px;
 
   @media (max-width: $breakpoint-sm) {
     --container-padding: #{$container-padding-sm};

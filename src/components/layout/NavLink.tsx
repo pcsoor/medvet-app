@@ -19,8 +19,13 @@ type NavLinkProps = {
   children: React.ReactNode
 }
 
-const HEADER_OFFSET = 20
 const OBSERVER_TIMEOUT = 3000
+
+function getHeaderOffset(): number {
+  return (
+    parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-height")) || 0
+  )
+}
 
 function parseHashHref(href: string): { pathname: string; id: string } | null {
   const hashIndex = href.indexOf("#")
@@ -35,7 +40,7 @@ function scrollToId(id: string): void {
   const element = document.getElementById(id)
   if (!element) return
 
-  const top = element.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET
+  const top = element.getBoundingClientRect().top + window.scrollY - getHeaderOffset()
 
   animate(window.scrollY, top, {
     duration: 0.8,

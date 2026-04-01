@@ -3,19 +3,23 @@
 .blocks-layout {
   display: flex;
   flex-direction: column;
-  gap: $spacing-16;
-  padding: $spacing-16 0;
   min-width: 0;
 
   > * {
     min-width: 0;
+    padding-top: $spacing-16;
+    scroll-margin-top: var(--header-height);
+  }
+
+  > *:last-child {
+    padding-bottom: $spacing-16;
+  }
+
+  > .contact-section:last-child {
+    padding-bottom: 0;
   }
 }
 
-.page-header + .blocks-layout {
+.page-header + .blocks-layout > *:first-child {
   padding-top: 0;
-}
-
-.blocks-layout:has(> .contact-section:last-child) {
-  padding-bottom: 0;
 }
