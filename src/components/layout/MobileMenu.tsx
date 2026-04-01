@@ -114,9 +114,9 @@ export const MobileMenu = ({
               <motion.ul variants={navListVariants} initial="hidden" animate="visible">
                 {navItems.map((item) => (
                   <motion.li key={item.id} variants={navItemVariants}>
-                    <a href={item.href} onClick={closeMenu}>
+                    <NavLink item={item} onClick={closeMenu}>
                       {item.label}
-                    </a>
+                    </NavLink>
                   </motion.li>
                 ))}
 

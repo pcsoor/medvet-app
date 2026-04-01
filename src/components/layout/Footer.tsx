@@ -2,7 +2,7 @@ import { Mail, MapPin, Phone } from "lucide-react"
 import Link from "next/link"
 import { getPayload } from "payload"
 
-import { type NavItem } from "@/components/layout/NavLink"
+import { type NavItem, NavLink } from "@/components/layout/NavLink"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import { getHref } from "@/utilities/formatLink"
 import configPromise from "@payload-config"
@@ -141,9 +141,9 @@ export async function Footer() {
             <ul className="footer__nav-list">
               {navItems.map((item) => (
                 <li key={item.id}>
-                  <Link href={item.href} className="footer__link">
-                    <a>{item.label}</a>
-                  </Link>
+                  <NavLink item={item} className="footer__link">
+                    {item.label}
+                  </NavLink>
                 </li>
               ))}
             </ul>

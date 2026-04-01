@@ -49,27 +49,46 @@ function scrollToId(id: string): void {
   })
 }
 
-function waitForElementAndScroll(id: string): () => void {
-  const existing = document.getElementById(id)
-  if (existing) {
-    scrollToId(id)
-    return () => {}
-  }
+function scrollAfterLayout(id: string, onDone: () => void): void {
+  // Double rAF ensures the browser has completed at least one full layout pass
+  // before we calculate scroll position — prevents stale coordinates from
+  // streaming SSR content that's in the DOM but not yet laid out.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      scrollToId(id)
+      onDone()
+    })
+  })
+}
 
+function waitForElementAndScroll(id: string): () => void {
+  let cancelled = false
   let observer: MutationObserver | null = null
   let timeout: ReturnType<typeof setTimeout> | null = null
 
   const cleanup = () => {
+    cancelled = true
     observer?.disconnect()
     observer = null
     if (timeout) clearTimeout(timeout)
     timeout = null
   }
 
+  const onFound = () => {
+    if (cancelled) return
+    observer?.disconnect()
+    observer = null
+    scrollAfterLayout(id, cleanup)
+  }
+
+  if (document.getElementById(id)) {
+    onFound()
+    return cleanup
+  }
+
   observer = new MutationObserver(() => {
     if (document.getElementById(id)) {
-      cleanup()
-      scrollToId(id)
+      onFound()
     }
   })
 

@@ -70,7 +70,7 @@ export async function Header() {
               <ul>
                 {navItems.map((item) => (
                   <li key={item.id}>
-                    <a href={item.href}>{item.label}</a>
+                    <NavLink item={item}>{item.label}</NavLink>
                   </li>
                 ))}
               </ul>
