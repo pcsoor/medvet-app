@@ -22,7 +22,7 @@ export function StaggeredChildren({ children, className, animationId }: Staggere
     if (animatedLists.has(animationId)) {
       items.forEach((item) => {
         item.style.opacity = "1"
-        item.style.transform = "translateY(0)"
+        item.style.transform = "none"
         item.style.transition = "none"
       })
       return
