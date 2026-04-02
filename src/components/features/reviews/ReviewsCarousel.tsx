@@ -23,6 +23,7 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
   const isScrolling = useRef(false)
   const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const userInteractedRef = useRef(false)
+  const isHoveredRef = useRef(false)
 
   const jumpToIndex = useCallback((index: number) => {
     const track = trackRef.current
@@ -159,7 +160,7 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
     if (count <= 1) return
 
     const tick = () => {
-      if (userInteractedRef.current) return
+      if (userInteractedRef.current || isHoveredRef.current) return
       const next = activeIndexRef.current + 1
       scrollToIndex(next)
     }
@@ -180,7 +181,15 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
   const realIndex = ((activeIndex % count) + count) % count
 
   return (
-    <div className="reviews-carousel">
+    <div
+      className="reviews-carousel"
+      onMouseEnter={() => {
+        isHoveredRef.current = true
+      }}
+      onMouseLeave={() => {
+        isHoveredRef.current = false
+      }}
+    >
       <div className="reviews-carousel__track" ref={trackRef}>
         {slides.map((review, index) => (
           <div
