@@ -3,30 +3,9 @@
 
 // Section
 .reviews {
-  background: radial-gradient(circle at 0% 0%, #143d55 0%, #0c2a3d 50%);
+  background-color: $primary-blue;
   overflow: hidden;
   margin-top: $spacing-16;
-}
-
-// Header
-.reviews__header {
-  margin-bottom: $spacing-12;
-}
-
-.reviews__heading {
-  @include text-h1;
-  color: white;
-  max-width: 700px;
-
-  @media (min-width: $breakpoint-md) {
-    @include text-display;
-  }
-}
-
-.reviews__heading-highlight {
-  color: $primary-gold;
-  font-style: italic;
-  font-weight: $font-weight-light;
 }
 
 // Carousel

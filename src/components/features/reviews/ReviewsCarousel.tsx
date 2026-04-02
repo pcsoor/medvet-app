@@ -13,6 +13,7 @@ interface ReviewsCarouselProps {
 export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
   const initialIndex = Math.min(1, reviews.length - 1)
   const [activeIndex, setActiveIndex] = useState(initialIndex)
+  const activeIndexRef = useRef(initialIndex)
   const trackRef = useRef<HTMLDivElement>(null)
   const isScrolling = useRef(false)
   const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null)
@@ -33,6 +34,7 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
       track.scrollLeft + cardRect.left - trackRect.left - (trackRect.width - cardRect.width) / 2
 
     track.scrollTo({ left: scrollLeft, behavior: "smooth" })
+    activeIndexRef.current = index
     setActiveIndex(index)
 
     setTimeout(() => {
@@ -82,6 +84,7 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
           }
         })
 
+        activeIndexRef.current = closestIndex
         setActiveIndex(closestIndex)
       })
     }
@@ -99,11 +102,9 @@ export function ReviewsCarousel({ reviews }: ReviewsCarouselProps) {
 
     const tick = () => {
       if (userInteractedRef.current) return
-      setActiveIndex((prev) => {
-        const next = prev >= reviews.length - 1 ? 0 : prev + 1
-        scrollToIndex(next)
-        return next
-      })
+      const prev = activeIndexRef.current
+      const next = prev >= reviews.length - 1 ? 0 : prev + 1
+      scrollToIndex(next)
     }
 
     autoPlayRef.current = setInterval(tick, 5000)
