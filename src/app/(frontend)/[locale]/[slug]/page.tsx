@@ -1,7 +1,7 @@
 import { Metadata } from "next"
 import { draftMode } from "next/headers"
 import { notFound } from "next/navigation"
-import { getPayload } from "payload"
+import { getPayload, TypedLocale } from "payload"
 import { cache } from "react"
 
 import { PageHeader } from "@/components/layout/PageHeader"
@@ -13,22 +13,21 @@ import configPromise from "@payload-config"
 type Args = {
   params: Promise<{
     slug?: string
+    locale: TypedLocale
   }>
   searchParams: Promise<{
     week?: string
   }>
 }
 
-export default async function Page({
-  params: paramsPromise,
-  searchParams: searchParamsPromise,
-}: Args) {
-  const { slug = "home" } = await paramsPromise
+export default async function Page({ params, searchParams: searchParamsPromise }: Args) {
+  const { slug = "home", locale } = await params
   const searchParams = await searchParamsPromise
   const decodedSlug = decodeURIComponent(slug)
 
   const page = await queryPageBySlug({
     slug: decodedSlug,
+    locale,
   })
 
   if (!page) {
@@ -52,17 +51,18 @@ export default async function Page({
   )
 }
 
-export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
-  const { slug = "home" } = await paramsPromise
+export async function generateMetadata({ params }: Args): Promise<Metadata> {
+  const { slug = "home", locale } = await params
   const decodedSlug = decodeURIComponent(slug)
   const page = await queryPageBySlug({
     slug: decodedSlug,
+    locale,
   })
 
   return generateMeta({ doc: page })
 }
 
-const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
+const queryPageBySlug = cache(async ({ slug, locale }: { slug: string; locale: TypedLocale }) => {
   const { isEnabled: draft } = await draftMode()
 
   const payload = await getPayload({ config: configPromise })
@@ -72,6 +72,7 @@ const queryPageBySlug = cache(async ({ slug }: { slug: string }) => {
     draft,
     depth: 2,
     limit: 1,
+    locale,
     pagination: false,
     overrideAccess: draft,
     where: {

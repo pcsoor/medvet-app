@@ -3,6 +3,7 @@ import Link from "next/link"
 import { getPayload } from "payload"
 import React from "react"
 
+import { LocaleSwitcher } from "@/components/features/locale-switcher/LocaleSwitcher"
 import { Media } from "@/components/media"
 import configPromise from "@payload-config"
 
@@ -40,17 +41,21 @@ export async function TopBar() {
           )}
         </div>
 
-        <div className="topbar__social">
-          {topBarData.socialLink?.url && (
-            <Link href={topBarData.socialLink.url} target="_blank">
-              {topBarData.socialLink.icon && typeof topBarData.socialLink.icon === "object" && (
-                <div className="w-4 h-4 relative">
-                  <Media resource={topBarData.socialLink.icon} fill />
-                </div>
-              )}
-              <span>{topBarData.socialLink.text}</span>
-            </Link>
-          )}
+        <div className="topbar__right">
+          <div className="topbar__social">
+            {topBarData.socialLink?.url && (
+              <Link href={topBarData.socialLink.url} target="_blank">
+                {topBarData.socialLink.icon && typeof topBarData.socialLink.icon === "object" && (
+                  <div className="w-4 h-4 relative">
+                    <Media resource={topBarData.socialLink.icon} fill />
+                  </div>
+                )}
+                <span>{topBarData.socialLink.text}</span>
+              </Link>
+            )}
+          </div>
+
+          <LocaleSwitcher />
         </div>
       </div>
     </section>

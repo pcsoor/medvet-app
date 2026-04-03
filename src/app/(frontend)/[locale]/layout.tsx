@@ -1,4 +1,8 @@
 import { Poppins, Inter, DM_Sans, IBM_Plex_Mono } from "next/font/google"
+import { notFound } from "next/navigation"
+import { NextIntlClientProvider } from "next-intl"
+import { getMessages, setRequestLocale } from "next-intl/server"
+import { TypedLocale } from "payload"
 import { getPayload } from "payload"
 import React from "react"
 
@@ -7,6 +11,8 @@ import "@/styles/main.scss"
 import { Footer } from "@/components/layout/Footer"
 import { Header } from "@/components/layout/Header"
 import { TopBar } from "@/components/layout/TopBar"
+import localization from "@/i18n/localization"
+import { Locale, routing } from "@/i18n/routing"
 import configPromise from "@payload-config"
 
 const poppins = Poppins({
@@ -47,20 +53,41 @@ export async function generateMetadata() {
   }
 }
 
-export default async function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props
+export default async function RootLayout(props: {
+  children: React.ReactNode
+  params: Promise<{ locale: string }>
+}) {
+  const { children, params } = props
+  const { locale } = await params
+  const validLocale = locale as Locale
+  const currentLocale = localization.locales.find((location) => location.code === validLocale)
+  const direction = currentLocale?.rtl ? "rtl" : "ltr"
+
+  if (!routing.locales.includes(validLocale)) {
+    notFound()
+  }
+
+  setRequestLocale(validLocale)
+  const messages = await getMessages()
 
   return (
     <html
-      lang="en"
+      lang={validLocale}
       className={`${poppins.variable} ${inter.variable} ${dmSans.variable} ${ibmPlexMono.variable}`}
+      dir={direction}
     >
       <body>
-        <TopBar />
-        <Header />
-        <main>{children}</main>
-        <Footer />
+        <NextIntlClientProvider messages={messages}>
+          <TopBar />
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </NextIntlClientProvider>
       </body>
     </html>
   )
+}
+
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }))
 }

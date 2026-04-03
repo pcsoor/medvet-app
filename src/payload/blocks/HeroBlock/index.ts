@@ -31,6 +31,7 @@ export const Hero: Field = {
       name: "heading",
       label: "Címsor",
       type: "text",
+      localized: true,
       admin: {
         condition: (_, siblingData) => siblingData?.type !== "none",
       },
@@ -48,6 +49,7 @@ export const Hero: Field = {
       name: "subheading",
       label: "Alcím",
       type: "text",
+      localized: true,
       admin: {
         condition: (_, siblingData) => siblingData?.type !== "none",
       },
@@ -95,6 +97,7 @@ export const Hero: Field = {
           type: "text",
           label: "Gomb felirata",
           defaultValue: "Vissza",
+          localized: true,
           admin: {
             condition: (_, siblingData) => siblingData?.enabled,
           },
