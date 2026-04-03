@@ -18,6 +18,7 @@ export function LocaleSwitcher() {
 
   function switchLocale(newLocale: string) {
     router.replace(pathname, { locale: newLocale })
+    router.refresh()
     setOpen(false)
   }
 
