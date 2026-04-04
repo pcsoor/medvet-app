@@ -52,6 +52,9 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
+  i18n: {
+    fallbackLanguage: "hu",
+  },
   localization: localization as LocalizationConfig,
   db: mongooseAdapter({
     url: process.env.DATABASE_URI || "",

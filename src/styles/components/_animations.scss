@@ -1,3 +1,9 @@
+@mixin float-in {
+  opacity: 0;
+  animation: fade-up 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+  animation-delay: calc(var(--fade-index, 0) * 0.15s);
+}
+
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -20,12 +26,6 @@
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.fade-in {
-  opacity: 0;
-  animation: fade-up 0.5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
-  animation-delay: calc(var(--fade-index, 0) * 0.15s);
 }
 
 .scroll-reveal {

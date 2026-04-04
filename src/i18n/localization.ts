@@ -18,6 +18,7 @@ const localization = {
     },
   ],
   defaultLocale: "hu",
+  fallbackLocale: "hu",
   fallback: true,
 }
 

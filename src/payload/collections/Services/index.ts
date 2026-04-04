@@ -31,8 +31,9 @@ export const Services: CollectionConfig = {
               type: "text",
               label: "Szolgáltatás neve",
               required: true,
+              localized: true,
             },
-            slugField(),
+            slugField({ localized: true }),
             {
               type: "row",
               fields: [
@@ -79,6 +80,7 @@ export const Services: CollectionConfig = {
               type: "textarea",
               label: "Rövid leírás",
               required: true,
+              localized: true,
               admin: {
                 description: "Rövid bemutató szöveg, ami a szolgáltatás kártyákon jelenik meg",
               },
@@ -110,6 +112,7 @@ export const Services: CollectionConfig = {
                   type: "text",
                   label: "Szekció címe",
                   defaultValue: "Áttekintés",
+                  localized: true,
                   required: true,
                   admin: {
                     description: "A szekció fejléce (pl. 'Áttekintés', 'A szolgáltatásról')",
@@ -119,6 +122,7 @@ export const Services: CollectionConfig = {
                   name: "longDescription",
                   type: "richText",
                   label: "Részletes leírás",
+                  localized: true,
                 },
               ],
             },
@@ -136,6 +140,7 @@ export const Services: CollectionConfig = {
                   type: "text",
                   label: "Szekció címe",
                   defaultValue: "Mire számíthat?",
+                  localized: true,
                   required: true,
                 },
                 {
@@ -154,6 +159,7 @@ export const Services: CollectionConfig = {
                       name: "stepDescription",
                       type: "textarea",
                       label: "Lépés leírása",
+                      localized: true,
                       admin: {
                         rows: 3,
                       },
@@ -177,6 +183,7 @@ export const Services: CollectionConfig = {
                   label: "Szekció címe",
                   defaultValue: "Gyakran ismételt kérdések",
                   required: true,
+                  localized: true,
                 },
                 {
                   name: "questions",
@@ -198,6 +205,7 @@ export const Services: CollectionConfig = {
                       type: "text",
                       label: "Kérdés",
                       required: true,
+                      localized: true,
                     },
                     {
                       name: "answer",
@@ -205,6 +213,7 @@ export const Services: CollectionConfig = {
                       label: "Válasz",
                       required: true,
                       editor: lexicalEditor(),
+                      localized: true,
                     },
                   ],
                 },
