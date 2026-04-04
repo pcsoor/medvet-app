@@ -2,7 +2,6 @@ import { Poppins, Inter, DM_Sans, IBM_Plex_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
-import { TypedLocale } from "payload"
 import { getPayload } from "payload"
 import React from "react"
 

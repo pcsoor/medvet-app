@@ -17,8 +17,7 @@ export function LocaleSwitcher() {
   const currentLocale = localization.locales.find((l) => l.code === locale)
 
   function switchLocale(newLocale: string) {
-    router.replace(pathname, { locale: newLocale })
-    router.refresh()
+    router.replace(pathname, { locale: newLocale, scroll: false })
     setOpen(false)
   }
 

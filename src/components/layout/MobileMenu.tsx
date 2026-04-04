@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "framer-motion"
 import { usePathname } from "next/navigation"
 import { useState, useCallback, useEffect } from "react"
 
+import { LocaleSwitcher } from "@/components/features/locale-switcher/LocaleSwitcher"
 import { NavLink, type NavItem } from "@/components/layout/NavLink"
 import { Button } from "@/components/ui/Button"
 
@@ -111,7 +112,12 @@ export const MobileMenu = ({
               animate="visible"
               exit="exit"
             >
-              <motion.ul variants={navListVariants} initial="hidden" animate="visible">
+              <motion.ul
+                variants={navListVariants}
+                initial="hidden"
+                animate="visible"
+                className="header__mobile-menu__list"
+              >
                 {navItems.map((item) => (
                   <motion.li key={item.id} variants={navItemVariants}>
                     <NavLink item={item} onClick={closeMenu}>
@@ -119,6 +125,12 @@ export const MobileMenu = ({
                     </NavLink>
                   </motion.li>
                 ))}
+
+                <hr className="block md:hidden" />
+
+                <motion.li variants={navListVariants} className="block md:hidden">
+                  <LocaleSwitcher />
+                </motion.li>
 
                 {cta && (
                   <motion.li className="mobile-cta" variants={navItemVariants}>
