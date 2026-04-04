@@ -1,4 +1,5 @@
-import { DataFromCollectionSlug, getPayload } from "payload"
+import { getLocale } from "next-intl/server"
+import { DataFromCollectionSlug, getPayload, TypedLocale } from "payload"
 
 import { BlogCard } from "@/components/features/blog/BlogCard"
 import { DoctorCard } from "@/components/features/doctors/DoctorCard"
@@ -12,12 +13,14 @@ import type { Page, SiteLabel } from "@/payload-types"
 type ListBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockType: "list" }>
 
 export const ListBlock = async ({ heading, subheading, collectionToDisplay }: ListBlockProps) => {
+  const locale = (await getLocale()) as TypedLocale
   const payload = await getPayload({ config: configPromise })
 
   const siteLabels = (await payload.findGlobal({ slug: "site-labels" })) as SiteLabel
 
   const { docs } = await payload.find({
     collection: collectionToDisplay as "services" | "doctors" | "posts",
+    locale,
     sort:
       collectionToDisplay === "services"
         ? "sortOrder"

@@ -1,7 +1,8 @@
 import { ArrowRight } from "lucide-react"
 import Image from "next/image"
-import Link from "next/link"
 import React from "react"
+
+import { Link } from "@/i18n/routing"
 
 import { Service } from "@/payload-types"
 import { isMediaObject } from "@/utilities/media"

@@ -1,7 +1,8 @@
 import { Calendar } from "lucide-react"
 import Image from "next/image"
-import Link from "next/link"
 import { getPayload } from "payload"
+
+import { Link } from "@/i18n/routing"
 import React from "react"
 
 import { MobileMenu } from "@/components/layout/MobileMenu"

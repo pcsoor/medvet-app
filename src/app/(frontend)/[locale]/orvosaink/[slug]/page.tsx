@@ -1,7 +1,7 @@
 import { RichText } from "@payloadcms/richtext-lexical/react"
 import { Clock } from "lucide-react"
 import { notFound } from "next/navigation"
-import { getPayload } from "payload"
+import { getPayload, TypedLocale } from "payload"
 
 import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
 import { ImageMedia } from "@/components/media/ImageMedia"
@@ -78,17 +78,18 @@ async function getDoctorWeeklyAvailability(
 }
 
 type DoctorsPageProps = {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string; locale: TypedLocale }>
 }
 
 export default async function DoctorPage({ params }: DoctorsPageProps) {
-  const { slug } = await params
+  const { slug, locale } = await params
   const payload = await getPayload({ config: configPromise })
 
   const [result, siteLabels] = await Promise.all([
     payload.find({
       collection: "doctors",
       depth: 2,
+      locale,
       where: { slug: { equals: slug } },
     }),
     payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,

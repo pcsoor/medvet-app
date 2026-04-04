@@ -1,22 +1,23 @@
 import { RichText } from "@payloadcms/richtext-lexical/react"
 import { notFound } from "next/navigation"
-import { getPayload } from "payload"
+import { getPayload, TypedLocale } from "payload"
 
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { richTextConverters } from "@/utilities/richTextConverters"
 import configPromise from "@payload-config"
 
 type BlogPageProps = {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string; locale: TypedLocale }>
 }
 
 export default async function BlogPage({ params }: BlogPageProps) {
-  const { slug } = await params
+  const { slug, locale } = await params
   const payload = await getPayload({ config: configPromise })
 
   const result = await payload.find({
     collection: "posts",
     depth: 2,
+    locale,
     where: {
       slug: {
         equals: slug,

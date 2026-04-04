@@ -1,6 +1,6 @@
 import { RichText } from "@payloadcms/richtext-lexical/react"
 import { notFound } from "next/navigation"
-import { getPayload } from "payload"
+import { getPayload, TypedLocale } from "payload"
 
 import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
 import { FaqSection } from "@/components/features/faq/FaqSection"
@@ -9,16 +9,17 @@ import { richTextConverters } from "@/utilities/richTextConverters"
 import configPromise from "@payload-config"
 
 type ServicePageProps = {
-  params: Promise<{ slug: string }>
+  params: Promise<{ slug: string; locale: TypedLocale }>
 }
 
 export default async function ServicePage({ params }: ServicePageProps) {
-  const { slug } = await params
+  const { slug, locale } = await params
   const payload = await getPayload({ config: configPromise })
 
   const result = await payload.find({
     collection: "services",
     depth: 2,
+    locale,
     where: {
       slug: {
         equals: slug,

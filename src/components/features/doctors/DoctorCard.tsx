@@ -1,6 +1,7 @@
 import { MoveRight } from "lucide-react"
-import Link from "next/link"
 import React from "react"
+
+import { Link } from "@/i18n/routing"
 
 import { ImageMedia } from "@/components/media/ImageMedia"
 import { Doctor } from "@/payload-types"

@@ -1,8 +1,9 @@
 "use client"
 
 import { animate } from "framer-motion"
-import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
+
+import { Link } from "@/i18n/routing"
 import { useCallback, useEffect, useRef } from "react"
 
 export type NavItem = {
