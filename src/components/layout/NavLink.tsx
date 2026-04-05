@@ -2,9 +2,9 @@
 
 import { animate } from "framer-motion"
 import { useRouter, usePathname } from "next/navigation"
+import { useCallback, useEffect, useRef } from "react"
 
 import { Link } from "@/i18n/routing"
-import { useCallback, useEffect, useRef } from "react"
 
 export type NavItem = {
   id: string

@@ -6,6 +6,7 @@ export const navLinkFields: Field[] = [
     label: "Felirat",
     type: "text",
     required: true,
+    localized: true,
   },
   {
     name: "linkType",

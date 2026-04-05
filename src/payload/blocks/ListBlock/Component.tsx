@@ -16,7 +16,7 @@ export const ListBlock = async ({ heading, subheading, collectionToDisplay }: Li
   const locale = (await getLocale()) as TypedLocale
   const payload = await getPayload({ config: configPromise })
 
-  const siteLabels = (await payload.findGlobal({ slug: "site-labels" })) as SiteLabel
+  const siteLabels = (await payload.findGlobal({ slug: "site-labels", locale })) as SiteLabel
 
   const { docs } = await payload.find({
     collection: collectionToDisplay as "services" | "doctors" | "posts",

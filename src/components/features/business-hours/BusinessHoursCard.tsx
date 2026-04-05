@@ -1,6 +1,7 @@
 import { MapPin, Phone } from "lucide-react"
 import Link from "next/link"
-import { getPayload } from "payload"
+import { getLocale } from "next-intl/server"
+import { getPayload, TypedLocale } from "payload"
 
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import configPromise from "@payload-config"
@@ -44,12 +45,13 @@ function HoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; closedLabel
 }
 
 export async function BusinessHoursCard() {
+  const locale = (await getLocale()) as TypedLocale
   const payload = await getPayload({ config: configPromise })
 
   const [businessHoursData, contactData, siteLabels] = await Promise.all([
-    payload.findGlobal({ slug: "business-hours", depth: 1 }) as Promise<BusinessHour>,
-    payload.findGlobal({ slug: "contact", depth: 1 }) as Promise<Contact>,
-    payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
+    payload.findGlobal({ slug: "business-hours", depth: 1, locale }) as Promise<BusinessHour>,
+    payload.findGlobal({ slug: "contact", depth: 1, locale }) as Promise<Contact>,
+    payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
   ])
 
   const mergedHours = mergeBusinessHours(businessHoursData)

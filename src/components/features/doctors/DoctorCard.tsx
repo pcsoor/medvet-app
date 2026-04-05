@@ -1,9 +1,8 @@
 import { MoveRight } from "lucide-react"
 import React from "react"
 
-import { Link } from "@/i18n/routing"
-
 import { ImageMedia } from "@/components/media/ImageMedia"
+import { Link } from "@/i18n/routing"
 import { Doctor } from "@/payload-types"
 
 export const DoctorCard = ({ doc, readMoreLabel }: { doc: Doctor; readMoreLabel?: string }) => {

@@ -1,4 +1,5 @@
-import { getPayload } from "payload"
+import { getLocale } from "next-intl/server"
+import { getPayload, TypedLocale } from "payload"
 
 import { Media } from "@/components/media"
 import configPromise from "@payload-config"
@@ -42,10 +43,12 @@ function formatPrice(raw: string): string {
 }
 
 export const PriceListBlock = async () => {
+  const locale = (await getLocale()) as TypedLocale
   const payload = await getPayload({ config: configPromise })
 
   const priceList = await payload.findGlobal({
     slug: "price-list",
+    locale,
   })
 
   const groups = priceList.groups

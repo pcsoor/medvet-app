@@ -92,7 +92,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
       locale,
       where: { slug: { equals: slug } },
     }),
-    payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
+    payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
   ])
 
   const doctor = result.docs[0]

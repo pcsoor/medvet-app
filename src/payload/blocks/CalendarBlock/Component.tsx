@@ -1,7 +1,8 @@
 import { Clock } from "lucide-react"
-import Link from "next/link"
-import { getPayload } from "payload"
+import { getLocale } from "next-intl/server"
+import { getPayload, TypedLocale } from "payload"
 
+import { Link } from "@/i18n/routing"
 import {
   formatLocalDate,
   getCalendarEventsForWeek,
@@ -45,11 +46,12 @@ function parseDayNames(raw: string | null | undefined): string[] {
 }
 
 export async function CalendarBlock({ weekOffset = 0, scrollToDate }: CalendarBlockProps) {
+  const locale = (await getLocale()) as TypedLocale
   const payload = await getPayload({ config: configPromise })
 
   const [businessHours, siteLabels] = await Promise.all([
-    payload.findGlobal({ slug: "business-hours" }),
-    payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
+    payload.findGlobal({ slug: "business-hours", locale }),
+    payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
   ])
 
   const DAY_NAMES = parseDayNames(siteLabels.calendarDayNames)
@@ -69,6 +71,7 @@ export async function CalendarBlock({ weekOffset = 0, scrollToDate }: CalendarBl
   const { docs: doctorProfiles } = await payload.find({
     collection: "doctors",
     limit: 50,
+    locale,
     sort: "sortOrder",
   })
 

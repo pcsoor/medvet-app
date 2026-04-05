@@ -3,7 +3,6 @@ import Image from "next/image"
 import React from "react"
 
 import { Link } from "@/i18n/routing"
-
 import { Post } from "@/payload-types"
 import { isMediaObject } from "@/utilities/media"
 

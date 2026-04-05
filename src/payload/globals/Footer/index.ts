@@ -15,6 +15,7 @@ export const Footer: GlobalConfig = {
     {
       name: "description",
       type: "textarea",
+      localized: true,
       label: "Leírás",
       admin: {
         description: "A cég neve alatt megjelenő rövid leírás",
@@ -26,6 +27,7 @@ export const Footer: GlobalConfig = {
         {
           name: "contactColumnTitle",
           type: "text",
+          localized: true,
           label: "Elérhetőségek oszlop cím",
           defaultValue: "Elérhetőségek",
           admin: { width: "33%" },
@@ -33,6 +35,7 @@ export const Footer: GlobalConfig = {
         {
           name: "hoursColumnTitle",
           type: "text",
+          localized: true,
           label: "Nyitvatartás oszlop cím",
           defaultValue: "Nyitvatartás",
           admin: { width: "33%" },
@@ -40,6 +43,7 @@ export const Footer: GlobalConfig = {
         {
           name: "linksColumnTitle",
           type: "text",
+          localized: true,
           label: "Linkek oszlop cím",
           defaultValue: "Linkek",
           admin: { width: "33%" },
@@ -49,6 +53,7 @@ export const Footer: GlobalConfig = {
     {
       name: "copyrightText",
       type: "text",
+      localized: true,
       label: "Copyright szöveg",
     },
     {
@@ -57,6 +62,7 @@ export const Footer: GlobalConfig = {
         {
           name: "developedByText",
           type: "text",
+          localized: true,
           label: "A weboldal készítette szöveg",
         },
         {

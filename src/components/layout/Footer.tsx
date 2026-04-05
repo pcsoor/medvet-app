@@ -1,6 +1,7 @@
 import { Mail, MapPin, Phone } from "lucide-react"
 import Link from "next/link"
-import { getPayload } from "payload"
+import { getLocale } from "next-intl/server"
+import { getPayload, TypedLocale } from "payload"
 
 import { type NavItem, NavLink } from "@/components/layout/NavLink"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
@@ -46,13 +47,14 @@ function MergedHoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; close
 }
 
 export async function Footer() {
+  const locale = (await getLocale()) as TypedLocale
   const payload = await getPayload({ config: configPromise })
 
   const [footerData, contactData, businessHoursData, siteLabels] = await Promise.all([
-    payload.findGlobal({ slug: "footer", depth: 1 }) as Promise<FooterType>,
-    payload.findGlobal({ slug: "contact", depth: 1 }) as Promise<Contact>,
-    payload.findGlobal({ slug: "business-hours", depth: 1 }) as Promise<BusinessHour>,
-    payload.findGlobal({ slug: "site-labels" }) as Promise<SiteLabel>,
+    payload.findGlobal({ slug: "footer", depth: 1, locale }) as Promise<FooterType>,
+    payload.findGlobal({ slug: "contact", depth: 1, locale }) as Promise<Contact>,
+    payload.findGlobal({ slug: "business-hours", depth: 1, locale }) as Promise<BusinessHour>,
+    payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
   ])
 
   const {
