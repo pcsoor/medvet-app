@@ -7,6 +7,7 @@ import { LogoLink } from "@/components/layout/LogoLink"
 import { MobileMenu } from "@/components/layout/MobileMenu"
 import { NavLink, type NavItem } from "@/components/layout/NavLink"
 import { Button } from "@/components/ui/Button"
+import { getLocalizedUrl } from "@/lib/getLocalizedUrl"
 import { type SiteLabel } from "@/payload-types"
 import { getHref } from "@/utilities/formatLink"
 import { isMediaObject } from "@/utilities/media"
@@ -32,8 +33,11 @@ export async function Header() {
 
   const navItems: NavItem[] = (links || [])
     .map((item, index) => {
-      const href = item.linkType === "custom" ? item.url : getHref(item.destination)
-      if (!href) return null
+      const rawHref = item.linkType === "custom" ? item.url : getHref(item.destination)
+      if (!rawHref) return null
+
+      const href = getLocalizedUrl(rawHref, locale)
+
       return {
         id: item.id || `nav-${index}`,
         label: item.label,
@@ -43,7 +47,9 @@ export async function Header() {
     })
     .filter((item): item is NavItem => item !== null)
 
-  const ctaHref = cta?.linkType === "custom" ? cta?.url : getHref(cta?.destination)
+  const rawCtaHref = cta?.linkType === "custom" ? cta?.url : getHref(cta?.destination)
+  const ctaHref = rawCtaHref ? getLocalizedUrl(rawCtaHref, locale) : null
+
   const ctaItem: NavItem | null =
     ctaHref && cta?.label
       ? {
