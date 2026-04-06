@@ -61,7 +61,11 @@ const eslintConfig = [
   },
   {
     ignores: [
-      ".next/",
+      ".next/**",
+      "out/**",
+      "build/**",
+      "next-env.d.ts",
+      "node_modules/**",
       "src/app/(payload)/api/**/*.ts",
       "src/app/(payload)/layout.tsx",
       "src/app/(payload)/admin/importMap.js",
