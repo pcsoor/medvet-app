@@ -11,14 +11,7 @@ export const ReviewsBlock: Block = {
       name: "heading",
       type: "text",
       label: "Címsor",
-    },
-    {
-      name: "highlightedWord",
-      type: "text",
-      label: "Kiemelt szó",
-      admin: {
-        description: "A címsor egy szava, ami ki lesz emelve (pl. arany színnel)",
-      },
+      localized: true,
     },
   ],
 }

@@ -11,11 +11,13 @@ export const List: Block = {
       name: "heading",
       label: "Címsor",
       type: "text",
+      localized: true,
     },
     {
       name: "subheading",
       label: "Alcím",
       type: "textarea",
+      localized: true,
     },
     {
       name: "collectionToDisplay",

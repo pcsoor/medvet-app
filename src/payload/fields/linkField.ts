@@ -108,6 +108,7 @@ export const linkField: LinkType = ({ appearances, disableLabel = false, overrid
           },
           label: "Label",
           required: true,
+          localized: true,
         },
       ],
     })
