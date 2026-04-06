@@ -62,7 +62,6 @@ export const MobileMenu = ({
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
 
-  // Close the menu on any route change (e.g. logo click, back/forward)
   useEffect(() => {
     setIsOpen(false)
   }, [pathname])
@@ -126,9 +125,15 @@ export const MobileMenu = ({
                   </motion.li>
                 ))}
 
-                <hr className="block md:hidden" />
+                <motion.li
+                  variants={navItemVariants}
+                  className="block md:hidden w-full"
+                  aria-hidden="true"
+                >
+                  <hr />
+                </motion.li>
 
-                <motion.li variants={navListVariants} className="block md:hidden">
+                <motion.li variants={navItemVariants} className="block md:hidden">
                   <LocaleSwitcher />
                 </motion.li>
 

@@ -2,7 +2,6 @@
 @use "./typography" as *;
 
 html {
-  scroll-behavior: smooth;
   --container-padding: #{$container-padding};
   --header-height: 56px;
 

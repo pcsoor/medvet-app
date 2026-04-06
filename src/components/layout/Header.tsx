@@ -1,13 +1,12 @@
 import { Calendar } from "lucide-react"
-import Image from "next/image"
 import { getLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
 import React from "react"
 
+import { LogoLink } from "@/components/layout/LogoLink"
 import { MobileMenu } from "@/components/layout/MobileMenu"
 import { NavLink, type NavItem } from "@/components/layout/NavLink"
 import { Button } from "@/components/ui/Button"
-import { Link } from "@/i18n/routing"
 import { type SiteLabel } from "@/payload-types"
 import { getHref } from "@/utilities/formatLink"
 import { isMediaObject } from "@/utilities/media"
@@ -60,11 +59,7 @@ export async function Header() {
       <header className="header">
         <div className="header__container">
           <div className="header__logo">
-            {logoData && (
-              <Link href="/">
-                <Image src={logoData.url} alt={logoData.alt} width={180} height={60} priority />
-              </Link>
-            )}
+            {logoData && <LogoLink url={logoData.url} alt={logoData.alt} />}
           </div>
 
           <div className="header__nav">

@@ -431,10 +431,6 @@
 }
 
 @media (max-width: $breakpoint-md) {
-  .calendar-section {
-    padding: 0 var(--container-padding) !important;
-  }
-
   .calendar-week-indicator {
     font-size: 13px;
     padding: 6px $spacing-3;
