@@ -1,5 +1,4 @@
 import { Calendar } from "lucide-react"
-import Link from "next/link"
 import { FunctionComponent } from "react"
 
 import { NavLink } from "@/components/layout/NavLink"
@@ -7,6 +6,7 @@ import { Media } from "@/components/media"
 import { FadeIn } from "@/components/ui/animations/FadeIn"
 import { BackButton } from "@/components/ui/BackButton"
 import { Button } from "@/components/ui/Button"
+import { Link } from "@/i18n/routing"
 import { Page } from "@/payload-types"
 import { getHref } from "@/utilities/formatLink"
 

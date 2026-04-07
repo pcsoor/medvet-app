@@ -1,9 +1,10 @@
 "use client"
 
 import Image from "next/image"
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import React from "react"
+
+import { Link } from "@/i18n/routing"
 
 interface LogoLinkProps {
   url: string

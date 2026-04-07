@@ -1,12 +1,12 @@
 import configPromise from "@payload-config"
 import { Mail, MapPin, Phone } from "lucide-react"
-import Link from "next/link"
 import { getLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
 
 import type { BusinessHour, Contact, Footer as FooterType, SiteLabel } from "@/payload-types"
 
 import { type NavItem, NavLink } from "@/components/layout/NavLink"
+import { Link } from "@/i18n/routing"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import { getHref } from "@/utilities/formatLink"
 

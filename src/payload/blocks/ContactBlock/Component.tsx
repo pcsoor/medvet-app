@@ -1,6 +1,5 @@
 import configPromise from "@payload-config"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
-import Link from "next/link"
 import { getLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
 
@@ -8,6 +7,7 @@ import { ContactForm } from "./ContactForm"
 
 import type { BusinessHour, Contact, SiteLabel } from "@/payload-types"
 
+import { Link } from "@/i18n/routing"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 
 interface ContactSectionProps {
