@@ -1,10 +1,9 @@
 "use client"
 
 import Image from "next/image"
-import { usePathname } from "next/navigation"
 import React from "react"
 
-import { Link } from "@/i18n/routing"
+import { Link, usePathname } from "@/i18n/routing"
 
 interface LogoLinkProps {
   url: string
@@ -13,11 +12,9 @@ interface LogoLinkProps {
 
 export function LogoLink({ url, alt }: LogoLinkProps) {
   const pathname = usePathname()
-  const isEnglish = pathname.startsWith("/en")
-  const homeHref = isEnglish ? "/en" : "/"
 
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (pathname === homeHref) {
+    if (pathname === "/") {
       e.preventDefault()
       window.scrollTo({
         top: 0,
@@ -27,7 +24,7 @@ export function LogoLink({ url, alt }: LogoLinkProps) {
   }
 
   return (
-    <Link href={homeHref} onClick={handleLogoClick}>
+    <Link href="/" onClick={handleLogoClick}>
       <Image src={url} alt={alt} width={180} height={60} priority />
     </Link>
   )
