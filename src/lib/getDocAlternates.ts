@@ -5,21 +5,6 @@ import type { AlternateHref } from "@/contexts/AlternateLocales"
 
 import localization from "@/i18n/localization"
 
-/**
- * For a localized document, fetch the slug in every other locale and build
- * a map of locale -> next-intl Href descriptor. The pathname is the
- * *canonical* internal template (as declared in `routing.pathnames`) — the
- * next-intl router will translate that template to the localized URL segment
- * at navigation time.
- *
- * @example
- *   await getDocAlternates({
- *     collection: "services",
- *     id: service.id,
- *     currentLocale: locale,
- *     pathname: "/szolgaltatasok/[slug]",
- *   })
- */
 export async function getDocAlternates({
   collection,
   id,

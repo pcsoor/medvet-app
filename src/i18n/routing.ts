@@ -14,9 +14,6 @@ export const routing = defineRouting({
     maxAge: 31536000,
     sameSite: "lax",
   },
-  // Declared pathnames are the canonical internal route templates (the folder
-  // names under app/(frontend)/[locale]). Objects define the URL segment that
-  // is actually shown to the user per-locale.
   pathnames: {
     "/": "/",
     "/[slug]": "/[slug]",
@@ -39,9 +36,6 @@ export const { Link, redirect, usePathname, useRouter } = createNavigation(routi
 
 export type Locale = (typeof routing.locales)[number]
 
-/**
- * The `href` prop type accepted by next-intl's typed Link. Useful for
- * asserting that a runtime-computed value (e.g. from the CMS) should be
- * treated as a valid href without falling back to `any`.
- */
 export type Href = ComponentProps<typeof Link>["href"]
+
+export type RouterHref = Parameters<ReturnType<typeof useRouter>["replace"]>[0]

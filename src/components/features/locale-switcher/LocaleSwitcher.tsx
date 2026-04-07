@@ -6,7 +6,7 @@ import { useState, useRef, useEffect } from "react"
 
 import { useAlternateLocales } from "@/contexts/AlternateLocales"
 import localization from "@/i18n/localization"
-import { usePathname, useRouter, type Href } from "@/i18n/routing"
+import { usePathname, useRouter, type RouterHref } from "@/i18n/routing"
 
 export function LocaleSwitcher() {
   const router = useRouter()
@@ -19,11 +19,7 @@ export function LocaleSwitcher() {
   const currentLocale = localization.locales.find((l) => l.code === locale)
 
   function switchLocale(newLocale: string) {
-    // When we have an alternate Href (localized slug), hand it to the router
-    // as `{pathname, params}` so next-intl can emit the correctly localized
-    // URL segment. Otherwise, fall back to the current canonical pathname —
-    // good enough for routes without localized slugs.
-    const target = (alternates[newLocale] ?? pathname) as unknown as Href
+    const target = (alternates[newLocale] ?? pathname) as unknown as RouterHref
     router.replace(target, { locale: newLocale, scroll: false })
     setOpen(false)
   }

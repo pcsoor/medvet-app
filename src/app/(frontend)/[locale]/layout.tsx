@@ -1,4 +1,5 @@
 import configPromise from "@payload-config"
+import { Metadata } from "next"
 import { Poppins, Inter, DM_Sans, IBM_Plex_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
@@ -42,7 +43,7 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 })
 
-export async function generateMetadata() {
+export async function generateMetadata(): Promise<Metadata> {
   const payload = await getPayload({ config: configPromise })
   const contact = await payload.findGlobal({ slug: "contact" })
 

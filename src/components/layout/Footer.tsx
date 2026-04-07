@@ -5,6 +5,7 @@ import { getPayload, TypedLocale } from "payload"
 
 import type { BusinessHour, Contact, Footer as FooterType, SiteLabel } from "@/payload-types"
 
+import { DeveloperLink } from "@/components/layout/DeveloperLink"
 import { type NavItem, NavLink } from "@/components/layout/NavLink"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import { getHref } from "@/utilities/formatLink"
@@ -158,15 +159,7 @@ export async function Footer() {
           </p>
           {isDeveloperExists && (
             <span>
-              {developedByText}{" "}
-              <a
-                href={developerReferenceUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer__link"
-              >
-                {developerText}
-              </a>
+              {developedByText} <DeveloperLink href={developerReferenceUrl} label={developerText} />
             </span>
           )}
         </div>

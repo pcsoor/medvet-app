@@ -3,7 +3,7 @@
 import { animate } from "framer-motion"
 import { useCallback, useEffect, useRef } from "react"
 
-import { useRouter, usePathname, Link, type Href } from "@/i18n/routing"
+import { useRouter, usePathname, Link, type Href, type RouterHref } from "@/i18n/routing"
 
 export type NavItem = {
   id: string
@@ -133,7 +133,7 @@ export function NavLink({ item, className, onClick, children }: NavLinkProps) {
       } else {
         cleanupRef.current?.()
         pendingScrollRef.current = parsed.id
-        router.push(parsed.pathname as unknown as Href, { scroll: false })
+        router.push(parsed.pathname as unknown as RouterHref, { scroll: false })
       }
     },
     [item.href, currentPathname, router, onClick],
@@ -148,9 +148,6 @@ export function NavLink({ item, className, onClick, children }: NavLinkProps) {
 
   return (
     <Link
-      // CMS-driven href — next-intl's strict pathnames typing doesn't
-      // accept free-form strings, but it still translates declared
-      // templates at runtime.
       href={item.href as unknown as Href}
       className={combinedClassName}
       target={item.newTab ? "_blank" : "_self"}

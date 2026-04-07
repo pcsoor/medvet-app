@@ -72,7 +72,6 @@ export const HighImpactHero: FunctionComponent<Page["hero"]> = ({
                 return (
                   <Link
                     key={i}
-                    // CMS-driven href — bypass strict pathnames typing.
                     href={href as unknown as Href}
                     target={link.newTab ? "_blank" : "_self"}
                     className={`cta-${link.appearance}`}
