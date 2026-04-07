@@ -6,7 +6,6 @@ import { getPayload, TypedLocale } from "payload"
 import type { BusinessHour, Contact, Footer as FooterType, SiteLabel } from "@/payload-types"
 
 import { type NavItem, NavLink } from "@/components/layout/NavLink"
-import { Link } from "@/i18n/routing"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import { getHref } from "@/utilities/formatLink"
 
@@ -102,19 +101,19 @@ export async function Footer() {
             <h5 className="footer__title">{contactColumnTitle ?? "Elérhetőségek"}</h5>
             <ul className="footer__contact-list">
               <li>
-                <Link href={`tel:${phoneNumber}`} className="footer__link">
+                <a href={`tel:${phoneNumber}`} className="footer__link">
                   <Phone className="footer__icon" />
                   <span>{phoneNumber}</span>
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href={`mailto:${email}`} className="footer__link">
+                <a href={`mailto:${email}`} className="footer__link">
                   <Mail className="footer__icon" />
                   <span>{email}</span>
-                </Link>
+                </a>
               </li>
               <li>
-                <Link
+                <a
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -122,7 +121,7 @@ export async function Footer() {
                 >
                   <MapPin className="footer__icon" />
                   <span>{address}</span>
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -160,14 +159,14 @@ export async function Footer() {
           {isDeveloperExists && (
             <span>
               {developedByText}{" "}
-              <Link
+              <a
                 href={developerReferenceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="footer__link"
               >
                 {developerText}
-              </Link>
+              </a>
             </span>
           )}
         </div>

@@ -3,6 +3,8 @@ import { RichText } from "@payloadcms/richtext-lexical/react"
 import { notFound } from "next/navigation"
 import { getPayload, TypedLocale } from "payload"
 
+import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import { getDocAlternates } from "@/lib/getDocAlternates"
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { richTextConverters } from "@/utilities/richTextConverters"
 
@@ -41,8 +43,16 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   if (!post) return notFound()
 
+  const alternates = await getDocAlternates({
+    collection: "posts",
+    id: post.id,
+    currentLocale: locale,
+    pathname: "/aktualitasok/[slug]",
+  })
+
   return (
     <>
+      <SetAlternateLocales alternates={alternates} />
       <RenderHero {...post.hero} />
       <div className="blog-content">
         <div className="container rich-text">

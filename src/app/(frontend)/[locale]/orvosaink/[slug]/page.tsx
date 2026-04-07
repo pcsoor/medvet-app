@@ -8,6 +8,8 @@ import type { SiteLabel } from "@/payload-types"
 
 import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
 import { ImageMedia } from "@/components/media/ImageMedia"
+import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import { getDocAlternates } from "@/lib/getDocAlternates"
 import {
   formatLocalDate,
   getCalendarEventsForWeek,
@@ -106,8 +108,16 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
     ? await getDoctorWeeklyAvailability(doctor.shortName, dayNames)
     : []
 
+  const alternates = await getDocAlternates({
+    collection: "doctors",
+    id: doctor.id,
+    currentLocale: locale,
+    pathname: "/orvosaink/[slug]",
+  })
+
   return (
     <>
+      <SetAlternateLocales alternates={alternates} />
       <div className="doctor-profile">
         <header className="doctor-profile__hero">
           <div className="doctor-profile__container">

@@ -5,7 +5,6 @@ import { getPayload, TypedLocale } from "payload"
 
 import type { BusinessHour, Contact, SiteLabel } from "@/payload-types"
 
-import { Link } from "@/i18n/routing"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 
 function HoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; closedLabel: string }) {
@@ -74,20 +73,15 @@ export async function BusinessHoursCard() {
 
       <div className="bh-card__actions">
         {contactData.phoneNumber && (
-          <Link href={`tel:${contactData.phoneNumber}`} className="bh-card__call-btn">
+          <a href={`tel:${contactData.phoneNumber}`} className="bh-card__call-btn">
             <Phone size={16} />
             <span>{contactData.phoneNumber}</span>
-          </Link>
+          </a>
         )}
-        <Link
-          href={mapsUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="bh-card__directions"
-        >
+        <a href={mapsUrl} target="_blank" rel="noopener noreferrer" className="bh-card__directions">
           <MapPin size={14} />
           <span>Útvonaltervezés</span>
-        </Link>
+        </a>
       </div>
     </div>
   )

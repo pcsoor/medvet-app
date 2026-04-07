@@ -282,7 +282,10 @@ export async function CalendarBlock({ weekOffset = 0, scrollToDate }: CalendarBl
                             return (
                               <Link
                                 key={`${doctor.shortName}-${idx}`}
-                                href={`/orvosaink/${doctorSlug}`}
+                                href={{
+                                  pathname: "/orvosaink/[slug]",
+                                  params: { slug: doctorSlug },
+                                }}
                                 className="calendar-doctor calendar-doctor-link"
                               >
                                 {content}

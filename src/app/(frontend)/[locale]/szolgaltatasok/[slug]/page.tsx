@@ -7,7 +7,7 @@ import { BusinessHoursCard } from "@/components/features/business-hours/Business
 import { FaqSection } from "@/components/features/faq/FaqSection"
 import { ProcessesSection } from "@/components/features/process/ProcessesSection"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
-import localization from "@/i18n/localization"
+import { getDocAlternates } from "@/lib/getDocAlternates"
 import { richTextConverters } from "@/utilities/richTextConverters"
 
 type ServicePageProps = {
@@ -45,19 +45,12 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   if (!service) return notFound()
 
-  const alternates: Record<string, string> = {}
-  const otherLocales = localization.locales.map((l) => l.code).filter((l) => l !== locale)
-  for (const otherLocale of otherLocales) {
-    const alt = await payload.findByID({
-      collection: "services",
-      id: service.id,
-      locale: otherLocale as TypedLocale,
-      select: { slug: true },
-    })
-    if (alt?.slug) {
-      alternates[otherLocale] = `/szolgaltatasok/${alt.slug}`
-    }
-  }
+  const alternates = await getDocAlternates({
+    collection: "services",
+    id: service.id,
+    currentLocale: locale,
+    pathname: "/szolgaltatasok/[slug]",
+  })
 
   return (
     <>

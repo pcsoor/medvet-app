@@ -6,7 +6,7 @@ import { Media } from "@/components/media"
 import { FadeIn } from "@/components/ui/animations/FadeIn"
 import { BackButton } from "@/components/ui/BackButton"
 import { Button } from "@/components/ui/Button"
-import { Link } from "@/i18n/routing"
+import { Link, type Href } from "@/i18n/routing"
 import { Page } from "@/payload-types"
 import { getHref } from "@/utilities/formatLink"
 
@@ -81,7 +81,8 @@ export const LowImpactHero: FunctionComponent<Page["hero"]> = ({
                 return (
                   <Link
                     key={i}
-                    href={href}
+                    // CMS-driven href — bypass strict pathnames typing.
+                    href={href as unknown as Href}
                     target={link.newTab ? "_blank" : "_self"}
                     className={`cta-${link.appearance}`}
                   >

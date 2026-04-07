@@ -7,6 +7,8 @@ import { cache } from "react"
 
 import { PageHeader } from "@/components/layout/PageHeader"
 import { RenderBlocks } from "@/components/layout/RenderBlocks"
+import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import { getDocAlternates } from "@/lib/getDocAlternates"
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { generateMeta } from "@/utilities/generateMeta"
 
@@ -36,8 +38,19 @@ export default async function Page({ params, searchParams: searchParamsPromise }
 
   const { hero, layout, pageHeader } = page
 
+  const alternates =
+    decodedSlug === "home"
+      ? {}
+      : await getDocAlternates({
+          collection: "pages",
+          id: page.id,
+          currentLocale: locale,
+          pathname: "/[slug]",
+        })
+
   return (
     <article>
+      <SetAlternateLocales alternates={alternates} />
       <RenderHero {...hero} />
       {pageHeader?.enabled && (
         <PageHeader

@@ -7,7 +7,6 @@ import type { Contact, TopBar as TopBarType } from "@/payload-types"
 
 import { LocaleSwitcher } from "@/components/features/locale-switcher/LocaleSwitcher"
 import { Media } from "@/components/media"
-import { Link } from "@/i18n/routing"
 
 export async function TopBar() {
   const payload = await getPayload({ config: configPromise })
@@ -44,14 +43,14 @@ export async function TopBar() {
         <div className="topbar__right">
           <div className="topbar__social">
             {topBarData.socialLink?.url && (
-              <Link href={topBarData.socialLink.url} target="_blank">
+              <a href={topBarData.socialLink.url} target="_blank" rel="noopener noreferrer">
                 {topBarData.socialLink.icon && typeof topBarData.socialLink.icon === "object" && (
                   <div className="w-4 h-4 relative">
                     <Media resource={topBarData.socialLink.icon} fill />
                   </div>
                 )}
                 <span>{topBarData.socialLink.text}</span>
-              </Link>
+              </a>
             )}
           </div>
 

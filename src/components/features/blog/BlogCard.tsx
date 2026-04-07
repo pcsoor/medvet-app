@@ -33,7 +33,10 @@ export const BlogCard = ({
       : null
 
   return (
-    <Link href={`/aktualitasok/${slug}`} className="blog-card">
+    <Link
+      href={{ pathname: "/aktualitasok/[slug]", params: { slug: slug ?? "" } }}
+      className="blog-card"
+    >
       {thumbnailData && (
         <div className="blog-card__thumbnail">
           <Image

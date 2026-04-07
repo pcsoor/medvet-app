@@ -7,7 +7,10 @@ import { Doctor } from "@/payload-types"
 
 export const DoctorCard = ({ doc, readMoreLabel }: { doc: Doctor; readMoreLabel?: string }) => {
   return (
-    <Link href={`/orvosaink/${doc.slug}`} className="doctors-card">
+    <Link
+      href={{ pathname: "/orvosaink/[slug]", params: { slug: doc.slug ?? "" } }}
+      className="doctors-card"
+    >
       <div className="doctors-card__image">
         <ImageMedia resource={doc.photo} fill alt={doc.fullName} />
       </div>

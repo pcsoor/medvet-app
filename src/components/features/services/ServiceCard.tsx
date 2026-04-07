@@ -13,7 +13,10 @@ export const ServiceCard = ({ icon, title, shortDescription, slug }: Service) =>
       : null
 
   return (
-    <Link href={`/szolgaltatasok/${slug}`} className="services-card">
+    <Link
+      href={{ pathname: "/szolgaltatasok/[slug]", params: { slug: slug ?? "" } }}
+      className="services-card"
+    >
       <div className="services-card__top">
         {iconData && (
           <div className="services-card__icon">

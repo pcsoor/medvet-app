@@ -7,7 +7,6 @@ import { ContactForm } from "./ContactForm"
 
 import type { BusinessHour, Contact, SiteLabel } from "@/payload-types"
 
-import { Link } from "@/i18n/routing"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 
 interface ContactSectionProps {
@@ -123,14 +122,14 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                   <h3 className="contact-info__title">
                     {addressTitle ?? "Keresse fel rendelőnket"}
                   </h3>
-                  <Link
+                  <a
                     href={mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="contact-info__value contact-info__link"
                   >
                     {address}
-                  </Link>
+                  </a>
                 </div>
               </div>
 
@@ -140,12 +139,9 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                 </div>
                 <div>
                   <h3 className="contact-info__title">{phoneTitle ?? "Hívjon bennünket"}</h3>
-                  <Link
-                    href={`tel:${phoneNumber}`}
-                    className="contact-info__value contact-info__link"
-                  >
+                  <a href={`tel:${phoneNumber}`} className="contact-info__value contact-info__link">
                     {phoneNumber}
-                  </Link>
+                  </a>
                 </div>
               </div>
 
@@ -169,9 +165,9 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                 </div>
                 <div>
                   <h3 className="contact-info__title">{emailTitle ?? "Írjon e-mailt"}</h3>
-                  <Link href={`mailto:${email}`} className="contact-info__value contact-info__link">
+                  <a href={`mailto:${email}`} className="contact-info__value contact-info__link">
                     {email}
-                  </Link>
+                  </a>
                   <p className="contact-info__note">
                     {emailNote ?? "1-2 munkanapon belül válaszolunk Önnek"}
                   </p>
