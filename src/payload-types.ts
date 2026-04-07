@@ -1169,6 +1169,10 @@ export interface Contact {
    * Hagyd üresen ha azt szeretnéd, hogy a lakcím mezőből generálja ki
    */
   googleMapsUrl?: string | null
+  /**
+   * A fejlesztő linkjére történt kattintások száma
+   */
+  developerLinkClicks?: number | null
   formHeading?: string | null
   formSuccessMessage?: string | null
   addressTitle?: string | null
@@ -1413,6 +1417,7 @@ export interface ContactSelect<T extends boolean = true> {
   email?: T
   address?: T
   googleMapsUrl?: T
+  developerLinkClicks?: T
   formHeading?: T
   formSuccessMessage?: T
   addressTitle?: T

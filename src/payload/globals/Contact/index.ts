@@ -55,6 +55,16 @@ export const Contact: GlobalConfig = {
       },
     },
     {
+      name: "developerLinkClicks",
+      type: "number",
+      label: "Developer Link Clicks",
+      defaultValue: 0,
+      admin: {
+        readOnly: true,
+        description: "A fejlesztő linkjére történt kattintások száma",
+      },
+    },
+    {
       type: "collapsible",
       label: "Kapcsolat oldal szövegek",
       admin: {

@@ -34,7 +34,7 @@
       padding: $spacing-2 var(--container-padding) !important;
 
       @media (min-width: $breakpoint-xl) {
-        padding: 0 $spacing-1 !important;
+        padding: 0 $spacing-3 !important;
       }
     }
   }
@@ -57,7 +57,7 @@
 
   &__nav {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     align-items: center;
 
     &__list {
@@ -72,11 +72,15 @@
       & a {
         @include text-nav;
         display: block;
-        padding: $spacing-4 $spacing-3;
+        padding: $spacing-4 $spacing-6;
         transition: color 200ms ease;
 
         &:hover {
           color: $primary-gold;
+        }
+
+        &:last-child {
+          padding-right: 0;
         }
 
         &.is-active {
