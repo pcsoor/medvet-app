@@ -33,7 +33,7 @@ export const Pages: CollectionConfig = {
             description: "Belső használatra (admin felületen jelenik meg)",
           },
         },
-        slugField(),
+        slugField({ localized: true }),
       ],
     },
     Hero,
@@ -55,6 +55,7 @@ export const Pages: CollectionConfig = {
           name: "heading",
           type: "text",
           label: "Címsor",
+          localized: true,
           admin: {
             condition: (_, siblingData) => siblingData?.enabled,
           },
@@ -63,6 +64,7 @@ export const Pages: CollectionConfig = {
           name: "subheading",
           type: "textarea",
           label: "Alcím",
+          localized: true,
           admin: {
             condition: (_, siblingData) => siblingData?.enabled,
           },

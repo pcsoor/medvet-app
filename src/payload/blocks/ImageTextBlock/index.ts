@@ -32,6 +32,7 @@ export const ImageText: Block = {
       label: "Szöveg",
       editor: lexicalEditor(),
       required: true,
+      localized: true,
     },
   ],
 }

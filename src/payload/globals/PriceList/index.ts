@@ -29,6 +29,7 @@ export const PriceList: GlobalConfig = {
           type: "text",
           label: "Csoport neve",
           required: true,
+          localized: true,
           admin: {
             description: "Pl. 'Alapvizsgálatok', 'Sebészet', 'Fogászat'",
           },
@@ -46,6 +47,7 @@ export const PriceList: GlobalConfig = {
           name: "groupDescription",
           type: "text",
           label: "Csoport leírása",
+          localized: true,
           admin: {
             description: "Rövid leírás a fejlécben (opcionális)",
           },
@@ -70,11 +72,13 @@ export const PriceList: GlobalConfig = {
               type: "text",
               label: "Szolgáltatás neve",
               required: true,
+              localized: true,
             },
             {
               name: "note",
               type: "text",
               label: "Megjegyzés",
+              localized: true,
               admin: {
                 description: "Opcionális rövid megjegyzés (pl. 'fajta és méret függvényében')",
               },

@@ -76,6 +76,7 @@ export const Reviews: CollectionConfig = {
           type: "textarea",
           label: "Értékelés szövege",
           maxLength: 350,
+          localized: true,
         },
       ],
     },
