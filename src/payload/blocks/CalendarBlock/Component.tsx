@@ -1,6 +1,12 @@
+import configPromise from "@payload-config"
 import { Clock } from "lucide-react"
 import { getLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
+
+import { CalendarGrid } from "./CalendarGrid"
+import { WeekNavigation } from "./WeekNavigation"
+
+import type { SiteLabel } from "@/payload-types"
 
 import { Link } from "@/i18n/routing"
 import {
@@ -11,12 +17,6 @@ import {
   formatWeekRange,
 } from "@/lib/googleCalendar"
 import { DaySchedule, SlotWithDoctors, TimeSlot, DoctorInSlot } from "@/types/calendar"
-import configPromise from "@payload-config"
-
-import { CalendarGrid } from "./CalendarGrid"
-import { WeekNavigation } from "./WeekNavigation"
-
-import type { SiteLabel } from "@/payload-types"
 
 interface CalendarBlockProps {
   weekOffset?: number

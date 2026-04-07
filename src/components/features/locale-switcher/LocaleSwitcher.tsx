@@ -4,6 +4,7 @@ import { Globe, ChevronDown } from "lucide-react"
 import { useLocale } from "next-intl"
 import { useState, useRef, useEffect } from "react"
 
+import { useAlternateLocales } from "@/contexts/AlternateLocales"
 import localization from "@/i18n/localization"
 import { usePathname, useRouter } from "@/i18n/routing"
 
@@ -11,13 +12,15 @@ export function LocaleSwitcher() {
   const router = useRouter()
   const pathname = usePathname()
   const locale = useLocale()
+  const alternates = useAlternateLocales()
   const [open, setOpen] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
 
   const currentLocale = localization.locales.find((l) => l.code === locale)
 
   function switchLocale(newLocale: string) {
-    router.replace(pathname, { locale: newLocale, scroll: false })
+    const targetPath = alternates[newLocale] || pathname
+    router.replace(targetPath, { locale: newLocale, scroll: false })
     setOpen(false)
   }
 

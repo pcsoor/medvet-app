@@ -22,6 +22,7 @@
     "format": "prettier"
   },
   "dependencies": {
+    "@next/eslint-plugin-next": "^16.2.2",
     "@payloadcms/db-mongodb": "3.81.0",
     "@payloadcms/db-postgres": "^3.81.0",
     "@payloadcms/next": "3.81.0",
@@ -62,6 +63,7 @@
     "@types/node": "^22.5.4",
     "@types/react": "19.2.1",
     "@types/react-dom": "19.2.1",
+    "@typescript-eslint/eslint-plugin": "^8.58.0",
     "@typescript-eslint/parser": "^8.51.0",
     "autoprefixer": "^10.4.23",
     "dotenv": "16.4.7",
@@ -80,6 +82,7 @@
     "tailwindcss": "^4.1.18",
     "ts-node": "^10.9.2",
     "typescript": "5.7.3",
+    "typescript-eslint": "^8.58.0",
     "vite-tsconfig-paths": "5.1.4",
     "vitest": "3.2.3"
   },

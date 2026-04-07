@@ -1,14 +1,14 @@
+import configPromise from "@payload-config"
 import { Mail, MapPin, Phone } from "lucide-react"
 import Link from "next/link"
 import { getLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
 
+import type { BusinessHour, Contact, Footer as FooterType, SiteLabel } from "@/payload-types"
+
 import { type NavItem, NavLink } from "@/components/layout/NavLink"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import { getHref } from "@/utilities/formatLink"
-import configPromise from "@payload-config"
-
-import type { BusinessHour, Contact, Footer as FooterType, SiteLabel } from "@/payload-types"
 
 function MergedHoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; closedLabel: string }) {
   const dayLabel = translateDayRange(entry.days)

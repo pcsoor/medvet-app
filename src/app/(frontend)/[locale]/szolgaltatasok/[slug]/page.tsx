@@ -1,3 +1,4 @@
+import configPromise from "@payload-config"
 import { RichText } from "@payloadcms/richtext-lexical/react"
 import { notFound } from "next/navigation"
 import { getPayload, TypedLocale } from "payload"
@@ -5,8 +6,9 @@ import { getPayload, TypedLocale } from "payload"
 import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
 import { FaqSection } from "@/components/features/faq/FaqSection"
 import { ProcessesSection } from "@/components/features/process/ProcessesSection"
+import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import localization from "@/i18n/localization"
 import { richTextConverters } from "@/utilities/richTextConverters"
-import configPromise from "@payload-config"
 
 type ServicePageProps = {
   params: Promise<{ slug: string; locale: TypedLocale }>
@@ -43,8 +45,23 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   if (!service) return notFound()
 
+  const alternates: Record<string, string> = {}
+  const otherLocales = localization.locales.map((l) => l.code).filter((l) => l !== locale)
+  for (const otherLocale of otherLocales) {
+    const alt = await payload.findByID({
+      collection: "services",
+      id: service.id,
+      locale: otherLocale as TypedLocale,
+      select: { slug: true },
+    })
+    if (alt?.slug) {
+      alternates[otherLocale] = `/szolgaltatasok/${alt.slug}`
+    }
+  }
+
   return (
     <>
+      <SetAlternateLocales alternates={alternates} />
       <div className="service-page-header">
         <div className="container">
           <h1 className="service-page-header__title">{service.title}</h1>

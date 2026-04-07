@@ -1,10 +1,10 @@
+import configPromise from "@payload-config"
 import { getLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
 
-import { Media } from "@/components/media"
-import configPromise from "@payload-config"
-
 import type { PriceList } from "@/payload-types"
+
+import { Media } from "@/components/media"
 
 type PriceGroup = NonNullable<PriceList["groups"]>[number]
 type PriceItem = NonNullable<PriceGroup["items"]>[number]

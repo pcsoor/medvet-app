@@ -1,13 +1,13 @@
 import { RichText } from "@payloadcms/richtext-lexical/react"
 import React, { FunctionComponent } from "react"
 
-import { richTextConverters } from "@/utilities/richTextConverters"
-import { cn } from "@/utilities/ui"
-
 import { Media } from "../../../components/media"
 
 import type { MediaBlock as MediaBlockProps } from "@/payload-types"
 import type { StaticImageData } from "next/image"
+
+import { richTextConverters } from "@/utilities/richTextConverters"
+import { cn } from "@/utilities/ui"
 
 type Props = MediaBlockProps & {
   breakout?: boolean

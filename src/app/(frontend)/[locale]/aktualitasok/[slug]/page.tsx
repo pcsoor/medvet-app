@@ -1,10 +1,10 @@
+import configPromise from "@payload-config"
 import { RichText } from "@payloadcms/richtext-lexical/react"
 import { notFound } from "next/navigation"
 import { getPayload, TypedLocale } from "payload"
 
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { richTextConverters } from "@/utilities/richTextConverters"
-import configPromise from "@payload-config"
 
 type BlogPageProps = {
   params: Promise<{ slug: string; locale: TypedLocale }>

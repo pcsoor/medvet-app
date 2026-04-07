@@ -3,11 +3,11 @@
 import NextImage from "next/image"
 import React, { ElementType, FunctionComponent, Ref } from "react"
 
+import type { StaticImageData } from "next/image"
+
 import { Media } from "@/payload-types"
 import { cssVariables } from "@/utilities/cssVariables"
 import { getMediaUrl } from "@/utilities/getMediaUrl"
-
-import type { StaticImageData } from "next/image"
 
 export interface Props {
   alt?: string

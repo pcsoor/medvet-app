@@ -1,7 +1,10 @@
+import configPromise from "@payload-config"
 import { RichText } from "@payloadcms/richtext-lexical/react"
 import { Clock } from "lucide-react"
 import { notFound } from "next/navigation"
 import { getPayload, TypedLocale } from "payload"
+
+import type { SiteLabel } from "@/payload-types"
 
 import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
 import { ImageMedia } from "@/components/media/ImageMedia"
@@ -12,9 +15,6 @@ import {
   parseClinicShift,
 } from "@/lib/googleCalendar"
 import { richTextConverters } from "@/utilities/richTextConverters"
-import configPromise from "@payload-config"
-
-import type { SiteLabel } from "@/payload-types"
 
 function parseDayNames(raw: string | null | undefined): string[] {
   if (!raw) return ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]

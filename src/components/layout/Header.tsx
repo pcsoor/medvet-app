@@ -1,7 +1,10 @@
+import configPromise from "@payload-config"
 import { Calendar } from "lucide-react"
 import { getLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
 import React from "react"
+
+import { StickyHeader } from "./StickyHeader"
 
 import { LogoLink } from "@/components/layout/LogoLink"
 import { MobileMenu } from "@/components/layout/MobileMenu"
@@ -11,9 +14,6 @@ import { getLocalizedUrl } from "@/lib/getLocalizedUrl"
 import { type SiteLabel } from "@/payload-types"
 import { getHref } from "@/utilities/formatLink"
 import { isMediaObject } from "@/utilities/media"
-import configPromise from "@payload-config"
-
-import { StickyHeader } from "./StickyHeader"
 
 export async function Header() {
   const locale = (await getLocale()) as TypedLocale

@@ -1,10 +1,10 @@
-import { getPayload } from "payload"
-
-import { mergeOpenGraph } from "@/utilities/mergeOpenGraph"
 import configPromise from "@payload-config"
+import { getPayload } from "payload"
 
 import type { Page } from "@/payload-types"
 import type { Metadata } from "next"
+
+import { mergeOpenGraph } from "@/utilities/mergeOpenGraph"
 
 export const generateMeta = async (args: { doc: Partial<Page> | null }): Promise<Metadata> => {
   const { doc } = args

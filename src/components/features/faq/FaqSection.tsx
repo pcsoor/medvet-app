@@ -4,9 +4,9 @@ import { RichText } from "@payloadcms/richtext-lexical/react"
 import * as Accordion from "@radix-ui/react-accordion"
 import { ChevronDown } from "lucide-react"
 
-import { richTextConverters } from "@/utilities/richTextConverters"
-
 import type { Service } from "@/payload-types"
+
+import { richTextConverters } from "@/utilities/richTextConverters"
 
 type FaqQuestion = NonNullable<NonNullable<Service["faqSection"]>["questions"]>[number]
 

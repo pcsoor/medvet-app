@@ -1,9 +1,9 @@
 import { Star } from "lucide-react"
 import Image from "next/image"
 
-import { isMediaObject } from "@/utilities/media"
-
 import type { Review } from "@/payload-types"
+
+import { isMediaObject } from "@/utilities/media"
 
 export function ReviewCard({ authorName, profilePhoto, rating, text }: Review) {
   const photo =

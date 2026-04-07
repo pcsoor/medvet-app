@@ -1,14 +1,14 @@
+import configPromise from "@payload-config"
 import { getLocale } from "next-intl/server"
 import { DataFromCollectionSlug, getPayload, TypedLocale } from "payload"
+
+import type { Page, SiteLabel } from "@/payload-types"
 
 import { BlogCard } from "@/components/features/blog/BlogCard"
 import { DoctorCard } from "@/components/features/doctors/DoctorCard"
 import { ServiceCard } from "@/components/features/services/ServiceCard"
 import { StaggeredChildren } from "@/components/ui/animations/StaggeredChildren"
 import { SectionHeading } from "@/components/ui/SectionHeading"
-import configPromise from "@payload-config"
-
-import type { Page, SiteLabel } from "@/payload-types"
 
 type ListBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockType: "list" }>
 

@@ -1,13 +1,13 @@
+import configPromise from "@payload-config"
 import { MapPin, Phone } from "lucide-react"
 import Link from "next/link"
 import { getPayload } from "payload"
 import React from "react"
 
+import type { Contact, TopBar as TopBarType } from "@/payload-types"
+
 import { LocaleSwitcher } from "@/components/features/locale-switcher/LocaleSwitcher"
 import { Media } from "@/components/media"
-import configPromise from "@payload-config"
-
-import type { Contact, TopBar as TopBarType } from "@/payload-types"
 
 export async function TopBar() {
   const payload = await getPayload({ config: configPromise })

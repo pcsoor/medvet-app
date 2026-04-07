@@ -1,5 +1,7 @@
 import { Suspense } from "react"
 
+import type { Page } from "@/payload-types"
+
 import { CalendarBlock } from "@/payload/blocks/CalendarBlock/Component"
 import { ContactSectionBlock } from "@/payload/blocks/ContactBlock/Component"
 import { ContentBlock } from "@/payload/blocks/ContentBlock/Component"
@@ -8,8 +10,6 @@ import { ListBlock } from "@/payload/blocks/ListBlock/Component"
 import { MediaBlock } from "@/payload/blocks/MediaBlock/Component"
 import { PriceListBlock } from "@/payload/blocks/PriceListBlock/Component"
 import { ReviewsBlock } from "@/payload/blocks/ReviewsBlock/Component"
-
-import type { Page } from "@/payload-types"
 
 const blockComponents = {
   calendar: CalendarBlock,

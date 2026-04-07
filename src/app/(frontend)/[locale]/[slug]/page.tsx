@@ -1,3 +1,4 @@
+import configPromise from "@payload-config"
 import { Metadata } from "next"
 import { draftMode } from "next/headers"
 import { notFound } from "next/navigation"
@@ -8,7 +9,6 @@ import { PageHeader } from "@/components/layout/PageHeader"
 import { RenderBlocks } from "@/components/layout/RenderBlocks"
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { generateMeta } from "@/utilities/generateMeta"
-import configPromise from "@payload-config"
 
 type Args = {
   params: Promise<{

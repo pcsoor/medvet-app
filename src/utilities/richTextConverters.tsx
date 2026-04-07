@@ -9,9 +9,12 @@ import type { JSXConvertersFunction } from "@payloadcms/richtext-lexical/react"
  * Resolves internal document links (e.g. pages) to proper frontend URLs
  * using the same slug → path convention as the rest of the site.
  */
-function isEmptyParagraph(node: { children?: { text?: string }[] }): boolean {
+function isEmptyParagraph(node: { children?: Array<Record<string, unknown>> }): boolean {
   if (!node.children || node.children.length === 0) return true
-  return node.children.every((child) => !child.text?.trim())
+  return node.children.every((child) => {
+    const text = child.text
+    return typeof text !== "string" || !text.trim()
+  })
 }
 
 export const richTextConverters: JSXConvertersFunction = ({ defaultConverters }) => ({

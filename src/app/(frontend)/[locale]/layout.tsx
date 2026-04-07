@@ -1,3 +1,4 @@
+import configPromise from "@payload-config"
 import { Poppins, Inter, DM_Sans, IBM_Plex_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
@@ -12,7 +13,6 @@ import { Header } from "@/components/layout/Header"
 import { TopBar } from "@/components/layout/TopBar"
 import localization from "@/i18n/localization"
 import { Locale, routing } from "@/i18n/routing"
-import configPromise from "@payload-config"
 
 const poppins = Poppins({
   subsets: ["latin"],

@@ -8,6 +8,8 @@ import { s3Storage } from "@payloadcms/storage-s3"
 import { buildConfig, LocalizationConfig } from "payload"
 import sharp from "sharp"
 
+import { Pages } from "./payload/collections/Pages"
+
 import localization from "@/i18n/localization"
 import { MediaBlock } from "@/payload/blocks/MediaBlock"
 import { Doctors } from "@/payload/collections/Doctors"
@@ -23,8 +25,6 @@ import { Header } from "@/payload/globals/Header"
 import { PriceList } from "@/payload/globals/PriceList"
 import { SiteLabels } from "@/payload/globals/SiteLabels"
 import { TopBar } from "@/payload/globals/TopBar"
-
-import { Pages } from "./payload/collections/Pages"
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)

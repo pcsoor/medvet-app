@@ -31,8 +31,8 @@
   }
 
   &__question {
-    font-family: $font-body;
-    font-size: $font-size-base;
+    @include text-body-md;
+    font-weight: 500;
     width: 100%;
     display: flex;
     justify-content: space-between;
@@ -42,7 +42,7 @@
     border: none;
     cursor: pointer;
     text-align: left;
-    padding: 8px $spacing-2 8px $spacing-3;
+    padding: $spacing-2 $spacing-2 8px $spacing-4;
     color: #2c3e50;
     transition:
       color 0.2s ease,
@@ -101,16 +101,16 @@
   &__answer {
     @include text-body;
     padding: $spacing-4 $spacing-2 8px $spacing-3;
-    color: $body-gray;
     line-height: 1.75;
 
     &.rich-text {
-      padding: $spacing-4 $spacing-2 8px $spacing-3;
+      padding: $spacing-4 $spacing-6 8px $spacing-6;
 
       p,
       ul,
       ol {
         font-size: $font-size-base;
+        color: $body-gray;
       }
 
       > *:first-child {
