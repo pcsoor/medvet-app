@@ -36,7 +36,7 @@ export async function Header() {
       const rawHref = item.linkType === "custom" ? item.url : getHref(item.destination)
       if (!rawHref) return null
 
-      const href = getLocalizedUrl(rawHref, locale)
+      const href = getLocalizedUrl(rawHref)
 
       return {
         id: item.id || `nav-${index}`,
@@ -48,7 +48,7 @@ export async function Header() {
     .filter((item): item is NavItem => item !== null)
 
   const rawCtaHref = cta?.linkType === "custom" ? cta?.url : getHref(cta?.destination)
-  const ctaHref = rawCtaHref ? getLocalizedUrl(rawCtaHref, locale) : null
+  const ctaHref = rawCtaHref ? getLocalizedUrl(rawCtaHref) : null
 
   const ctaItem: NavItem | null =
     ctaHref && cta?.label

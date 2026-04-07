@@ -58,7 +58,7 @@ export function WeekNavigation({
       <button
         className="calendar-nav-button calendar-nav-prev"
         onClick={() => navigateToWeek(currentOffset - 1)}
-        disabled={currentOffset <= MIN_WEEK_OFFSET || isPending}
+        disabled={currentOffset <= MIN_WEEK_OFFSET}
         aria-label={labels.prevWeek}
       >
         {isPending ? <Loader2 size={16} className="calendar-spinner" /> : <ChevronLeft size={16} />}
@@ -79,7 +79,6 @@ export function WeekNavigation({
               const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
               navigateToWeek(0, { scrollToDay: todayStr })
             }}
-            disabled={isPending}
             aria-label={labels.todayAriaLabel}
           >
             <CalendarCheck size={13} />
@@ -91,7 +90,7 @@ export function WeekNavigation({
       <button
         className="calendar-nav-button calendar-nav-next"
         onClick={() => navigateToWeek(currentOffset + 1)}
-        disabled={currentOffset >= MAX_WEEK_OFFSET || isPending}
+        disabled={currentOffset >= MAX_WEEK_OFFSET}
         aria-label={labels.nextWeek}
       >
         <span>{labels.nextWeek}</span>

@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion"
 import { usePathname } from "next/navigation"
-import { useState, useCallback, useEffect } from "react"
+import { useState, useCallback } from "react"
 
 import { LocaleSwitcher } from "@/components/features/locale-switcher/LocaleSwitcher"
 import { NavLink, type NavItem } from "@/components/layout/NavLink"
@@ -61,10 +61,12 @@ export const MobileMenu = ({
 }: MobileMenuProps) => {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
+  const [prevPathname, setPrevPathname] = useState(pathname)
 
-  useEffect(() => {
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname)
     setIsOpen(false)
-  }, [pathname])
+  }
 
   const toggleMenu = useCallback(() => {
     setIsOpen((prev) => !prev)

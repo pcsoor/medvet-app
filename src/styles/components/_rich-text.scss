@@ -2,9 +2,6 @@
 @use "../base/typography" as *;
 
 .rich-text {
-  padding-top: $spacing-8;
-  padding-bottom: $spacing-8;
-
   &:where(section) {
     padding-top: 0;
     padding-bottom: 0;

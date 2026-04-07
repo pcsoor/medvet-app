@@ -1,4 +1,4 @@
-export const getLocalizedUrl = (url: string, currentLocale: string) => {
+export const getLocalizedUrl = (url: string) => {
   if (!url || url.startsWith("http")) return url
 
   let cleanUrl = url
@@ -6,14 +6,6 @@ export const getLocalizedUrl = (url: string, currentLocale: string) => {
     cleanUrl = cleanUrl.replace("/en/", "/")
   } else if (cleanUrl === "/en") {
     cleanUrl = "/"
-  }
-
-  if (currentLocale === "hu") return cleanUrl
-
-  if (currentLocale === "en") {
-    if (cleanUrl.startsWith("/#")) {
-      return `/en${cleanUrl.substring(1)}`
-    }
   }
 
   return cleanUrl
