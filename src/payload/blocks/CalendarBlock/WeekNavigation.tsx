@@ -32,7 +32,6 @@ export function WeekNavigation({
   const [isPending, startTransition] = useTransition()
   const [optimisticOffset, setOptimisticOffset] = useState(currentOffset)
 
-  // Sync optimistic state when the server responds with the committed offset
   useEffect(() => {
     if (!isPending) {
       setOptimisticOffset(currentOffset)
@@ -57,8 +56,15 @@ export function WeekNavigation({
         ? `${window.location.pathname}?${queryString}`
         : window.location.pathname
 
+      // 1. Update the URL immediately so the address bar reflects the target week.
+      // 2. router.refresh() inside startTransition re-renders all server components
+      //    with the new URL params while keeping the current page visible (no flash,
+      //    no scroll-to-top). router.push/replace can't be used here because the
+      //    Next.js router cache silently ignores the RSC response when only search
+      //    params change on the same route.
+      window.history.replaceState(null, "", url)
       startTransition(() => {
-        router.replace(url, { scroll: false })
+        router.refresh()
       })
     },
     [router],
