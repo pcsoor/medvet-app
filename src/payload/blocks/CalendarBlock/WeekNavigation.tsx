@@ -1,8 +1,8 @@
 "use client"
 
 import { CalendarCheck, ChevronLeft, ChevronRight, Loader2 } from "lucide-react"
-import { useRouter, useSearchParams } from "next/navigation"
-import { useCallback, useTransition } from "react"
+import { useRouter } from "next/navigation"
+import { useCallback, useEffect, useState, useTransition } from "react"
 
 const MIN_WEEK_OFFSET = -4
 const MAX_WEEK_OFFSET = 4
@@ -29,38 +29,47 @@ export function WeekNavigation({
   labels,
 }: WeekNavigationProps) {
   const router = useRouter()
-  const searchParams = useSearchParams()
   const [isPending, startTransition] = useTransition()
+  const [optimisticOffset, setOptimisticOffset] = useState(currentOffset)
+
+  // Sync optimistic state when the server responds with the committed offset
+  useEffect(() => {
+    if (!isPending) {
+      setOptimisticOffset(currentOffset)
+    }
+  }, [currentOffset, isPending])
 
   const navigateToWeek = useCallback(
     (offset: number, options?: { scrollToDay?: string }) => {
-      const params = new URLSearchParams(searchParams.toString())
-      if (offset === 0) {
-        params.delete("week")
-      } else {
-        params.set("week", offset.toString())
+      const clamped = Math.max(MIN_WEEK_OFFSET, Math.min(MAX_WEEK_OFFSET, offset))
+
+      setOptimisticOffset(clamped)
+
+      const params = new URLSearchParams()
+      if (clamped !== 0) {
+        params.set("week", clamped.toString())
       }
       if (options?.scrollToDay) {
         params.set("day", options.scrollToDay)
-      } else {
-        params.delete("day")
       }
       const queryString = params.toString()
+      const url = queryString
+        ? `${window.location.pathname}?${queryString}`
+        : window.location.pathname
+
       startTransition(() => {
-        router.replace(queryString ? `?${queryString}` : window.location.pathname, {
-          scroll: false,
-        })
+        router.replace(url, { scroll: false })
       })
     },
-    [router, searchParams],
+    [router],
   )
 
   return (
     <div className="calendar-navigation">
       <button
         className="calendar-nav-button calendar-nav-prev"
-        onClick={() => navigateToWeek(currentOffset - 1)}
-        disabled={currentOffset <= MIN_WEEK_OFFSET}
+        onClick={() => navigateToWeek(optimisticOffset - 1)}
+        disabled={optimisticOffset <= MIN_WEEK_OFFSET}
         aria-label={labels.prevWeek}
       >
         {isPending ? <Loader2 size={16} className="calendar-spinner" /> : <ChevronLeft size={16} />}
@@ -91,8 +100,8 @@ export function WeekNavigation({
 
       <button
         className="calendar-nav-button calendar-nav-next"
-        onClick={() => navigateToWeek(currentOffset + 1)}
-        disabled={currentOffset >= MAX_WEEK_OFFSET}
+        onClick={() => navigateToWeek(optimisticOffset + 1)}
+        disabled={optimisticOffset >= MAX_WEEK_OFFSET}
         aria-label={labels.nextWeek}
       >
         <span>{labels.nextWeek}</span>
