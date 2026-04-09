@@ -14,6 +14,7 @@ import { Header } from "@/components/layout/Header"
 import { TopBar } from "@/components/layout/TopBar"
 import localization from "@/i18n/localization"
 import { Locale, routing } from "@/i18n/routing"
+import { QueryProvider } from "@/providers/QueryProviders"
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -78,10 +79,12 @@ export default async function RootLayout(props: {
     >
       <body>
         <NextIntlClientProvider messages={messages}>
-          <TopBar />
-          <Header />
-          <main>{children}</main>
-          <Footer />
+          <QueryProvider>
+            <TopBar />
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </QueryProvider>
         </NextIntlClientProvider>
       </body>
     </html>

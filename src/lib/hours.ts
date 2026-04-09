@@ -1,6 +1,3 @@
-import config from "@payload-config"
-import { getPayload } from "payload"
-
 import type { BusinessHour } from "@/payload-types"
 
 export { translateDayRange } from "@/lib/dayNames"
@@ -119,12 +116,4 @@ export const formatMergedHoursEntry = (entry: MergedHoursEntry): string => {
   const slotsStr = entry.slots.map((slot) => `${slot.openingTime} - ${slot.closingTime}`).join(", ")
 
   return `${entry.days}: ${slotsStr}`
-}
-
-export const getBusinessHours = async () => {
-  const payload = await getPayload({ config })
-
-  return await payload.findGlobal({
-    slug: "business-hours",
-  })
 }

@@ -206,10 +206,6 @@ export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<
   return data
 }
 
-/**
- * Prefetch adjacent weeks so that prev/next navigation is instant.
- * Runs in the background — errors are silently ignored.
- */
 export function prefetchAdjacentWeeks(currentOffset: number): void {
   const MIN_OFFSET = -4
   const MAX_OFFSET = 4

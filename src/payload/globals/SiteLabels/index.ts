@@ -91,6 +91,34 @@ export const SiteLabels: GlobalConfig = {
           ],
         },
         {
+          type: "row",
+          fields: [
+            {
+              name: "calendarMorning",
+              type: "text",
+              localized: true,
+              label: '"Délelőtt" felirat',
+              defaultValue: "Délelőtt",
+              admin: { width: "50%" },
+            },
+            {
+              name: "calendarAfternoon",
+              type: "text",
+              localized: true,
+              label: '"Délután" felirat',
+              defaultValue: "Délután",
+              admin: { width: "50%" },
+            },
+          ],
+        },
+        {
+          name: "calendarError",
+          type: "text",
+          localized: true,
+          label: "Naptár hiba üzenet",
+          defaultValue: "Hiba történt a naptár betöltésekor.",
+        },
+        {
           name: "calendarTodayAriaLabel",
           type: "text",
           localized: true,

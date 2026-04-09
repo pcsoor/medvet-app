@@ -1,4 +1,21 @@
-import { Doctor } from "@/payload-types"
+export interface CalendarApiResponse {
+  days: DaySchedule[]
+  needsBothRows: boolean
+  maxSlots: number
+  weekRange: string
+  navLabels: {
+    prevWeek: string
+    nextWeek: string
+    today: string
+    todayAriaLabel: string
+    currentWeek: string
+    closedLabel: string
+    noScheduleLabel: string
+    morningLabel: string
+    afternoonLabel: string
+    errorLabel: string
+  }
+}
 
 export interface ParsedShift {
   name: string
@@ -21,7 +38,7 @@ export interface TimeSlot {
 export interface DaySchedule {
   dayName: string
   dayNameShort: string
-  date: Date
+  dateDay: number
   dateString: string // YYYY-MM-DD
   isClosed: boolean
   slots: SlotWithDoctors[]
@@ -37,6 +54,6 @@ export interface DoctorInSlot {
   name: string
   shortName: string
   position: string
-  fullProfile: Doctor | null
+  slug: string | null
   sortOrder: number
 }

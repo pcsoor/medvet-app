@@ -1254,6 +1254,9 @@ export interface SiteLabel {
   calendarPrevWeek?: string | null
   calendarNextWeek?: string | null
   calendarToday?: string | null
+  calendarMorning?: string | null
+  calendarAfternoon?: string | null
+  calendarError?: string | null
   /**
    * Képernyőolvasók számára megjelenő leírás
    */
@@ -1488,6 +1491,9 @@ export interface SiteLabelsSelect<T extends boolean = true> {
   calendarPrevWeek?: T
   calendarNextWeek?: T
   calendarToday?: T
+  calendarMorning?: T
+  calendarAfternoon?: T
+  calendarError?: T
   calendarTodayAriaLabel?: T
   blogCardReadMore?: T
   doctorCardReadMore?: T
