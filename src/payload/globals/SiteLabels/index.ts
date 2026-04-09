@@ -20,16 +20,6 @@ export const SiteLabels: GlobalConfig = {
       },
       fields: [
         {
-          name: "calendarDayNames",
-          type: "text",
-          localized: true,
-          label: "Napok nevei",
-          defaultValue: "Hétfő, Kedd, Szerda, Csütörtök, Péntek, Szombat, Vasárnap",
-          admin: {
-            description: "A hét napjai vesszővel elválasztva, hétfőtől vasárnapig",
-          },
-        },
-        {
           type: "row",
           fields: [
             {

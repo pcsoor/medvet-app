@@ -7,8 +7,16 @@ import type { BusinessHour, Contact, SiteLabel } from "@/payload-types"
 
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 
-function HoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; closedLabel: string }) {
-  const dayLabel = translateDayRange(entry.days)
+function HoursRow({
+  entry,
+  closedLabel,
+  locale,
+}: {
+  entry: MergedHoursEntry
+  closedLabel: string
+  locale: string
+}) {
+  const dayLabel = translateDayRange(entry.days, locale)
 
   if (entry.closed) {
     return (
@@ -67,7 +75,7 @@ export async function BusinessHoursCard() {
 
       <div className="bh-card__hours">
         {mergedHours.map((entry, index) => (
-          <HoursRow key={index} entry={entry} closedLabel={closedLabel} />
+          <HoursRow key={index} entry={entry} closedLabel={closedLabel} locale={locale} />
         ))}
       </div>
 

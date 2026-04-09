@@ -1,5 +1,6 @@
 import configPromise from "@payload-config"
 import { Clock } from "lucide-react"
+import { unstable_cache } from "next/cache"
 import { getLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
 
@@ -9,14 +10,49 @@ import { WeekNavigation } from "./WeekNavigation"
 import type { SiteLabel } from "@/payload-types"
 
 import { Link } from "@/i18n/routing"
+import { getLocalizedDayNames } from "@/lib/dayNames"
 import {
   formatLocalDate,
   getCalendarEventsForWeek,
+  prefetchAdjacentWeeks,
   parseClinicShift,
   getWeekRange,
   formatWeekRange,
 } from "@/lib/googleCalendar"
 import { DaySchedule, SlotWithDoctors, TimeSlot, DoctorInSlot } from "@/types/calendar"
+
+const getBusinessHours = unstable_cache(
+  async (locale: TypedLocale) => {
+    const payload = await getPayload({ config: configPromise })
+    return payload.findGlobal({ slug: "business-hours", locale })
+  },
+  ["business-hours"],
+  { revalidate: 300 },
+)
+
+const getSiteLabels = unstable_cache(
+  async (locale: TypedLocale) => {
+    const payload = await getPayload({ config: configPromise })
+    return payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>
+  },
+  ["site-labels"],
+  { revalidate: 300 },
+)
+
+const getDoctorProfiles = unstable_cache(
+  async (locale: TypedLocale) => {
+    const payload = await getPayload({ config: configPromise })
+    const { docs } = await payload.find({
+      collection: "doctors",
+      limit: 50,
+      locale,
+      sort: "sortOrder",
+    })
+    return docs
+  },
+  ["doctor-profiles"],
+  { revalidate: 300 },
+)
 
 interface CalendarBlockProps {
   weekOffset?: number
@@ -38,42 +74,27 @@ function parseTime(time: string): number {
   return hours
 }
 
-function parseDayNames(raw: string | null | undefined): string[] {
-  if (!raw) return ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
-  const parts = raw.split(",").map((s) => s.trim())
-  if (parts.length === 7) return parts
-  return ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
-}
-
 export async function CalendarBlock({ weekOffset = 0, scrollToDate }: CalendarBlockProps) {
   const locale = (await getLocale()) as TypedLocale
-  const payload = await getPayload({ config: configPromise })
 
-  const [businessHours, siteLabels] = await Promise.all([
-    payload.findGlobal({ slug: "business-hours", locale }),
-    payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
+  const [businessHours, siteLabels, doctorProfiles, events] = await Promise.all([
+    getBusinessHours(locale),
+    getSiteLabels(locale),
+    getDoctorProfiles(locale),
+    getCalendarEventsForWeek(weekOffset).catch((error) => {
+      console.error("Error fetching Google Calendar events:", error)
+      return [] as Awaited<ReturnType<typeof getCalendarEventsForWeek>>
+    }),
   ])
 
-  const DAY_NAMES = parseDayNames(siteLabels.calendarDayNames)
+  prefetchAdjacentWeeks(weekOffset)
+
+  const DAY_NAMES = getLocalizedDayNames(locale)
   const closedLabel = siteLabels.calendarClosed ?? "Zárva"
   const noScheduleLabel = siteLabels.calendarNoSchedule ?? "Még nincs beosztás"
   const doctorFallbackPosition = siteLabels.calendarDoctorFallbackPosition ?? "Állatorvos"
   const morningLabel = "Délelőtt"
   const afternoonLabel = "Délután"
-
-  let events: Awaited<ReturnType<typeof getCalendarEventsForWeek>> = []
-  try {
-    events = await getCalendarEventsForWeek(weekOffset)
-  } catch (error) {
-    console.error("Error fetching Google Calendar events:", error)
-  }
-
-  const { docs: doctorProfiles } = await payload.find({
-    collection: "doctors",
-    limit: 50,
-    locale,
-    sort: "sortOrder",
-  })
 
   const { start: weekStart, end: weekEnd } = getWeekRange(weekOffset)
   const weekRange = formatWeekRange(weekStart, weekEnd)

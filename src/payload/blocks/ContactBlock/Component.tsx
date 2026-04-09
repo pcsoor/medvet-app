@@ -13,8 +13,16 @@ interface ContactSectionProps {
   mapZoom?: number | null
 }
 
-function HoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; closedLabel: string }) {
-  const dayLabel = translateDayRange(entry.days)
+function HoursRow({
+  entry,
+  closedLabel,
+  locale,
+}: {
+  entry: MergedHoursEntry
+  closedLabel: string
+  locale: string
+}) {
+  const dayLabel = translateDayRange(entry.days, locale)
 
   if (entry.closed) {
     return (
@@ -153,7 +161,12 @@ export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
                   <h3 className="contact-info__title">{hoursTitle ?? "Nyitvatartás"}</h3>
                   <div className="contact-info__hours">
                     {mergedHours.map((entry, index) => (
-                      <HoursRow key={index} entry={entry} closedLabel={closedLabel} />
+                      <HoursRow
+                        key={index}
+                        entry={entry}
+                        closedLabel={closedLabel}
+                        locale={locale}
+                      />
                     ))}
                   </div>
                 </div>

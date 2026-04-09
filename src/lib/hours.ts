@@ -3,6 +3,8 @@ import { getPayload } from "payload"
 
 import type { BusinessHour } from "@/payload-types"
 
+export { translateDayRange } from "@/lib/dayNames"
+
 type DayEntry = NonNullable<BusinessHour["days"]>[number]
 type Slot = NonNullable<DayEntry["slots"]>[number]
 
@@ -10,28 +12,6 @@ export interface MergedHoursEntry {
   days: string // e.g., "Monday - Friday" or "Saturday"
   closed: boolean
   slots: Slot[]
-}
-
-const dayTranslations: Record<string, string> = {
-  Monday: "Hétfő",
-  Tuesday: "Kedd",
-  Wednesday: "Szerda",
-  Thursday: "Csütörtök",
-  Friday: "Péntek",
-  Saturday: "Szombat",
-  Sunday: "Vasárnap",
-}
-
-/**
- * Translates an English day name or day range (e.g. "Monday - Friday")
- * into Hungarian.
- */
-export function translateDayRange(days: string): string {
-  if (days.includes(" - ")) {
-    const [start, end] = days.split(" - ")
-    return `${dayTranslations[start] || start} - ${dayTranslations[end] || end}`
-  }
-  return dayTranslations[days] || days
 }
 
 /**

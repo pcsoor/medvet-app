@@ -9,6 +9,7 @@ import type { SiteLabel } from "@/payload-types"
 import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
 import { ImageMedia } from "@/components/media/ImageMedia"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import { getLocalizedDayNames } from "@/lib/dayNames"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import {
   formatLocalDate,
@@ -17,13 +18,6 @@ import {
   parseClinicShift,
 } from "@/lib/googleCalendar"
 import { richTextConverters } from "@/utilities/richTextConverters"
-
-function parseDayNames(raw: string | null | undefined): string[] {
-  if (!raw) return ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
-  const parts = raw.split(",").map((s) => s.trim())
-  if (parts.length === 7) return parts
-  return ["Hétfő", "Kedd", "Szerda", "Csütörtök", "Péntek", "Szombat", "Vasárnap"]
-}
 
 type DoctorAvailability = {
   dayName: string
@@ -100,7 +94,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
   const doctor = result.docs[0]
   if (!doctor) return notFound()
 
-  const dayNames = parseDayNames(siteLabels.calendarDayNames)
+  const dayNames = getLocalizedDayNames(locale)
   const weeklyScheduleLabel = siteLabels.doctorWeeklySchedule ?? "E heti időpontok"
   const notAvailableLabel = siteLabels.doctorNotAvailable ?? "nem rendel"
 

@@ -10,8 +10,16 @@ import { type NavItem, NavLink } from "@/components/layout/NavLink"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import { getHref } from "@/utilities/formatLink"
 
-function MergedHoursRow({ entry, closedLabel }: { entry: MergedHoursEntry; closedLabel: string }) {
-  const dayLabel = translateDayRange(entry.days)
+function MergedHoursRow({
+  entry,
+  closedLabel,
+  locale,
+}: {
+  entry: MergedHoursEntry
+  closedLabel: string
+  locale: string
+}) {
+  const dayLabel = translateDayRange(entry.days, locale)
 
   if (entry.closed) {
     return (
@@ -132,7 +140,12 @@ export async function Footer() {
             <div className="footer__hours">
               {mergedHours.map((entry, index) => (
                 <div className="footer__hours-wrapper" key={index}>
-                  <MergedHoursRow key={index} entry={entry} closedLabel={closedLabel} />
+                  <MergedHoursRow
+                    key={index}
+                    entry={entry}
+                    closedLabel={closedLabel}
+                    locale={locale}
+                  />
                 </div>
               ))}
             </div>

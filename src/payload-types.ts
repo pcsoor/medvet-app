@@ -1247,10 +1247,6 @@ export interface BusinessHour {
  */
 export interface SiteLabel {
   id: string
-  /**
-   * A hét napjai vesszővel elválasztva, hétfőtől vasárnapig
-   */
-  calendarDayNames?: string | null
   calendarClosed?: string | null
   calendarNoSchedule?: string | null
   calendarDoctorFallbackPosition?: string | null
@@ -1485,7 +1481,6 @@ export interface BusinessHoursSelect<T extends boolean = true> {
  * via the `definition` "site-labels_select".
  */
 export interface SiteLabelsSelect<T extends boolean = true> {
-  calendarDayNames?: T
   calendarClosed?: T
   calendarNoSchedule?: T
   calendarDoctorFallbackPosition?: T

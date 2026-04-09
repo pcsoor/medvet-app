@@ -206,6 +206,28 @@ export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<
   return data
 }
 
+/**
+ * Prefetch adjacent weeks so that prev/next navigation is instant.
+ * Runs in the background — errors are silently ignored.
+ */
+export function prefetchAdjacentWeeks(currentOffset: number): void {
+  const MIN_OFFSET = -4
+  const MAX_OFFSET = 4
+  const offsets = [currentOffset - 1, currentOffset + 1].filter(
+    (o) => o >= MIN_OFFSET && o <= MAX_OFFSET,
+  )
+
+  for (const offset of offsets) {
+    const { start, end } = getWeekRange(offset)
+    const cacheKey = `${formatLocalDate(start)}/${formatLocalDate(end)}`
+    const cached = eventCache.get(cacheKey)
+    if (cached && Date.now() < cached.expiresAt) continue
+
+    // Fire-and-forget — don't block the current render
+    getCalendarEventsForWeek(offset).catch(() => {})
+  }
+}
+
 export async function getCalendarEvents() {
   try {
     const events = await getCalendarEventsForWeek(0)

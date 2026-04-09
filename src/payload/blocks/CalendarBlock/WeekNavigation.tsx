@@ -47,7 +47,9 @@ export function WeekNavigation({
       }
       const queryString = params.toString()
       startTransition(() => {
-        router.push(queryString ? `?${queryString}` : window.location.pathname, { scroll: false })
+        router.replace(queryString ? `?${queryString}` : window.location.pathname, {
+          scroll: false,
+        })
       })
     },
     [router, searchParams],
