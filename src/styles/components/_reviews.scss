@@ -1,56 +1,78 @@
 @use "../base/variables" as *;
 @use "../base/typography" as *;
 
-// Section
 .reviews {
+  padding-bottom: 0 !important;
   background-color: $primary-blue;
   overflow: hidden;
   margin-top: $spacing-16;
+
+  & .section-heading {
+    margin-bottom: 0px !important;
+  }
 }
 
-// Carousel
-.reviews-carousel__track {
+.marquee-wrapper {
   display: flex;
-  gap: $spacing-6;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: $spacing-8 calc(50% - 160px);
+  overflow: hidden;
+  user-select: none;
+  gap: 1.5rem; /* Space between the two tracks */
+  padding: 2rem 0;
+}
 
-  &::-webkit-scrollbar {
+.marquee-track {
+  display: flex;
+  flex-shrink: 0;
+  gap: 1.5rem;
+  min-width: 100%;
+  animation: scroll 80s linear infinite;
+}
+
+// Pause logic
+.marquee-wrapper:active .marquee-track {
+  animation-play-state: paused;
+}
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 768px) {
+  .marquee-wrapper {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-left: calc(50vw - 160px);
+    padding-right: calc(50vw - 160px);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .marquee-wrapper::-webkit-scrollbar {
     display: none;
   }
 
-  @media (min-width: $breakpoint-md) {
-    padding: $spacing-8 calc(50% - 180px);
+  .marquee-track {
+    animation: none !important;
+    min-width: auto;
+  }
+
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  .review-card {
+    scroll-snap-align: center;
+    width: 85vw;
+    max-width: 320px;
+    margin: 0 auto;
   }
 }
 
-// Slide
-.reviews-carousel__slide {
-  flex: 0 0 300px;
-  scroll-snap-align: center;
-  transition:
-    transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1),
-    opacity 0.4s ease;
-  opacity: 0.6;
-  transform: scale(0.95);
-  cursor: pointer;
-
-  @media (min-width: $breakpoint-md) {
-    flex: 0 0 340px;
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
   }
-
-  &--active {
-    opacity: 1;
-    transform: scale(1.03);
-
-    .review-card {
-      background: rgba(white, 0.08);
-      border-color: rgba(white, 0.2);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-    }
+  100% {
+    transform: translateX(calc(-100% - 1.5rem));
   }
 }
 
@@ -64,14 +86,15 @@
   flex-direction: column;
   gap: $spacing-5;
   height: 100%;
+  width: 400px;
   transition:
     background 0.4s ease,
     border-color 0.4s ease;
 
   &__top {
     display: flex;
-    justify-content: space-between;
     align-items: flex-start;
+    position: relative;
   }
 
   &__stars {
@@ -81,8 +104,12 @@
   }
 
   &__quote {
+    position: absolute;
+    top: -10px;
+    right: 0;
+
     font-family: $font-primary;
-    font-size: $font-size-4xl;
+    font-size: 64px;
     line-height: 1;
     color: rgba(white, 0.15);
     font-weight: $font-weight-bold;
@@ -91,7 +118,7 @@
 
   &__text {
     margin: 0;
-    color: rgba(white, 0.8);
+    color: rgba(white, 0.7);
     line-height: 1.7;
     flex: 1;
     @include text-body;
@@ -116,39 +143,5 @@
     color: rgba(white, 0.9);
     font-weight: $font-weight-semibold;
     @include text-body-sm;
-  }
-}
-
-// Controls
-.reviews-carousel__controls {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $spacing-5;
-  padding: $spacing-8 0 0;
-}
-
-.reviews-carousel__dots {
-  display: flex;
-  gap: $spacing-2;
-}
-
-.reviews-carousel__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: none;
-  background: rgba(white, 0.2);
-  padding: 0;
-  cursor: pointer;
-  transition:
-    background 0.3s ease,
-    width 0.3s ease,
-    border-radius 0.3s ease;
-
-  &--active {
-    background: $primary-gold;
-    width: 24px;
-    border-radius: 4px;
   }
 }

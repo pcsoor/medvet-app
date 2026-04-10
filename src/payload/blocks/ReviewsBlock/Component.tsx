@@ -4,7 +4,7 @@ import { getPayload, TypedLocale } from "payload"
 
 import type { Page, Review } from "@/payload-types"
 
-import { ReviewsCarousel } from "@/components/features/reviews/ReviewsCarousel"
+import { ReviewMarquee } from "@/components/features/reviews/ReviewMarquee"
 import { SectionHeading } from "@/components/ui/SectionHeading"
 
 type ReviewsBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockType: "reviews" }>
@@ -26,7 +26,7 @@ export const ReviewsBlock = async ({ heading }: ReviewsBlockProps) => {
     <section className="reviews" id="reviews">
       <div className="container">{heading && <SectionHeading heading={heading} dark />}</div>
 
-      <ReviewsCarousel reviews={docs as Review[]} />
+      <ReviewMarquee reviews={docs as Review[]} />
     </section>
   )
 }
