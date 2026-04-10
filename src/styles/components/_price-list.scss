@@ -32,7 +32,7 @@
   &__group-title-row {
     display: flex;
     align-items: center;
-    gap: $spacing-3;
+    gap: $spacing-4;
   }
 
   &__group-icon {
@@ -45,7 +45,7 @@
   &__group-name {
     font-family: $font-body;
     font-size: $font-size-base;
-    font-weight: $font-weight-bold;
+    font-weight: $font-weight-black;
     color: #2c3e50;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -87,7 +87,7 @@
     font-family: $font-body;
     font-size: 15px;
     font-weight: $font-weight-medium;
-    color: #4a5568;
+    color: rgba($primary-blue, 0.8);
     line-height: 1.5;
     flex: 0 1 auto;
   }

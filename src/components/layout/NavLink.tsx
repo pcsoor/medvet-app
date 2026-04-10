@@ -1,9 +1,12 @@
 "use client"
 
 import { animate } from "framer-motion"
+import { usePathname } from "next/navigation"
+import { useLocale } from "next-intl"
 import { useCallback, useEffect, useRef } from "react"
 
-import { useRouter, usePathname, Link, type Href, type RouterHref } from "@/i18n/routing"
+import localization from "@/i18n/localization"
+import { useRouter, Link, type Href, type RouterHref } from "@/i18n/routing"
 
 export type NavItem = {
   id: string
@@ -99,9 +102,19 @@ function waitForElementAndScroll(id: string): () => void {
   return cleanup
 }
 
+function stripLocalePrefix(pathname: string, locale: string): string {
+  if (locale === localization.defaultLocale) return pathname
+  const prefix = `/${locale}`
+  if (pathname === prefix) return "/"
+  if (pathname.startsWith(prefix + "/")) return pathname.slice(prefix.length)
+  return pathname
+}
+
 export function NavLink({ item, className, onClick, children }: NavLinkProps) {
   const router = useRouter()
-  const currentPathname = usePathname()
+  const locale = useLocale()
+  const rawPathname = usePathname()
+  const currentPathname = stripLocalePrefix(rawPathname, locale)
   const pendingScrollRef = useRef<string | null>(null)
   const cleanupRef = useRef<(() => void) | null>(null)
 
@@ -141,7 +154,7 @@ export function NavLink({ item, className, onClick, children }: NavLinkProps) {
 
   const parsed = parseHashHref(item.href)
   const isActive = parsed
-    ? false
+    ? parsed.pathname !== "/" && currentPathname === parsed.pathname
     : currentPathname === item.href || currentPathname.startsWith(item.href + "/")
 
   const combinedClassName = [className, isActive ? "is-active" : ""].filter(Boolean).join(" ")

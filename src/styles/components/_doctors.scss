@@ -287,7 +287,7 @@
 
     scrollbar-width: none;
 
-    @media (min-width: $breakpoint-md) {
+    @media (min-width: $breakpoint-lg) {
       overflow-x: visible;
       scroll-snap-type: none;
       padding-bottom: 0;
@@ -302,7 +302,7 @@
     align-items: center;
     justify-content: flex-start;
     gap: $spacing-1;
-    scroll-snap-align: start;
+    scroll-snap-align: center;
     flex: 0 0 auto;
     min-width: 90px;
     min-height: 100px;
@@ -477,6 +477,16 @@
   &__section {
     .rich-text {
       padding-top: 0;
+
+      p {
+        font-size: 18px;
+      }
+
+      @media (max-width: $breakpoint-md) {
+        p {
+          font-size: 16px;
+        }
+      }
     }
   }
 

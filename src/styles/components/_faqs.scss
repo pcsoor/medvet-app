@@ -31,12 +31,12 @@
   }
 
   &__question {
-    @include text-body-md;
-    font-weight: 500;
+    @include text-body;
+    font-weight: $font-weight-medium;
     width: 100%;
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: flex-start;
     gap: $spacing-4;
     background: none;
     border: none;

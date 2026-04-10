@@ -8,6 +8,7 @@ import { getPayload, TypedLocale } from "payload"
 import type { SiteLabel } from "@/payload-types"
 
 import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
+import { AvailabilityGrid } from "@/components/features/doctors/AvailabilityGrid"
 import { ImageMedia } from "@/components/media/ImageMedia"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
 import { getLocalizedDayNames } from "@/lib/dayNames"
@@ -140,7 +141,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                     <Clock size={14} />
                     <span>{weeklyScheduleLabel}</span>
                   </div>
-                  <div className="doctor-profile__availability-grid">
+                  <AvailabilityGrid>
                     {availability.map((day) => (
                       <div
                         key={day.dateString}
@@ -170,7 +171,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
                         )}
                       </div>
                     ))}
-                  </div>
+                  </AvailabilityGrid>
                 </div>
               )}
             </div>
