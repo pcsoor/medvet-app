@@ -24,6 +24,7 @@ export const Doctors: CollectionConfig = {
           label: "Teljes név",
           type: "text",
           required: true,
+          localized: true,
         },
         {
           name: "shortName",
@@ -43,6 +44,7 @@ export const Doctors: CollectionConfig = {
           type: "text",
           label: "Beosztás",
           required: true,
+          localized: true,
           admin: {
             width: "50%",
           },
@@ -76,11 +78,13 @@ export const Doctors: CollectionConfig = {
           type: "text",
           defaultValue: "Bemutatkozás",
           required: true,
+          localized: true,
         },
         {
           name: "introductionText",
           type: "richText",
           required: true,
+          localized: true,
         },
       ],
     },
@@ -94,6 +98,7 @@ export const Doctors: CollectionConfig = {
           type: "text",
           defaultValue: "Szakmai irányultság",
           required: true,
+          localized: true,
         },
         {
           name: "qualifications",
@@ -108,6 +113,7 @@ export const Doctors: CollectionConfig = {
               name: "qualification",
               type: "text",
               required: true,
+              localized: true,
             },
           ],
         },

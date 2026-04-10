@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
     locale,
   })
 
-  return generateMeta({ doc: page })
+  return generateMeta({ doc: page, locale })
 }
 
 const queryPageBySlug = cache(async ({ slug, locale }: { slug: string; locale: TypedLocale }) => {

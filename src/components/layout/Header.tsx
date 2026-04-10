@@ -2,7 +2,6 @@ import configPromise from "@payload-config"
 import { Calendar } from "lucide-react"
 import { getLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
-import React from "react"
 
 import { StickyHeader } from "./StickyHeader"
 

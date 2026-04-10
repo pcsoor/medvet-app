@@ -45,6 +45,7 @@ export const Contact: GlobalConfig = {
       type: "text",
       label: "Lakcím",
       required: true,
+      localized: true,
     },
     {
       name: "googleMapsUrl",

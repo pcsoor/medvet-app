@@ -1,19 +1,32 @@
 import configPromise from "@payload-config"
-import { getPayload } from "payload"
+import { getPayload, TypedLocale } from "payload"
 
-import type { Page } from "@/payload-types"
 import type { Metadata } from "next"
 
 import { mergeOpenGraph } from "@/utilities/mergeOpenGraph"
 
-export const generateMeta = async (args: { doc: Partial<Page> | null }): Promise<Metadata> => {
-  const { doc } = args
+type Doc = {
+  title?: string | null
+  name?: string | null
+  fullName?: string | null
+  slug?: string | string[] | null
+}
+
+export const generateMeta = async (args: {
+  doc: Doc | null
+  locale: string
+}): Promise<Metadata> => {
+  const { doc, locale } = args
 
   const payload = await getPayload({ config: configPromise })
-  const contact = await payload.findGlobal({ slug: "contact" })
+  const contact = await payload.findGlobal({
+    slug: "contact",
+    locale: locale as TypedLocale,
+  })
   const companyName = contact.companyName || "Med.Vet. Állatklinika"
 
-  const title = doc?.title ? doc?.title + " | " + companyName : companyName
+  const docTitle = doc?.title || doc?.name || doc?.fullName
+  const title = docTitle ? docTitle + " | " + companyName : companyName
 
   return {
     openGraph: mergeOpenGraph({

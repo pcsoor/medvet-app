@@ -29,6 +29,7 @@ export const Pages: CollectionConfig = {
           name: "title",
           type: "text",
           label: "Oldal neve",
+          localized: true,
           admin: {
             description: "Belső használatra (admin felületen jelenik meg)",
           },

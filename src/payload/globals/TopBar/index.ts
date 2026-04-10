@@ -36,6 +36,7 @@ export const TopBar: GlobalConfig = {
           label: "Link Text",
           defaultValue: "Follow Us",
           required: true,
+          localized: true,
         },
         {
           name: "url",

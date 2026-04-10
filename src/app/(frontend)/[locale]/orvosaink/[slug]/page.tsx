@@ -1,6 +1,7 @@
 import configPromise from "@payload-config"
 import { RichText } from "@payloadcms/richtext-lexical/react"
 import { Clock } from "lucide-react"
+import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getPayload, TypedLocale } from "payload"
 
@@ -17,6 +18,7 @@ import {
   getWeekRange,
   parseClinicShift,
 } from "@/lib/googleCalendar"
+import { generateMeta } from "@/utilities/generateMeta"
 import { richTextConverters } from "@/utilities/richTextConverters"
 
 type DoctorAvailability = {
@@ -81,17 +83,11 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
   const { slug, locale } = await params
   const payload = await getPayload({ config: configPromise })
 
-  const [result, siteLabels] = await Promise.all([
-    payload.find({
-      collection: "doctors",
-      depth: 2,
-      locale,
-      where: { slug: { equals: slug } },
-    }),
+  const [doctor, siteLabels] = await Promise.all([
+    queryDoctorBySlug({ slug, locale }),
     payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
   ])
 
-  const doctor = result.docs[0]
   if (!doctor) return notFound()
 
   const dayNames = getLocalizedDayNames(locale)
@@ -209,4 +205,24 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
       </div>
     </>
   )
+}
+
+export async function generateMetadata({ params }: DoctorsPageProps): Promise<Metadata> {
+  const { slug, locale } = await params
+  const service = await queryDoctorBySlug({ slug, locale })
+
+  return generateMeta({ doc: service, locale })
+}
+
+export async function queryDoctorBySlug({ slug, locale }: { slug: string; locale: string }) {
+  const payload = await getPayload({ config: configPromise })
+
+  const result = await payload.find({
+    collection: "doctors",
+    depth: 2,
+    locale: locale as TypedLocale,
+    where: { slug: { equals: slug } },
+  })
+
+  return result.docs[0] || null
 }

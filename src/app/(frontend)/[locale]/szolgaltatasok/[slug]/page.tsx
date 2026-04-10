@@ -1,5 +1,6 @@
 import configPromise from "@payload-config"
 import { RichText } from "@payloadcms/richtext-lexical/react"
+import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getPayload, TypedLocale } from "payload"
 
@@ -8,6 +9,7 @@ import { FaqSection } from "@/components/features/faq/FaqSection"
 import { ProcessesSection } from "@/components/features/process/ProcessesSection"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
 import { getDocAlternates } from "@/lib/getDocAlternates"
+import { generateMeta } from "@/utilities/generateMeta"
 import { richTextConverters } from "@/utilities/richTextConverters"
 
 type ServicePageProps = {
@@ -16,32 +18,8 @@ type ServicePageProps = {
 
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug, locale } = await params
-  const payload = await getPayload({ config: configPromise })
 
-  const result = await payload.find({
-    collection: "services",
-    depth: 2,
-    locale,
-    where: {
-      slug: {
-        equals: slug,
-      },
-      or: [
-        {
-          isVisible: {
-            equals: true,
-          },
-        },
-        {
-          isVisible: {
-            exists: false,
-          },
-        },
-      ],
-    },
-  })
-
-  const service = result.docs[0]
+  const service = await queryServiceBySlug({ slug, locale })
 
   if (!service) return notFound()
 
@@ -103,4 +81,40 @@ export default async function ServicePage({ params }: ServicePageProps) {
       </div>
     </>
   )
+}
+
+export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
+  const { slug, locale } = await params
+  const service = await queryServiceBySlug({ slug, locale })
+
+  return generateMeta({ doc: service, locale })
+}
+
+export async function queryServiceBySlug({ slug, locale }: { slug: string; locale: string }) {
+  const payload = await getPayload({ config: configPromise })
+
+  const result = await payload.find({
+    collection: "services",
+    depth: 2,
+    locale: locale as TypedLocale,
+    where: {
+      slug: {
+        equals: slug,
+      },
+      or: [
+        {
+          isVisible: {
+            equals: true,
+          },
+        },
+        {
+          isVisible: {
+            exists: false,
+          },
+        },
+      ],
+    },
+  })
+
+  return result.docs[0] || null
 }

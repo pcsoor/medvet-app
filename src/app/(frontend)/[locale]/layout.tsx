@@ -4,7 +4,7 @@ import { Poppins, Inter, DM_Sans, IBM_Plex_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
-import { getPayload } from "payload"
+import { getPayload, TypedLocale } from "payload"
 import React from "react"
 
 import "@/styles/theme.css"
@@ -44,9 +44,15 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 })
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await props.params
   const payload = await getPayload({ config: configPromise })
-  const contact = await payload.findGlobal({ slug: "contact" })
+  const contact = await payload.findGlobal({
+    slug: "contact",
+    locale: locale as TypedLocale,
+  })
 
   return {
     description: contact.companyName || "Med.Vet. Állatorvosi Rendelő",
