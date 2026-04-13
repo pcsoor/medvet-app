@@ -46,6 +46,19 @@ export const ListBlock = async ({ heading, subheading, collectionToDisplay }: Li
         : {},
   })
 
+  if (collectionToDisplay === "posts" && docs.length === 0) {
+    return (
+      <section className={`lists lists--${collectionToDisplay}`} id={collectionToDisplay || ""}>
+        <div className="container">
+          {heading && <SectionHeading heading={heading} subheading={subheading} />}
+          <p className="lists__empty">
+            {siteLabels.postsEmptyState ?? "Jelenleg nincsenek bejegyzések."}
+          </p>
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className={`lists lists--${collectionToDisplay}`} id={collectionToDisplay || ""}>
       <div className="container">

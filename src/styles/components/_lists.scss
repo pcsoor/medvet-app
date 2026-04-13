@@ -38,6 +38,13 @@
     }
   }
 
+  &__empty {
+    @include text-body-md;
+    color: $body-light-gray;
+    text-align: center;
+    padding: $spacing-12 0;
+  }
+
   &--services &__cards {
     @media (min-width: $breakpoint-md) {
       grid-auto-rows: 1fr;

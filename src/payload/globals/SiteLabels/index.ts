@@ -139,6 +139,13 @@ export const SiteLabels: GlobalConfig = {
       },
       fields: [
         {
+          name: "postsEmptyState",
+          type: "text",
+          localized: true,
+          label: "Üres állapot szövege (ha nincs bejegyzés)",
+          defaultValue: "Jelenleg nincsenek bejegyzések.",
+        },
+        {
           type: "row",
           fields: [
             {
