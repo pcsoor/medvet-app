@@ -25,15 +25,7 @@
   flex-shrink: 0;
   gap: 1.5rem;
   min-width: 100%;
-  animation: scroll 80s linear infinite;
-}
-
-// Pause logic
-.marquee-wrapper:active .marquee-track {
-  animation-play-state: paused;
-}
-.marquee-wrapper:hover .marquee-track {
-  animation-play-state: paused;
+  animation: scroll 100s linear infinite;
 }
 
 @media (max-width: 768px) {
