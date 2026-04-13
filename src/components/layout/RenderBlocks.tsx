@@ -2,6 +2,7 @@ import { Suspense } from "react"
 
 import type { Page } from "@/payload-types"
 
+import { AccordionBlockComponent } from "@/payload/blocks/AccordionBlock/Component"
 import { CalendarBlock } from "@/payload/blocks/CalendarBlock/Component"
 import { ContactSectionBlock } from "@/payload/blocks/ContactBlock/Component"
 import { ContentBlock } from "@/payload/blocks/ContentBlock/Component"
@@ -12,6 +13,7 @@ import { PriceListBlock } from "@/payload/blocks/PriceListBlock/Component"
 import { ReviewsBlock } from "@/payload/blocks/ReviewsBlock/Component"
 
 const blockComponents = {
+  accordion: AccordionBlockComponent,
   calendar: CalendarBlock,
   contactSection: ContactSectionBlock,
   content: ContentBlock,

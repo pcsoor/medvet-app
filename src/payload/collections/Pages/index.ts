@@ -1,5 +1,6 @@
 import { CollectionConfig, slugField } from "payload"
 
+import { AccordionBlock } from "@/payload/blocks/AccordionBlock"
 import { Calendar } from "@/payload/blocks/CalendarBlock"
 import { ContactSection } from "@/payload/blocks/ContactBlock"
 import { Content } from "@/payload/blocks/ContentBlock"
@@ -88,7 +89,16 @@ export const Pages: CollectionConfig = {
       admin: {
         initCollapsed: true,
       },
-      blocks: [List, Calendar, Content, ImageText, ContactSection, PriceListBlock, ReviewsBlock],
+      blocks: [
+        List,
+        Calendar,
+        Content,
+        ImageText,
+        ContactSection,
+        PriceListBlock,
+        ReviewsBlock,
+        AccordionBlock,
+      ],
     },
   ],
 }

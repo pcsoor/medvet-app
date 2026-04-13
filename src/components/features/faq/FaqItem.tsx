@@ -19,7 +19,9 @@ export function FaqItem({ question, answer }: FaqItemProps) {
   return (
     <div className={`faq ${isOpen ? "faq--open" : ""}`} onClick={handleClick}>
       <div className="faq__header">
-        <h4 className="faq__question">{question}</h4>
+        <div className="faq__question">
+          <span>{question}</span>
+        </div>
         <span className="faq__icon" aria-hidden="true">
           <svg
             width="20"

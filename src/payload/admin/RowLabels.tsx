@@ -51,6 +51,11 @@ export const SpecialDayRowLabel = () => {
   return <>Speciális nap {rowNumber}</>
 }
 
+export const AccordionItemRowLabel = () => {
+  const { data, rowNumber } = useRowLabel<{ title: string }>()
+  return <>{data.title || `Elem ${rowNumber}`}</>
+}
+
 export const LinkGroupRowLabel = () => {
   const { data, rowNumber } = useRowLabel<{ link: { label: string } }>()
   return <>{data.link?.label || `Link ${rowNumber}`}</>

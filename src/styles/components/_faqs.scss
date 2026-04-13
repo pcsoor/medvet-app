@@ -48,6 +48,12 @@
       color 0.2s ease,
       background 0.2s ease;
 
+    > span {
+      height: stretch;
+      display: flex;
+      align-items: center;
+    }
+
     &:hover {
       color: $primary-blue;
       background: rgba($background-light-gray, 0.5);
