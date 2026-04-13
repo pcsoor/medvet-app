@@ -31,7 +31,7 @@
   }
 
   &__question {
-    @include text-body;
+    @include text-body-md;
     font-weight: $font-weight-medium;
     width: 100%;
     display: flex;
@@ -101,9 +101,13 @@
   }
 
   &__answer {
-    @include text-body;
+    @include text-body-md;
     padding: $spacing-4 $spacing-2 8px $spacing-3;
     line-height: 1.75;
+
+    @media (max-width: $breakpoint-sm) {
+      font-size: 16px;
+    }
 
     &.rich-text {
       padding: $spacing-4 $spacing-6 $spacing-2 $spacing-4;
@@ -111,8 +115,12 @@
       p,
       ul,
       ol {
-        font-size: $font-size-base;
+        @include text-body-md;
         color: $body-gray;
+
+        @media (max-width: $breakpoint-sm) {
+          font-size: 16px;
+        }
       }
 
       > *:first-child {

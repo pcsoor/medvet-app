@@ -47,8 +47,12 @@
   }
 
   &__text {
-    @include text-body;
+    @include text-body-md;
     color: $body-gray;
     line-height: 1.6;
+
+    @media (max-width: $breakpoint-sm) {
+      font-size: 16px;
+    }
   }
 }
