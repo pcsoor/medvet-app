@@ -5,8 +5,10 @@ import { notFound } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
-import React from "react"
+import React, { Suspense } from "react"
 
+import { PostHogPageView } from "@/components/analytics/PostHogPageView"
+import { PostHogProvider } from "@/components/analytics/PostHogProvider"
 import "@/styles/theme.css"
 import "@/styles/main.scss"
 import { Footer } from "@/components/layout/Footer"
@@ -86,14 +88,19 @@ export default async function RootLayout(props: {
       dir={direction}
     >
       <body>
-        <NextIntlClientProvider messages={messages}>
-          <QueryProvider>
-            <TopBar />
-            <Header />
-            <main>{children}</main>
-            <Footer />
-          </QueryProvider>
-        </NextIntlClientProvider>
+        <PostHogProvider>
+          <Suspense>
+            <PostHogPageView />
+          </Suspense>
+          <NextIntlClientProvider messages={messages}>
+            <QueryProvider>
+              <TopBar />
+              <Header />
+              <main>{children}</main>
+              <Footer />
+            </QueryProvider>
+          </NextIntlClientProvider>
+        </PostHogProvider>
       </body>
     </html>
   )
