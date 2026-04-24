@@ -15,6 +15,7 @@ import { TopBar } from "@/components/layout/TopBar"
 import localization from "@/i18n/localization"
 import { Locale, routing } from "@/i18n/routing"
 import { QueryProvider } from "@/providers/QueryProviders"
+import { getServerSideURL } from "@/utilities/getURL"
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -55,6 +56,7 @@ export async function generateMetadata(props: {
   })
 
   return {
+    metadataBase: new URL(getServerSideURL()),
     description: contact.companyName || "Med.Vet. Állatorvosi Rendelő",
     title: contact.companyName || "Med.Vet. Állatorvosi Rendelő",
   }

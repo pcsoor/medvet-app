@@ -23,16 +23,20 @@ export const generateMeta = async (args: {
     slug: "contact",
     locale: locale as TypedLocale,
   })
-  const companyName = contact.companyName || "Med.Vet. Állatklinika"
+  const companyName = contact.companyName || "Med.Vet. Állatorvosi Rendelő"
 
   const docTitle = doc?.title || doc?.name || doc?.fullName
   const title = docTitle ? docTitle + " | " + companyName : companyName
 
+  const slug = Array.isArray(doc?.slug) ? doc?.slug.join("/") : doc?.slug || "/"
+  const url = slug === "home" ? "/" : `/${slug}`
+
   return {
+    description: title,
     openGraph: mergeOpenGraph({
-      description: "",
+      description: title,
       title,
-      url: Array.isArray(doc?.slug) ? doc?.slug.join("/") : "/",
+      url,
     }),
     title,
   }

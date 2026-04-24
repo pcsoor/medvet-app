@@ -4,14 +4,14 @@ import type { Metadata } from "next"
 
 const defaultOpenGraph: Metadata["openGraph"] = {
   type: "website",
-  description: "An open-source website built with Payload and Next.js.",
+  description: "Med.Vet. Állatorvosi Rendelő – állatorvosi rendelő Budapesten.",
   images: [
     {
-      url: `${getServerSideURL()}/website-template-OG.webp`,
+      url: `${getServerSideURL()}/api/og`,
     },
   ],
-  siteName: "Payload Website Template",
-  title: "Payload Website Template",
+  siteName: "Med.Vet. Állatorvosi Rendelő",
+  title: "Med.Vet. Állatorvosi Rendelő",
 }
 
 export const mergeOpenGraph = (og?: Metadata["openGraph"]): Metadata["openGraph"] => {

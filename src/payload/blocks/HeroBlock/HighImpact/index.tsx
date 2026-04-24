@@ -20,7 +20,7 @@ export const HighImpactHero: FunctionComponent<Page["hero"]> = ({
       <div className="container">
         {image && typeof image === "object" && (
           <div className="hero-highimpact__background-image">
-            <Media resource={image} fill />
+            <Media resource={image} fill priority />
             <div className="overlay overlay--hero" />
           </div>
         )}
