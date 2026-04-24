@@ -9,7 +9,12 @@ Sentry.init({
   enabled: process.env.NODE_ENV === "production",
 
   // Define how likely traces are sampled. Adjust this value in production, or use tracesSampler for greater control.
-  tracesSampleRate: 0.1,
+  tracesSampleRate: 0.2,
   enableLogs: true,
   sendDefaultPii: false,
+
+  beforeSendTransaction(event) {
+    if (event.transaction?.startsWith("/admin")) return null
+    return event
+  },
 })
