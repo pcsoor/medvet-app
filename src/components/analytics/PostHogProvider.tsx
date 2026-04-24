@@ -3,6 +3,8 @@
 import { PostHogProvider as PHProvider } from "posthog-js/react"
 
 export function PostHogProvider({ children }: { children: React.ReactNode }) {
+  console.log("PostHog key:", process.env.NEXT_PUBLIC_POSTHOG_KEY)
+  console.log("PostHog host:", process.env.NEXT_PUBLIC_POSTHOG_HOST)
   return (
     <PHProvider
       apiKey={process.env.NEXT_PUBLIC_POSTHOG_KEY!}
