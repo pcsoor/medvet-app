@@ -1,17 +1,12 @@
 import { LinkJSXConverter } from "@payloadcms/richtext-lexical/react"
 
-import type { SerializedLinkNode } from "@payloadcms/richtext-lexical"
+import type { SerializedAutoLinkNode, SerializedLinkNode } from "@payloadcms/richtext-lexical"
 import type { JSXConvertersFunction } from "@payloadcms/richtext-lexical/react"
 
-/**
- * Custom JSX converters for Payload's Lexical RichText component.
- *
- * Resolves internal document links (e.g. pages) to proper frontend URLs
- * using the same slug → path convention as the rest of the site.
- */
 function isEmptyParagraph(node: { children?: Array<Record<string, unknown>> }): boolean {
   if (!node.children || node.children.length === 0) return true
   return node.children.every((child) => {
+    if (child.type === "link" || child.type === "autolink") return false
     const text = child.text
     return typeof text !== "string" || !text.trim()
   })
@@ -22,6 +17,14 @@ export const richTextConverters: JSXConvertersFunction = ({ defaultConverters })
   paragraph: ({ node, nodesToJSX }) => {
     if (isEmptyParagraph(node)) return null
     return <p>{nodesToJSX({ nodes: node.children })}</p>
+  },
+  autolink: ({ node, nodesToJSX }) => {
+    const url = (node as SerializedAutoLinkNode).fields?.url ?? "#"
+    return (
+      <a href={url} target="_blank" rel="noopener noreferrer">
+        {nodesToJSX({ nodes: node.children })}
+      </a>
+    )
   },
   ...LinkJSXConverter({
     internalDocToHref: ({ linkNode }: { linkNode: SerializedLinkNode }) => {
@@ -34,7 +37,6 @@ export const richTextConverters: JSXConvertersFunction = ({ defaultConverters })
         return slug === "home" ? "/" : `/${slug}`
       }
 
-      // Unpopulated relationship (just an ID) — can't resolve without a fetch
       return "#"
     },
   }),
