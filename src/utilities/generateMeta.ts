@@ -10,6 +10,10 @@ type Doc = {
   name?: string | null
   fullName?: string | null
   slug?: string | string[] | null
+  meta?: {
+    title?: string | null
+    description?: string | null
+  }
 }
 
 export const generateMeta = async (args: {
@@ -25,16 +29,26 @@ export const generateMeta = async (args: {
   })
   const companyName = contact.companyName || "Med.Vet. Állatorvosi Rendelő"
 
-  const docTitle = doc?.title || doc?.name || doc?.fullName
-  const title = docTitle ? docTitle + " | " + companyName : companyName
-
   const slug = Array.isArray(doc?.slug) ? doc?.slug.join("/") : doc?.slug || "/"
+  const isHomePage = slug === "home" || slug === "index" || slug === "/"
   const url = slug === "home" ? "/" : `/${slug}`
 
+  const docTitle = doc?.meta?.title || doc?.title || doc?.name || doc?.fullName
+
+  let title = companyName
+
+  if (isHomePage) {
+    title = doc?.meta?.title ? doc.meta.title : `${companyName} | Szívvel az állatokért`
+  } else if (docTitle) {
+    title = `${docTitle} | ${companyName}`
+  }
+
+  const description = doc?.meta?.description || title
+
   return {
-    description: title,
+    description: description,
     openGraph: mergeOpenGraph({
-      description: title,
+      description: description,
       title,
       url,
     }),

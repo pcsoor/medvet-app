@@ -506,6 +506,14 @@ export interface Service {
         }[]
       | null
   }
+  meta?: {
+    title?: string | null
+    description?: string | null
+    /**
+     * Maximum upload file size: 12MB. Recommended file size for images is <500KB.
+     */
+    image?: (string | null) | Media
+  }
   updatedAt: string
   createdAt: string
 }
@@ -984,6 +992,13 @@ export interface ServicesSelect<T extends boolean = true> {
               answer?: T
               id?: T
             }
+      }
+  meta?:
+    | T
+    | {
+        title?: T
+        description?: T
+        image?: T
       }
   updatedAt?: T
   createdAt?: T

@@ -62,11 +62,21 @@ export default buildConfig({
   sharp,
   plugins: [
     seoPlugin({
-      collections: ["pages"],
+      collections: ["pages", "services"],
       uploadsCollection: "media",
-      generateTitle: ({ doc }) => `${doc.title || ""}`,
-      generateDescription: ({ doc }) => doc.title || "",
       tabbedUI: true,
+
+      generateTitle: ({ doc }) => {
+        const title = doc.title || ""
+        if (title === "Kezdőlap" || title === "Home") {
+          return "Med.Vet. Állatorvosi Rendelő | Szívvel az állatokért"
+        }
+        return `${title} | Med.Vet. Állatorvosi Rendelő`
+      },
+
+      generateDescription: () => {
+        return "Tapasztalt állatorvosaink modern eszközökkel és nagy szeretettel várják kedvencét a Med.Vet. Állatorvosi Rendelőben a 13. kerületben."
+      },
     }),
     s3Storage({
       collections: {
