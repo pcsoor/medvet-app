@@ -1,7 +1,18 @@
 import { CollectionConfig } from "payload"
+import slugify from "slugify"
 
 export const Reviews: CollectionConfig = {
   slug: "reviews",
+  hooks: {
+    beforeChange: [
+      ({ data }) => {
+        if (data?.slug) {
+          data.slug = slugify(data.slug, { locale: "hu", lower: true, strict: true })
+        }
+        return data
+      },
+    ],
+  },
   labels: {
     singular: "Review",
     plural: "Reviews",

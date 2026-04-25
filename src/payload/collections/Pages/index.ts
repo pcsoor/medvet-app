@@ -1,4 +1,5 @@
 import { CollectionConfig, slugField } from "payload"
+import slugify from "slugify"
 
 import { AccordionBlock } from "@/payload/blocks/AccordionBlock"
 import { Calendar } from "@/payload/blocks/CalendarBlock"
@@ -12,6 +13,16 @@ import { ReviewsBlock } from "@/payload/blocks/ReviewsBlock"
 
 export const Pages: CollectionConfig = {
   slug: "pages",
+  hooks: {
+    beforeChange: [
+      ({ data }) => {
+        if (data?.slug) {
+          data.slug = slugify(data.slug, { locale: "hu", lower: true, strict: true })
+        }
+        return data
+      },
+    ],
+  },
   labels: {
     singular: "Oldal",
     plural: "Oldalak",

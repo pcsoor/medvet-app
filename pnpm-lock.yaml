@@ -106,6 +106,9 @@ importers:
       sharp:
         specifier: 0.34.2
         version: 0.34.2
+      slugify:
+        specifier: ^1.6.9
+        version: 1.6.9
       tailwind-merge:
         specifier: ^3.4.0
         version: 3.5.0
@@ -10830,6 +10833,13 @@ packages:
       }
     engines: { node: ">=8" }
 
+  slugify@1.6.9:
+    resolution:
+      {
+        integrity: sha512-vZ7rfeehZui7wQs438JXBckYLkIIdfHOXsaVEUMyS5fHo1483l1bMdo0EDSWYclY0yZKFOipDy4KHuKs6ssvdg==,
+      }
+    engines: { node: ">=8.0.0" }
+
   sonic-boom@4.2.1:
     resolution:
       {
@@ -19653,6 +19663,8 @@ snapshots:
   sisteransi@1.0.5: {}
 
   slash@3.0.0: {}
+
+  slugify@1.6.9: {}
 
   sonic-boom@4.2.1:
     dependencies:

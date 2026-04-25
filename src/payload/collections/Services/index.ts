@@ -1,10 +1,21 @@
 import { lexicalEditor } from "@payloadcms/richtext-lexical"
 import { CollectionConfig, slugField } from "payload"
+import slugify from "slugify"
 
 import { Hero } from "@/payload/blocks/HeroBlock"
 
 export const Services: CollectionConfig = {
   slug: "services",
+  hooks: {
+    beforeChange: [
+      ({ data }) => {
+        if (data?.slug) {
+          data.slug = slugify(data.slug, { locale: "hu", lower: true, strict: true })
+        }
+        return data
+      },
+    ],
+  },
   labels: {
     singular: "Szolgáltatás",
     plural: "Szolgáltatások",
