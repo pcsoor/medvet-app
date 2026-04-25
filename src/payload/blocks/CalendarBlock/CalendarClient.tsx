@@ -111,9 +111,13 @@ export function CalendarClient({ locale, scrollToDate }: CalendarClientProps) {
                     return (
                       <div
                         key={`spacer-${cellIndex}`}
-                        className={`calendar-slot-spacer${isAfternoon ? " is-afternoon" : ""}`}
-                        aria-hidden="true"
-                      />
+                        className={`calendar-slot-card is-empty${isAfternoon ? " is-afternoon" : ""}`}
+                      >
+                        <span className="calendar-slot-time">
+                          {isAfternoon ? navLabels.afternoonLabel : navLabels.morningLabel}
+                        </span>
+                        <span className="calendar-no-shift-text">{navLabels.noScheduleLabel}</span>
+                      </div>
                     )
                   }
 
@@ -159,7 +163,9 @@ export function CalendarClient({ locale, scrollToDate }: CalendarClientProps) {
                           )
                         })}
                         {doctors.length === 0 && (
-                          <div className="calendar-no-doctor">{navLabels.noScheduleLabel}</div>
+                          <span className="calendar-no-shift-text">
+                            {navLabels.noScheduleLabel}
+                          </span>
                         )}
                       </div>
                     </div>

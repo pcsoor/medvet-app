@@ -18,6 +18,14 @@ function getLocalTodayString(): string {
   return `${year}-${month}-${day}`
 }
 
+function getMondayOfWeek(offset: number): string {
+  const now = new Date()
+  const day = now.getDay()
+  const monday = new Date(now)
+  monday.setDate(now.getDate() - (day === 0 ? 6 : day - 1) + offset * 7)
+  return `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, "0")}-${String(monday.getDate()).padStart(2, "0")}`
+}
+
 export function CalendarGrid({
   dateStrings,
   slotRows,
@@ -27,6 +35,8 @@ export function CalendarGrid({
 }: CalendarGridProps) {
   const gridRef = useRef<HTMLDivElement>(null)
   const prevOffsetRef = useRef(weekOffset)
+  const hasInitialScrolled = useRef(false)
+  const scrollPendingRef = useRef<number | null>(null)
   const [activeDay, setActiveDay] = useState(0)
 
   const updateActiveDay = useCallback(() => {
@@ -56,6 +66,7 @@ export function CalendarGrid({
     grid.scrollLeft += columnLeft - gridLeft
   }, [])
 
+  // Animation only — no scroll logic, no dateStrings dependency
   useEffect(() => {
     const grid = gridRef.current
     if (!grid) return
@@ -64,6 +75,7 @@ export function CalendarGrid({
     prevOffsetRef.current = weekOffset
 
     if (prevOffset === weekOffset) return
+    console.log("1. animation fired, weekOffset:", weekOffset)
 
     const direction = weekOffset > prevOffset ? 1 : -1
     const slideDistance = direction * 40
@@ -79,17 +91,7 @@ export function CalendarGrid({
     grid.style.opacity = "1"
     grid.style.transform = "translateX(0)"
 
-    const todayString = getLocalTodayString()
-    const targetDate = scrollToDate || (dateStrings.includes(todayString) ? todayString : null)
-    const targetColumn = targetDate
-      ? grid.querySelector<HTMLElement>(`.calendar-day-column[data-date="${targetDate}"]`)
-      : null
-
-    if (targetColumn) {
-      scrollToColumn(grid, targetColumn)
-    } else {
-      grid.scrollLeft = 0
-    }
+    scrollPendingRef.current = weekOffset
 
     const timer = setTimeout(() => {
       grid.style.transition = ""
@@ -98,7 +100,7 @@ export function CalendarGrid({
     }, duration)
 
     return () => clearTimeout(timer)
-  }, [weekOffset, scrollToDate, dateStrings, scrollToColumn])
+  }, [weekOffset])
 
   useEffect(() => {
     const grid = gridRef.current
@@ -109,28 +111,44 @@ export function CalendarGrid({
       `.calendar-day-column[data-date="${todayString}"]`,
     )
 
-    if (!todayColumn) return
-
     const marked: Element[] = []
-
-    const header = todayColumn.querySelector(".calendar-day-header")
-    if (header) {
-      header.classList.add("is-today")
-      marked.push(header)
+    if (todayColumn) {
+      const header = todayColumn.querySelector(".calendar-day-header")
+      if (header) {
+        header.classList.add("is-today")
+        marked.push(header)
+      }
+      todayColumn.querySelectorAll(".calendar-slot-card").forEach((card) => {
+        card.classList.add("is-today")
+        marked.push(card)
+      })
     }
 
-    const slotCards = todayColumn.querySelectorAll(".calendar-slot-card")
-    slotCards.forEach((card) => {
-      card.classList.add("is-today")
-      marked.push(card)
-    })
+    if (
+      scrollPendingRef.current !== null &&
+      scrollPendingRef.current === weekOffset &&
+      dateStrings[0] === getMondayOfWeek(weekOffset)
+    ) {
+      scrollPendingRef.current = null
+      const targetDate = scrollToDate || (dateStrings.includes(todayString) ? todayString : null)
+      const targetColumn = targetDate
+        ? grid.querySelector<HTMLElement>(`.calendar-day-column[data-date="${targetDate}"]`)
+        : null
 
-    scrollToColumn(grid, todayColumn)
+      if (targetColumn) {
+        scrollToColumn(grid, targetColumn)
+      } else {
+        grid.scrollLeft = 0
+      }
+    } else if (!hasInitialScrolled.current) {
+      if (todayColumn) scrollToColumn(grid, todayColumn)
+      hasInitialScrolled.current = true
+    }
 
     return () => {
       marked.forEach((el) => el.classList.remove("is-today"))
     }
-  }, [dateStrings, scrollToColumn])
+  }, [dateStrings, weekOffset, scrollToDate, scrollToColumn])
 
   return (
     <>

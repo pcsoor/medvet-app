@@ -141,6 +141,20 @@
   }
 }
 
+.calendar-slot-shift-label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.5;
+  margin-bottom: 0.25rem;
+}
+
+.calendar-no-shift-text {
+  font-size: 0.85rem;
+  opacity: 0.4;
+}
+
 .calendar-row-labels {
   display: grid;
   grid-row: 1 / -1;
