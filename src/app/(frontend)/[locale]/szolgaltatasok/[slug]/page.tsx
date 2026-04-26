@@ -7,10 +7,14 @@ import { getPayload, TypedLocale } from "payload"
 import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
 import { FaqSection } from "@/components/features/faq/FaqSection"
 import { ProcessesSection } from "@/components/features/process/ProcessesSection"
+import { JsonLd } from "@/components/seo/JsonLd"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import localization from "@/i18n/localization"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import { generateMeta } from "@/utilities/generateMeta"
+import { getServerSideURL } from "@/utilities/getURL"
 import { richTextConverters } from "@/utilities/richTextConverters"
+import { buildFaqPageLd, buildMedicalProcedureLd } from "@/utilities/structuredData"
 
 type ServicePageProps = {
   params: Promise<{ slug: string; locale: TypedLocale }>
@@ -23,6 +27,20 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   if (!service) return notFound()
 
+  const payload = await getPayload({ config: configPromise })
+  const contact = await payload.findGlobal({ slug: "contact", locale })
+
+  const procedureLd = buildMedicalProcedureLd({
+    service,
+    locale: locale as "hu" | "en",
+    defaultLocale: localization.defaultLocale as "hu" | "en",
+    siteUrl: getServerSideURL(),
+    orgName: contact.companyName,
+  })
+  const faqLd = service.faqSection?.questions
+    ? buildFaqPageLd({ questions: service.faqSection.questions })
+    : null
+
   const alternates = await getDocAlternates({
     collection: "services",
     id: service.id,
@@ -32,6 +50,8 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   return (
     <>
+      <JsonLd id="ld-procedure" data={procedureLd} />
+      {faqLd && <JsonLd id="ld-faq" data={faqLd} />}
       <SetAlternateLocales alternates={alternates} />
       <div className="service-page-header">
         <div className="container">

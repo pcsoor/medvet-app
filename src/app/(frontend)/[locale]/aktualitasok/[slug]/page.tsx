@@ -3,10 +3,14 @@ import { RichText } from "@payloadcms/richtext-lexical/react"
 import { notFound } from "next/navigation"
 import { getPayload, TypedLocale } from "payload"
 
+import { JsonLd } from "@/components/seo/JsonLd"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import localization from "@/i18n/localization"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
+import { getServerSideURL } from "@/utilities/getURL"
 import { richTextConverters } from "@/utilities/richTextConverters"
+import { buildBlogPostingLd } from "@/utilities/structuredData"
 
 type BlogPageProps = {
   params: Promise<{ slug: string; locale: TypedLocale }>
@@ -43,6 +47,16 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   if (!post) return notFound()
 
+  const contact = await payload.findGlobal({ slug: "contact", locale })
+
+  const articleLd = buildBlogPostingLd({
+    post,
+    locale: locale as "hu" | "en",
+    defaultLocale: localization.defaultLocale as "hu" | "en",
+    siteUrl: getServerSideURL(),
+    orgName: contact.companyName,
+  })
+
   const alternates = await getDocAlternates({
     collection: "posts",
     id: post.id,
@@ -52,6 +66,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   return (
     <>
+      <JsonLd id="ld-article" data={articleLd} />
       <SetAlternateLocales alternates={alternates} />
       <RenderHero {...post.hero} />
       <div className="blog-content">

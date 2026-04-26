@@ -14,10 +14,12 @@ import "@/styles/main.scss"
 import { Footer } from "@/components/layout/Footer"
 import { Header } from "@/components/layout/Header"
 import { TopBar } from "@/components/layout/TopBar"
+import { JsonLd } from "@/components/seo/JsonLd"
 import localization from "@/i18n/localization"
 import { Locale, routing } from "@/i18n/routing"
 import { QueryProvider } from "@/providers/QueryProviders"
 import { getServerSideURL } from "@/utilities/getURL"
+import { buildVeterinaryCareLd } from "@/utilities/structuredData"
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -81,6 +83,28 @@ export default async function RootLayout(props: {
   setRequestLocale(validLocale)
   const messages = await getMessages()
 
+  const payload = await getPayload({ config: configPromise })
+  const [contact, businessHours, reviewsResult] = await Promise.all([
+    payload.findGlobal({ slug: "contact", locale: validLocale as TypedLocale }),
+    payload.findGlobal({ slug: "business-hours", locale: validLocale as TypedLocale }),
+    payload.find({
+      collection: "reviews",
+      locale: validLocale as TypedLocale,
+      depth: 0,
+      limit: 100,
+      where: { isVisible: { not_equals: false } },
+    }),
+  ])
+
+  const orgLd = buildVeterinaryCareLd({
+    contact,
+    businessHours,
+    reviews: reviewsResult.docs,
+    locale: validLocale as "hu" | "en",
+    defaultLocale: localization.defaultLocale as "hu" | "en",
+    siteUrl: getServerSideURL(),
+  })
+
   return (
     <html
       lang={validLocale}
@@ -88,6 +112,7 @@ export default async function RootLayout(props: {
       dir={direction}
     >
       <body>
+        <JsonLd id="ld-organization" data={orgLd} />
         <PostHogProvider>
           <Suspense>
             <PostHogPageView />

@@ -10,7 +10,9 @@ import type { SiteLabel } from "@/payload-types"
 import { BusinessHoursCard } from "@/components/features/business-hours/BusinessHoursCard"
 import { AvailabilityGrid } from "@/components/features/doctors/AvailabilityGrid"
 import { ImageMedia } from "@/components/media/ImageMedia"
+import { JsonLd } from "@/components/seo/JsonLd"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import localization from "@/i18n/localization"
 import { getLocalizedDayNames } from "@/lib/dayNames"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import {
@@ -21,7 +23,9 @@ import {
   parseClinicShift,
 } from "@/lib/googleCalendar"
 import { generateMeta } from "@/utilities/generateMeta"
+import { getServerSideURL } from "@/utilities/getURL"
 import { richTextConverters } from "@/utilities/richTextConverters"
+import { buildPhysicianLd } from "@/utilities/structuredData"
 
 type DoctorAvailability = {
   dayName: string
@@ -85,12 +89,21 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
   const { slug, locale } = await params
   const payload = await getPayload({ config: configPromise })
 
-  const [doctor, siteLabels] = await Promise.all([
+  const [doctor, siteLabels, contact] = await Promise.all([
     queryDoctorBySlug({ slug, locale }),
     payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
+    payload.findGlobal({ slug: "contact", locale }),
   ])
 
   if (!doctor) return notFound()
+
+  const physicianLd = buildPhysicianLd({
+    doctor,
+    locale: locale as "hu" | "en",
+    defaultLocale: localization.defaultLocale as "hu" | "en",
+    siteUrl: getServerSideURL(),
+    orgName: contact.companyName,
+  })
 
   const dayNames = getLocalizedDayNames(locale)
   const weeklyScheduleLabel = siteLabels.doctorWeeklySchedule ?? "E heti időpontok"
@@ -109,6 +122,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
 
   return (
     <>
+      <JsonLd id="ld-physician" data={physicianLd} />
       <SetAlternateLocales alternates={alternates} />
       <div className="doctor-profile">
         <header className="doctor-profile__hero">
