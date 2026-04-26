@@ -1,5 +1,7 @@
 "use client"
 
+import { TZDate } from "@date-fns/tz"
+import { addWeeks, format, startOfWeek } from "date-fns"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 interface CalendarGridProps {
@@ -10,20 +12,17 @@ interface CalendarGridProps {
   children: React.ReactNode
 }
 
-function getLocalTodayString(): string {
-  const now = new Date()
-  const year = now.getFullYear()
-  const month = String(now.getMonth() + 1).padStart(2, "0")
-  const day = String(now.getDate()).padStart(2, "0")
-  return `${year}-${month}-${day}`
+const CLINIC_TIMEZONE = "Europe/Budapest"
+
+function getClinicTodayString(): string {
+  return format(new TZDate(new Date(), CLINIC_TIMEZONE), "yyyy-MM-dd")
 }
 
 function getMondayOfWeek(offset: number): string {
-  const now = new Date()
-  const day = now.getDay()
-  const monday = new Date(now)
-  monday.setDate(now.getDate() - (day === 0 ? 6 : day - 1) + offset * 7)
-  return `${monday.getFullYear()}-${String(monday.getMonth() + 1).padStart(2, "0")}-${String(monday.getDate()).padStart(2, "0")}`
+  return format(
+    addWeeks(startOfWeek(new TZDate(new Date(), CLINIC_TIMEZONE), { weekStartsOn: 1 }), offset),
+    "yyyy-MM-dd",
+  )
 }
 
 export function CalendarGrid({
@@ -106,7 +105,7 @@ export function CalendarGrid({
     const grid = gridRef.current
     if (!grid) return
 
-    const todayString = getLocalTodayString()
+    const todayString = getClinicTodayString()
     const todayColumn = grid.querySelector<HTMLElement>(
       `.calendar-day-column[data-date="${todayString}"]`,
     )

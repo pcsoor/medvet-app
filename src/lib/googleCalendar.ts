@@ -1,3 +1,5 @@
+import { TZDate } from "@date-fns/tz"
+import { addDays, addWeeks, endOfDay, format, startOfDay, startOfWeek } from "date-fns"
 import { google, calendar_v3 } from "googleapis"
 
 import { ParsedShift } from "@/types/calendar"
@@ -87,20 +89,14 @@ export function formatLocalDate(date: Date): string {
   return `${year}-${month}-${day}`
 }
 
+export function getClinicToday(): string {
+  return format(new TZDate(new Date(), TIMEZONE), "yyyy-MM-dd")
+}
+
 export function getWeekRange(weekOffset: number = 0): { start: Date; end: Date } {
-  const now = new Date()
-  const currentDay = now.getDay()
-  const mondayOffset = currentDay === 0 ? -6 : 1 - currentDay
-
-  const startOfWeek = new Date(now)
-  startOfWeek.setDate(now.getDate() + mondayOffset + weekOffset * 7)
-  startOfWeek.setHours(0, 0, 0, 0)
-
-  const endOfWeek = new Date(startOfWeek)
-  endOfWeek.setDate(startOfWeek.getDate() + 6)
-  endOfWeek.setHours(23, 59, 59, 999)
-
-  return { start: startOfWeek, end: endOfWeek }
+  const now = new TZDate(new Date(), TIMEZONE)
+  const weekStart = addWeeks(startOfWeek(now, { weekStartsOn: 1 }), weekOffset)
+  return { start: startOfDay(weekStart), end: endOfDay(addDays(weekStart, 6)) }
 }
 
 export function formatWeekRange(start: Date, end: Date): string {
@@ -227,7 +223,7 @@ export function prefetchAdjacentWeeks(currentOffset: number): void {
 export async function getCalendarEvents() {
   try {
     const events = await getCalendarEventsForWeek(0)
-    const today = formatLocalDate(new Date())
+    const today = getClinicToday()
     return events.filter((e) => e.date === today)
   } catch (error) {
     console.error("Error fetching Google Calendar events:", error)

@@ -16,6 +16,7 @@ import { getDocAlternates } from "@/lib/getDocAlternates"
 import {
   formatLocalDate,
   getCalendarEventsForWeek,
+  getClinicToday,
   getWeekRange,
   parseClinicShift,
 } from "@/lib/googleCalendar"
@@ -42,7 +43,7 @@ async function getDoctorWeeklyAvailability(
   }
 
   const { start: weekStart } = getWeekRange(0)
-  const today = formatLocalDate(new Date())
+  const today = getClinicToday()
 
   return dayNames.map((dayName, index) => {
     const date = new Date(weekStart)

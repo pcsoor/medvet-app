@@ -22,6 +22,7 @@
     "format": "prettier"
   },
   "dependencies": {
+    "@date-fns/tz": "^1.4.1",
     "@next/eslint-plugin-next": "^16.2.2",
     "@payloadcms/db-mongodb": "3.81.0",
     "@payloadcms/db-postgres": "^3.81.0",

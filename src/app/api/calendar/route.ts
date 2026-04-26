@@ -1,3 +1,4 @@
+import { TZDate } from "@date-fns/tz"
 import { addWeeks, startOfWeek, addDays, format } from "date-fns"
 import { hu, enUS } from "date-fns/locale"
 import { NextResponse } from "next/server"
@@ -53,7 +54,7 @@ export async function GET(request: Request) {
     const doctorFallbackPosition = siteLabels?.calendarDoctorFallbackPosition ?? "Állatorvos"
 
     const dateLocale = locale === "hu" ? hu : enUS
-    const now = new Date()
+    const now = new TZDate(new Date(), "Europe/Budapest")
     const weekStart = addWeeks(startOfWeek(now, { weekStartsOn: 1 }), weekOffset)
     const weekEnd = addDays(weekStart, 6)
 
