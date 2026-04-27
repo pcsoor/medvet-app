@@ -19,7 +19,8 @@
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --no-experimental-strip-types\" pnpm exec playwright test",
     "test:int": "cross-env NODE_OPTIONS=--no-deprecation vitest run --config ./vitest.config.mts",
     "typecheck": "tsc --noEmit",
-    "format": "prettier"
+    "format": "prettier",
+    "email": "email dev --dir src/emails --port 3001"
   },
   "dependencies": {
     "@date-fns/tz": "^1.4.1",
@@ -33,6 +34,8 @@
     "@payloadcms/ui": "3.81.0",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-popover": "^1.1.15",
+    "@react-email/components": "1.0.12",
+    "@react-email/render": "^2.0.7",
     "@sentry/nextjs": "10",
     "@splidejs/react-splide": "^0.7.12",
     "@splidejs/splide": "^4.1.4",
@@ -55,6 +58,7 @@
     "posthog-js": "^1.372.1",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-email": "6.0.0",
     "resend": "^6.9.2",
     "sharp": "0.34.2",
     "slugify": "^1.6.9",
@@ -63,6 +67,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
     "@playwright/test": "1.56.1",
+    "@react-email/ui": "6.0.0",
     "@tanstack/eslint-plugin-query": "^5.97.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",

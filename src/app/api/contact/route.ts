@@ -1,5 +1,8 @@
+import { render } from "@react-email/render"
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
+
+import ContactNotification from "@/emails/ContactNotification"
 
 let resend: Resend | null = null
 
@@ -36,20 +39,14 @@ export async function POST(request: Request) {
       )
     }
 
+    const html = await render(ContactNotification({ name, email, phone, subject, message }))
+
     await getResendClient().emails.send({
-      from: `${process.env.RESEND_FROM_EMAIL || "noreply@medvet.hu"}`,
+      from: process.env.RESEND_FROM_EMAIL || "noreply@medvet.hu",
       to: contactEmail,
       replyTo: email,
-      subject: `${subject}`,
-      html: `
-        <h2>Új üzenet a weboldalról</h2>
-        <p><strong>Név:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        ${phone ? `<p><strong>Telefon:</strong> ${phone}</p>` : ""}
-        <p><strong>Tárgy:</strong> ${subject}</p>
-        <hr />
-        <p>${message.replace(/\n/g, "<br />")}</p>
-      `,
+      subject,
+      html,
     })
 
     return NextResponse.json({ success: true })
