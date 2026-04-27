@@ -1,0 +1,108 @@
+/* Trigger */
+.special-day-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  margin-top: -2px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  color: #64748b;
+  background: #eef2f7;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.special-day-trigger:hover {
+  background: #dbe3ee;
+  color: #334155;
+}
+
+.special-day-trigger[data-state="open"] {
+  background: #1e293b;
+  color: #fff;
+}
+
+.special-day-trigger:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Panel */
+.special-day-panel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 8px 6px 8px 14px;
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 10px;
+  box-shadow:
+    0 12px 28px -8px rgba(15, 23, 42, 0.35),
+    0 4px 10px -4px rgba(15, 23, 42, 0.18);
+  font-size: 13px;
+  line-height: 1.4;
+  z-index: 100;
+  animation: specialDayFade 140ms ease-out;
+}
+
+.special-day-panel-text {
+  flex: 1;
+  word-break: break-word;
+}
+
+.special-day-close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(248, 250, 252, 0.65);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.special-day-close:hover,
+.special-day-close:focus-visible {
+  background: rgba(248, 250, 252, 0.12);
+  color: #fff;
+  outline: none;
+}
+
+.special-day-arrow {
+  fill: #1e293b;
+}
+
+@keyframes specialDayFade {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 641px) {
+  .calendar-day-header {
+    position: relative;
+  }
+
+  .calendar-day-header .special-day-trigger {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+}

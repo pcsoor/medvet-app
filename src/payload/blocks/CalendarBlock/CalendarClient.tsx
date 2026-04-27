@@ -5,6 +5,7 @@ import { Clock, Loader2 } from "lucide-react"
 import { useState } from "react"
 
 import { CalendarGrid } from "./CalendarGrid"
+import { SpecialDayPopover } from "./SpecialDayPopover"
 import { WeekNavigation } from "./WeekNavigation"
 
 import { Link } from "@/i18n/routing"
@@ -93,11 +94,7 @@ export function CalendarClient({ locale, scrollToDate }: CalendarClientProps) {
               <div className={`calendar-day-header${day.specialLabel ? " is-special" : ""}`}>
                 <span className="calendar-day-name">{day.dayName}</span>
                 <span className="calendar-day-date">{day.dateDay}</span>
-                {day.specialLabel && (
-                  <span className="calendar-special-info" title={day.specialLabel}>
-                    i
-                  </span>
-                )}
+                {day.specialLabel && <SpecialDayPopover label={day.specialLabel} />}
               </div>
 
               {day.isClosed ? (
