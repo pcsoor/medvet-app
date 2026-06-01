@@ -15,8 +15,9 @@ import { SetAlternateLocales } from "@/contexts/AlternateLocales"
 import localization from "@/i18n/localization"
 import { getLocalizedDayNames } from "@/lib/dayNames"
 import { getDocAlternates } from "@/lib/getDocAlternates"
+import { addDays, format } from "date-fns"
+
 import {
-  formatLocalDate,
   getCalendarEventsForWeek,
   getClinicToday,
   getWeekRange,
@@ -50,9 +51,8 @@ async function getDoctorWeeklyAvailability(
   const today = getClinicToday()
 
   return dayNames.map((dayName, index) => {
-    const date = new Date(weekStart)
-    date.setDate(weekStart.getDate() + index)
-    const dateString = formatLocalDate(date)
+    const date = addDays(weekStart, index)
+    const dateString = format(date, "yyyy-MM-dd")
 
     const dayEvents = events.filter((e) => e.date === dateString)
     const shifts: string[] = []
