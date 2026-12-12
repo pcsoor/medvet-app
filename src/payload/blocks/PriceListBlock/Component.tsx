@@ -1,10 +1,10 @@
-import configPromise from "@payload-config"
 import { getLocale } from "next-intl/server"
-import { getPayload, TypedLocale } from "payload"
+import { TypedLocale } from "payload"
 
 import type { PriceList } from "@/payload-types"
 
 import { Media } from "@/components/media"
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 
 type PriceGroup = NonNullable<PriceList["groups"]>[number]
 type PriceItem = NonNullable<PriceGroup["items"]>[number]
@@ -44,9 +44,8 @@ function formatPrice(raw: string): string {
 
 export const PriceListBlock = async () => {
   const locale = (await getLocale()) as TypedLocale
-  const payload = await getPayload({ config: configPromise })
 
-  const priceList = await payload.findGlobal({
+  const priceList = await getCachedGlobal({
     slug: "price-list",
     locale,
   })

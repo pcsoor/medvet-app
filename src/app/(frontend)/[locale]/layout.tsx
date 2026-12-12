@@ -1,7 +1,6 @@
 import configPromise from "@payload-config"
 import { Metadata } from "next"
 import { Poppins, Inter, DM_Sans, IBM_Plex_Mono } from "next/font/google"
-import { notFound } from "next/navigation"
 import { NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
 import { getPayload, TypedLocale } from "payload"
@@ -15,8 +14,10 @@ import { Footer } from "@/components/layout/Footer"
 import { Header } from "@/components/layout/Header"
 import { TopBar } from "@/components/layout/TopBar"
 import { JsonLd } from "@/components/seo/JsonLd"
+import { assertLocale } from "@/i18n/assertLocale"
 import localization from "@/i18n/localization"
 import { Locale, routing } from "@/i18n/routing"
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { QueryProvider } from "@/providers/QueryProviders"
 import { getServerSideURL } from "@/utilities/getURL"
 import { buildVeterinaryCareLd } from "@/utilities/structuredData"
@@ -53,8 +54,8 @@ export async function generateMetadata(props: {
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await props.params
-  const payload = await getPayload({ config: configPromise })
-  const contact = await payload.findGlobal({
+  assertLocale(locale)
+  const contact = await getCachedGlobal({
     slug: "contact",
     locale: locale as TypedLocale,
   })
@@ -72,21 +73,18 @@ export default async function RootLayout(props: {
 }) {
   const { children, params } = props
   const { locale } = await params
+  assertLocale(locale)
   const validLocale = locale as Locale
   const currentLocale = localization.locales.find((location) => location.code === validLocale)
   const direction = currentLocale?.rtl ? "rtl" : "ltr"
-
-  if (!routing.locales.includes(validLocale)) {
-    notFound()
-  }
 
   setRequestLocale(validLocale)
   const messages = await getMessages()
 
   const payload = await getPayload({ config: configPromise })
   const [contact, businessHours, reviewsResult] = await Promise.all([
-    payload.findGlobal({ slug: "contact", locale: validLocale as TypedLocale }),
-    payload.findGlobal({ slug: "business-hours", locale: validLocale as TypedLocale }),
+    getCachedGlobal({ slug: "contact", locale: validLocale as TypedLocale }),
+    getCachedGlobal({ slug: "business-hours", locale: validLocale as TypedLocale }),
     payload.find({
       collection: "reviews",
       locale: validLocale as TypedLocale,

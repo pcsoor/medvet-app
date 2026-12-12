@@ -1,5 +1,6 @@
 import configPromise from "@payload-config"
 import { RichText } from "@payloadcms/richtext-lexical/react"
+import { addDays, format } from "date-fns"
 import { Clock } from "lucide-react"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
@@ -12,11 +13,11 @@ import { AvailabilityGrid } from "@/components/features/doctors/AvailabilityGrid
 import { ImageMedia } from "@/components/media/ImageMedia"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import { assertLocale } from "@/i18n/assertLocale"
 import localization from "@/i18n/localization"
 import { getLocalizedDayNames } from "@/lib/dayNames"
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { getDocAlternates } from "@/lib/getDocAlternates"
-import { addDays, format } from "date-fns"
-
 import {
   getCalendarEventsForWeek,
   getClinicToday,
@@ -87,12 +88,12 @@ type DoctorsPageProps = {
 
 export default async function DoctorPage({ params }: DoctorsPageProps) {
   const { slug, locale } = await params
-  const payload = await getPayload({ config: configPromise })
+  assertLocale(locale)
 
   const [doctor, siteLabels, contact] = await Promise.all([
     queryDoctorBySlug({ slug, locale }),
-    payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
-    payload.findGlobal({ slug: "contact", locale }),
+    getCachedGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
+    getCachedGlobal({ slug: "contact", locale }),
   ])
 
   if (!doctor) return notFound()
@@ -225,6 +226,7 @@ export default async function DoctorPage({ params }: DoctorsPageProps) {
 
 export async function generateMetadata({ params }: DoctorsPageProps): Promise<Metadata> {
   const { slug, locale } = await params
+  assertLocale(locale)
   const service = await queryDoctorBySlug({ slug, locale })
 
   return generateMeta({ doc: service, locale })

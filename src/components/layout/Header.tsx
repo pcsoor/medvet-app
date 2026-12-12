@@ -1,7 +1,6 @@
-import configPromise from "@payload-config"
 import { Calendar } from "lucide-react"
 import { getLocale } from "next-intl/server"
-import { getPayload, TypedLocale } from "payload"
+import { TypedLocale } from "payload"
 
 import { StickyHeader } from "./StickyHeader"
 
@@ -9,6 +8,7 @@ import { LogoLink } from "@/components/layout/LogoLink"
 import { MobileMenu } from "@/components/layout/MobileMenu"
 import { NavLink, type NavItem } from "@/components/layout/NavLink"
 import { Button } from "@/components/ui/Button"
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { getLocalizedUrl } from "@/lib/getLocalizedUrl"
 import { type SiteLabel } from "@/payload-types"
 import { getHref } from "@/utilities/formatLink"
@@ -16,11 +16,10 @@ import { isMediaObject } from "@/utilities/media"
 
 export async function Header() {
   const locale = (await getLocale()) as TypedLocale
-  const payload = await getPayload({ config: configPromise })
 
   const [headerData, siteLabels] = await Promise.all([
-    payload.findGlobal({ slug: "header", depth: 1, locale }),
-    payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
+    getCachedGlobal({ slug: "header", depth: 1, locale }),
+    getCachedGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
   ])
 
   const { logo, links, cta } = headerData

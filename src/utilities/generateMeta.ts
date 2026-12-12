@@ -1,8 +1,8 @@
-import configPromise from "@payload-config"
-import { getPayload, TypedLocale } from "payload"
+import { TypedLocale } from "payload"
 
 import type { Metadata } from "next"
 
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { mergeOpenGraph } from "@/utilities/mergeOpenGraph"
 
 type Doc = {
@@ -22,8 +22,7 @@ export const generateMeta = async (args: {
 }): Promise<Metadata> => {
   const { doc, locale } = args
 
-  const payload = await getPayload({ config: configPromise })
-  const contact = await payload.findGlobal({
+  const contact = await getCachedGlobal({
     slug: "contact",
     locale: locale as TypedLocale,
   })

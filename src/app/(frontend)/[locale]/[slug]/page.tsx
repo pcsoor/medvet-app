@@ -8,6 +8,7 @@ import { cache } from "react"
 import { PageHeader } from "@/components/layout/PageHeader"
 import { RenderBlocks } from "@/components/layout/RenderBlocks"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import { assertLocale } from "@/i18n/assertLocale"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { generateMeta } from "@/utilities/generateMeta"
@@ -24,6 +25,7 @@ type Args = {
 
 export default async function Page({ params, searchParams: searchParamsPromise }: Args) {
   const { slug = "home", locale } = await params
+  assertLocale(locale)
   const searchParams = await searchParamsPromise
   const decodedSlug = decodeURIComponent(slug)
 
@@ -66,6 +68,7 @@ export default async function Page({ params, searchParams: searchParamsPromise }
 
 export async function generateMetadata({ params }: Args): Promise<Metadata> {
   const { slug = "home", locale } = await params
+  assertLocale(locale)
   const decodedSlug = decodeURIComponent(slug)
   const page = await queryPageBySlug({
     slug: decodedSlug,

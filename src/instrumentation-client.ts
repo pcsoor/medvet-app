@@ -4,9 +4,13 @@
 
 import * as Sentry from "@sentry/nextjs"
 
+import { getSentryEnvironment, IGNORED_CLIENT_ERRORS } from "@/lib/sentryEnvironment"
+
 Sentry.init({
   dsn: "https://c12c7f14eab90b786fe9700e7d47793a@o4511135696814080.ingest.de.sentry.io/4511135704416336",
   enabled: process.env.NODE_ENV === "production",
+  environment: getSentryEnvironment(),
+  ignoreErrors: IGNORED_CLIENT_ERRORS,
 
   tracesSampleRate: 0.2,
   enableLogs: true,
