@@ -6,6 +6,16 @@
   position: sticky;
   top: 0;
   z-index: 100;
+
+  // While stuck, the wrapper keeps its full height (see StickyHeader.tsx) and the
+  // part below the shrunken header is empty. Let clicks pass through that area.
+  &--stuck {
+    pointer-events: none;
+
+    .header {
+      pointer-events: auto;
+    }
+  }
 }
 
 .header {
