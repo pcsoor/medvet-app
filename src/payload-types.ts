@@ -592,6 +592,10 @@ export interface Post {
   generateSlug?: boolean | null;
   slug: string;
   /**
+   * Az URL módosításához kattints a fenti „Feloldás” gombra, írd át, majd mentsd. A „Generálás” gomb a címből készít újat. A régi címek itt jelennek meg, és automatikusan az új címre irányítanak.
+   */
+  previousSlugs?: string[] | null;
+  /**
    * Kisebb szám = előrébb jelenik meg
    */
   sortOrder?: number | null;
@@ -1061,6 +1065,7 @@ export interface PostsSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;
+  previousSlugs?: T;
   sortOrder?: T;
   isVisible?: T;
   publishedAt?: T;

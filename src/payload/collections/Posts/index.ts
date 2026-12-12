@@ -1,20 +1,16 @@
 import { lexicalEditor } from "@payloadcms/richtext-lexical"
 import { CollectionConfig, slugField } from "payload"
-import slugify from "slugify"
+
+import { rememberPreviousSlug } from "./rememberPreviousSlug"
 
 import { Hero } from "@/payload/blocks/HeroBlock"
+import { normalizeSlug, slugifyField } from "@/utilities/toSlug"
 
 export const Posts: CollectionConfig = {
   slug: "posts",
   hooks: {
-    beforeChange: [
-      ({ data }) => {
-        if (data?.slug) {
-          data.slug = slugify(data.slug, { locale: "hu", lower: true, strict: true })
-        }
-        return data
-      },
-    ],
+    // Order matters: normalize first, then compare with the saved slug.
+    beforeChange: [normalizeSlug, rememberPreviousSlug],
   },
   labels: {
     singular: "Bejegyzés",
@@ -43,7 +39,27 @@ export const Posts: CollectionConfig = {
               label: "Cím",
               required: true,
             },
-            slugField(),
+            slugField({
+              slugify: slugifyField,
+              overrides: (row) => {
+                const slug = row.fields[1]
+                if (slug && "name" in slug) slug.label = "URL (slug)"
+                return row
+              },
+            }),
+            {
+              name: "previousSlugs",
+              type: "text",
+              hasMany: true,
+              index: true,
+              label: "Korábbi URL-ek",
+              admin: {
+                position: "sidebar",
+                readOnly: true,
+                description:
+                  "Az URL módosításához kattints a fenti „Feloldás” gombra, írd át, majd mentsd. A „Generálás” gomb a címből készít újat. A régi címek itt jelennek meg, és automatikusan az új címre irányítanak.",
+              },
+            },
             {
               type: "row",
               fields: [

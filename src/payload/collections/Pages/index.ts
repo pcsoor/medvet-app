@@ -1,5 +1,4 @@
 import { CollectionConfig, slugField } from "payload"
-import slugify from "slugify"
 
 import { AccordionBlock } from "@/payload/blocks/AccordionBlock"
 import { Calendar } from "@/payload/blocks/CalendarBlock"
@@ -10,18 +9,12 @@ import { ImageText } from "@/payload/blocks/ImageTextBlock"
 import { List } from "@/payload/blocks/ListBlock"
 import { PriceListBlock } from "@/payload/blocks/PriceListBlock"
 import { ReviewsBlock } from "@/payload/blocks/ReviewsBlock"
+import { normalizeSlug, slugifyField } from "@/utilities/toSlug"
 
 export const Pages: CollectionConfig = {
   slug: "pages",
   hooks: {
-    beforeChange: [
-      ({ data }) => {
-        if (data?.slug) {
-          data.slug = slugify(data.slug, { locale: "hu", lower: true, strict: true })
-        }
-        return data
-      },
-    ],
+    beforeChange: [normalizeSlug],
   },
   labels: {
     singular: "Oldal",
@@ -46,7 +39,7 @@ export const Pages: CollectionConfig = {
             description: "Belső használatra (admin felületen jelenik meg)",
           },
         },
-        slugField({ localized: true }),
+        slugField({ localized: true, slugify: slugifyField }),
       ],
     },
     Hero,
