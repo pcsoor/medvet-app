@@ -40,5 +40,16 @@ export const Media: CollectionConfig = {
   ],
   upload: {
     staticDir: path.resolve(process.cwd(), "media"),
+    handlers: [
+      // Crawlers request URLs such as /api/media/file/photo.png\\\ (copied from
+      // escaped JSON). Payload rejects those filenames, but the S3 adapter turns
+      // that rejection into a 500. Answer 404 before the request reaches it.
+      // Runs before the S3 handler, which the storage plugin appends after this one.
+      (_req, { params: { filename } }) => {
+        if (/[\\/]/.test(filename)) {
+          return new Response(null, { status: 404, statusText: "Not Found" })
+        }
+      },
+    ],
   },
 }

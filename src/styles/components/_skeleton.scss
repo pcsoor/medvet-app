@@ -8,9 +8,14 @@
 
 .loading-spinner {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   padding: 4rem 1rem;
+  // Fill the screen so the footer stays below the fold while the page streams in.
+  // A short spinner put the footer in view, and it jumped down when the content
+  // arrived (layout shift of 0.66 on the doctor pages in Sentry).
+  min-height: 100vh;
+  min-height: 100dvh;
 
   &__icon {
     width: 32px;
