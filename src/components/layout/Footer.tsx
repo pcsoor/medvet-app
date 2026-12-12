@@ -1,12 +1,12 @@
-import configPromise from "@payload-config"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { getLocale } from "next-intl/server"
-import { getPayload, TypedLocale } from "payload"
+import { TypedLocale } from "payload"
 
 import type { BusinessHour, Contact, Footer as FooterType, SiteLabel } from "@/payload-types"
 
 import { DeveloperLink } from "@/components/layout/DeveloperLink"
 import { type NavItem, NavLink } from "@/components/layout/NavLink"
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 import { getHref } from "@/utilities/formatLink"
 
@@ -56,13 +56,12 @@ function MergedHoursRow({
 
 export async function Footer() {
   const locale = (await getLocale()) as TypedLocale
-  const payload = await getPayload({ config: configPromise })
 
   const [footerData, contactData, businessHoursData, siteLabels] = await Promise.all([
-    payload.findGlobal({ slug: "footer", depth: 1, locale }) as Promise<FooterType>,
-    payload.findGlobal({ slug: "contact", depth: 1, locale }) as Promise<Contact>,
-    payload.findGlobal({ slug: "business-hours", depth: 1, locale }) as Promise<BusinessHour>,
-    payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
+    getCachedGlobal({ slug: "footer", depth: 1, locale }) as Promise<FooterType>,
+    getCachedGlobal({ slug: "contact", depth: 1, locale }) as Promise<Contact>,
+    getCachedGlobal({ slug: "business-hours", depth: 1, locale }) as Promise<BusinessHour>,
+    getCachedGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
   ])
 
   const {

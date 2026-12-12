@@ -5,7 +5,9 @@ import { getPayload, TypedLocale } from "payload"
 
 import { JsonLd } from "@/components/seo/JsonLd"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import { assertLocale } from "@/i18n/assertLocale"
 import localization from "@/i18n/localization"
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { getServerSideURL } from "@/utilities/getURL"
@@ -18,6 +20,7 @@ type BlogPageProps = {
 
 export default async function BlogPage({ params }: BlogPageProps) {
   const { slug, locale } = await params
+  assertLocale(locale)
   const payload = await getPayload({ config: configPromise })
 
   const result = await payload.find({
@@ -47,7 +50,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   if (!post) return notFound()
 
-  const contact = await payload.findGlobal({ slug: "contact", locale })
+  const contact = await getCachedGlobal({ slug: "contact", locale })
 
   const articleLd = buildBlogPostingLd({
     post,

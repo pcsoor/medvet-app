@@ -1,12 +1,12 @@
-import configPromise from "@payload-config"
 import { Clock, Mail, MapPin, Phone } from "lucide-react"
 import { getLocale } from "next-intl/server"
-import { getPayload, TypedLocale } from "payload"
+import { TypedLocale } from "payload"
 
 import { ContactForm } from "./ContactForm"
 
 import type { BusinessHour, Contact, SiteLabel } from "@/payload-types"
 
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { mergeBusinessHours, translateDayRange, type MergedHoursEntry } from "@/lib/hours"
 
 interface ContactSectionProps {
@@ -59,12 +59,11 @@ function HoursRow({
 
 export async function ContactSectionBlock({ mapZoom }: ContactSectionProps) {
   const locale = (await getLocale()) as TypedLocale
-  const payload = await getPayload({ config: configPromise })
 
   const [contactData, businessHoursData, siteLabels] = await Promise.all([
-    payload.findGlobal({ slug: "contact", depth: 1, locale }) as Promise<Contact>,
-    payload.findGlobal({ slug: "business-hours", depth: 1, locale }) as Promise<BusinessHour>,
-    payload.findGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
+    getCachedGlobal({ slug: "contact", depth: 1, locale }) as Promise<Contact>,
+    getCachedGlobal({ slug: "business-hours", depth: 1, locale }) as Promise<BusinessHour>,
+    getCachedGlobal({ slug: "site-labels", locale }) as Promise<SiteLabel>,
   ])
 
   const {

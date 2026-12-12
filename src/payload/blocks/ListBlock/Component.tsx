@@ -9,6 +9,7 @@ import { DoctorCard } from "@/components/features/doctors/DoctorCard"
 import { ServiceCard } from "@/components/features/services/ServiceCard"
 import { StaggeredChildren } from "@/components/ui/animations/StaggeredChildren"
 import { SectionHeading } from "@/components/ui/SectionHeading"
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 
 type ListBlockProps = Extract<NonNullable<Page["layout"]>[number], { blockType: "list" }>
 
@@ -16,7 +17,7 @@ export const ListBlock = async ({ heading, subheading, collectionToDisplay }: Li
   const locale = (await getLocale()) as TypedLocale
   const payload = await getPayload({ config: configPromise })
 
-  const siteLabels = (await payload.findGlobal({ slug: "site-labels", locale })) as SiteLabel
+  const siteLabels = (await getCachedGlobal({ slug: "site-labels", locale })) as SiteLabel
 
   const { docs } = await payload.find({
     collection: collectionToDisplay as "services" | "doctors" | "posts",

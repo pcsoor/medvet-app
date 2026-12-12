@@ -1,20 +1,19 @@
-import configPromise from "@payload-config"
 import { MapPin, Phone } from "lucide-react"
 import { getLocale } from "next-intl/server"
-import { getPayload, TypedLocale } from "payload"
+import { TypedLocale } from "payload"
 
 import type { Contact, TopBar as TopBarType } from "@/payload-types"
 
 import { LocaleSwitcher } from "@/components/features/locale-switcher/LocaleSwitcher"
 import { Media } from "@/components/media"
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 
 export async function TopBar() {
   const locale = (await getLocale()) as TypedLocale
-  const payload = await getPayload({ config: configPromise })
 
   const [topBarData, contactData] = await Promise.all([
-    payload.findGlobal({ slug: "top-bar", locale }) as Promise<TopBarType>,
-    payload.findGlobal({ slug: "contact", locale }) as Promise<Contact>,
+    getCachedGlobal({ slug: "top-bar", locale }) as Promise<TopBarType>,
+    getCachedGlobal({ slug: "contact", locale }) as Promise<Contact>,
   ])
 
   if (!topBarData?.isEnabled) return null

@@ -9,7 +9,9 @@ import { FaqSection } from "@/components/features/faq/FaqSection"
 import { ProcessesSection } from "@/components/features/process/ProcessesSection"
 import { JsonLd } from "@/components/seo/JsonLd"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import { assertLocale } from "@/i18n/assertLocale"
 import localization from "@/i18n/localization"
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import { generateMeta } from "@/utilities/generateMeta"
 import { getServerSideURL } from "@/utilities/getURL"
@@ -22,13 +24,13 @@ type ServicePageProps = {
 
 export default async function ServicePage({ params }: ServicePageProps) {
   const { slug, locale } = await params
+  assertLocale(locale)
 
   const service = await queryServiceBySlug({ slug, locale })
 
   if (!service) return notFound()
 
-  const payload = await getPayload({ config: configPromise })
-  const contact = await payload.findGlobal({ slug: "contact", locale })
+  const contact = await getCachedGlobal({ slug: "contact", locale })
 
   const procedureLd = buildMedicalProcedureLd({
     service,
@@ -105,6 +107,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
 export async function generateMetadata({ params }: ServicePageProps): Promise<Metadata> {
   const { slug, locale } = await params
+  assertLocale(locale)
   const service = await queryServiceBySlug({ slug, locale })
 
   return generateMeta({ doc: service, locale })

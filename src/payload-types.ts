@@ -326,17 +326,8 @@ export interface Page {
             blockName?: string | null;
             blockType: 'contactSection';
           }
-        | {
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'priceList';
-          }
-        | {
-            heading?: string | null;
-            id?: string | null;
-            blockName?: string | null;
-            blockType: 'reviews';
-          }
+        | PriceListBlock
+        | ReviewsBlock
         | {
             /**
              * Ha be van jelölve, az összes elem összecsukva jelenik meg
@@ -379,6 +370,25 @@ export interface Page {
   };
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PriceListBlock".
+ */
+export interface PriceListBlock {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'priceList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReviewsBlock".
+ */
+export interface ReviewsBlock {
+  heading?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'reviews';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -882,19 +892,8 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
-        priceList?:
-          | T
-          | {
-              id?: T;
-              blockName?: T;
-            };
-        reviews?:
-          | T
-          | {
-              heading?: T;
-              id?: T;
-              blockName?: T;
-            };
+        priceList?: T | PriceListBlockSelect<T>;
+        reviews?: T | ReviewsBlockSelect<T>;
         accordion?:
           | T
           | {
@@ -919,6 +918,23 @@ export interface PagesSelect<T extends boolean = true> {
       };
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PriceListBlock_select".
+ */
+export interface PriceListBlockSelect<T extends boolean = true> {
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ReviewsBlock_select".
+ */
+export interface ReviewsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  id?: T;
+  blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
