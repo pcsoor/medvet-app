@@ -38,7 +38,7 @@
     "@sentry/nextjs": "^10.78.0",
     "@splidejs/react-splide": "^0.7.12",
     "@splidejs/splide": "^4.1.4",
-    "@tailwindcss/postcss": "^4.1.18",
+    "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/typography": "^0.5.19",
     "@tanstack/react-query": "^5.97.0",
     "clsx": "^2.1.1",
@@ -54,10 +54,10 @@
     "next-intl": "^4.9.0",
     "next-plausible": "^4.0.0",
     "payload": "3.96.0",
-    "posthog-js": "^1.372.1",
+    "posthog-js": "^1.458.9",
     "react": "19.2.9",
     "react-dom": "19.2.9",
-    "react-email": "6.0.0",
+    "react-email": "6.11.20",
     "resend": "^6.9.2",
     "sharp": "0.35.6",
     "slugify": "^1.6.9",
@@ -66,7 +66,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",
     "@playwright/test": "1.56.1",
-    "@react-email/ui": "6.0.0",
+    "@react-email/ui": "6.11.20",
     "@tanstack/eslint-plugin-query": "^5.97.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
@@ -88,10 +88,10 @@
     "jsdom": "26.1.0",
     "playwright": "1.56.1",
     "playwright-core": "1.56.1",
-    "postcss": "^8.5.6",
+    "postcss": "^8.5.35",
     "prettier": "^3.4.2",
     "sass": "^1.97.1",
-    "tailwindcss": "^4.1.18",
+    "tailwindcss": "^4.3.5",
     "ts-node": "^10.9.2",
     "typescript": "5.7.3",
     "typescript-eslint": "^8.58.0",
@@ -107,6 +107,22 @@
       "sharp",
       "esbuild",
       "unrs-resolver"
-    ]
+    ],
+    "overrides": {
+      "brace-expansion@^1": "^1.1.20",
+      "brace-expansion@^5": "^5.0.11",
+      "browserslist@^4": "^4.28.7",
+      "cross-spawn@^7": "^7.1.1",
+      "dompurify@^3": "^3.5.0",
+      "engine.io@^6": "^6.6.13",
+      "fast-uri@^3": "^3.1.7",
+      "fast-xml-builder@^1": "^1.1.7",
+      "immutable@^4": "^4.3.9",
+      "immutable@^5": "^5.1.8",
+      "js-yaml@^4": "^4.3.2",
+      "socket.io-parser@^4": "^4.2.7",
+      "source-map-js@^1": "^1.2.2",
+      "ws@^8": "^8.23.0"
+    }
   }
 }
