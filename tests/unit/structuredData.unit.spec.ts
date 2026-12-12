@@ -350,6 +350,9 @@ describe("buildMedicalProcedureLd", () => {
       sectionLabel: "Áttekintés",
       longDescription: makeRichText("Hosszabb leírás"),
     },
+    hero: { type: "none" },
+    processSection: { sectionLabel: "Folyamat" },
+    faqSection: { sectionLabel: "GYIK" },
     updatedAt: "2025-01-01T00:00:00Z",
     createdAt: "2025-01-01T00:00:00Z",
   } as Service
