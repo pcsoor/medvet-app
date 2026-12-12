@@ -1,5 +1,5 @@
 import { withPayload } from "@payloadcms/next/withPayload"
-import { withSentryConfig } from "@sentry/nextjs"
+import { withSentryConfig } from "@sentry/nextjs/config"
 import createNextIntlPlugin from "next-intl/plugin"
 
 const withNextIntl = createNextIntlPlugin()
@@ -22,9 +22,6 @@ const nextConfig = {
         ],
       },
     ]
-  },
-  eslint: {
-    dirs: ["src"],
   },
   images: {
     localPatterns: [
