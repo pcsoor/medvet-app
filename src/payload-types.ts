@@ -1252,6 +1252,24 @@ export interface Contact {
    */
   googleMapsUrl?: string | null;
   /**
+   * A rendelő Google cégprofilja (Google Térkép → a rendelő → Megosztás → Link másolása), Facebook, Instagram stb. Így a Google tudja, hogy ezek ugyanahhoz a rendelőhöz tartoznak.
+   */
+  profileLinks?:
+    | {
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Google Térképen jobb klikk a rendelő bejáratára: az első sor két száma közül az első (pl. 47.5170).
+   */
+  latitude?: number | null;
+  /**
+   * Ugyanabból a sorból a második szám (pl. 19.0530).
+   */
+  longitude?: number | null;
+  foundingYear?: number | null;
+  /**
    * A fejlesztő linkjére történt kattintások száma
    */
   developerLinkClicks?: number | null;
@@ -1497,6 +1515,15 @@ export interface ContactSelect<T extends boolean = true> {
   email?: T;
   address?: T;
   googleMapsUrl?: T;
+  profileLinks?:
+    | T
+    | {
+        url?: T;
+        id?: T;
+      };
+  latitude?: T;
+  longitude?: T;
+  foundingYear?: T;
   developerLinkClicks?: T;
   formHeading?: T;
   formSuccessMessage?: T;

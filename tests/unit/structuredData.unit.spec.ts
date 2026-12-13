@@ -239,6 +239,70 @@ describe("buildVeterinaryCareLd", () => {
     expect((review[0].author as Record<string, string>).name).toBe("Anna")
   })
 
+  it("adds local SEO details: split address, geo, district, sameAs, founding year", () => {
+    const ld = buildVeterinaryCareLd({
+      contact: {
+        ...makeContact(),
+        address: "1136 Budapest, Tátra utca 25.",
+        googleMapsUrl: "https://www.google.com/maps/place/X/@47.517,19.053,17z",
+        profileLinks: [
+          { id: "1", url: "https://maps.app.goo.gl/abc" },
+          { id: "2", url: "https://www.facebook.com/medvet" },
+        ],
+        foundingYear: 1997,
+      } as Contact,
+      businessHours: null,
+      locale: "hu",
+      defaultLocale: "hu",
+      siteUrl: SITE,
+      // Same Facebook link from the Top Bar is listed once; junk is ignored.
+      extraSameAs: ["https://www.facebook.com/medvet", "not a url", undefined],
+    })
+
+    expect(ld.address).toMatchObject({
+      postalCode: "1136",
+      addressLocality: "Budapest",
+      streetAddress: "Tátra utca 25.",
+      addressCountry: "HU",
+    })
+    expect(ld.geo).toEqual({ "@type": "GeoCoordinates", latitude: 47.517, longitude: 19.053 })
+    expect(ld.areaServed).toEqual([
+      { "@type": "AdministrativeArea", name: "Budapest XIII. kerülete" },
+      { "@type": "City", name: "Budapest" },
+    ])
+    expect(ld.sameAs).toEqual(["https://maps.app.goo.gl/abc", "https://www.facebook.com/medvet"])
+    expect(ld.foundingDate).toBe("1997")
+  })
+
+  it("prefers coordinates entered in the admin over the Maps link", () => {
+    const ld = buildVeterinaryCareLd({
+      contact: {
+        ...makeContact(),
+        googleMapsUrl: "https://www.google.com/maps/@1.5,2.5,17z",
+        latitude: 47.5171,
+        longitude: 19.0532,
+      } as Contact,
+      businessHours: null,
+      locale: "hu",
+      defaultLocale: "hu",
+      siteUrl: SITE,
+    })
+    expect(ld.geo).toEqual({ "@type": "GeoCoordinates", latitude: 47.5171, longitude: 19.0532 })
+  })
+
+  it("omits geo, sameAs and foundingDate when unknown", () => {
+    const ld = buildVeterinaryCareLd({
+      contact: makeContact(),
+      businessHours: null,
+      locale: "hu",
+      defaultLocale: "hu",
+      siteUrl: SITE,
+    })
+    expect(ld).not.toHaveProperty("geo")
+    expect(ld).not.toHaveProperty("sameAs")
+    expect(ld).not.toHaveProperty("foundingDate")
+  })
+
   it("uses the en locale prefix in the home URL", () => {
     const ld = buildVeterinaryCareLd({
       contact: makeContact(),
