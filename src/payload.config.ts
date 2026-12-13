@@ -45,6 +45,13 @@ export default buildConfig({
     importMap: {
       baseDir: path.resolve(dirname),
     },
+    // Show the clinic's icon in the admin's browser tab instead of Payload's.
+    meta: {
+      icons: [
+        { rel: "icon", type: "image/png", url: "/icon.png" },
+        { rel: "apple-touch-icon", type: "image/png", url: "/apple-icon.png" },
+      ],
+    },
   },
   globals: [TopBar, Header, Footer, Contact, BusinessHours, SiteLabels, PriceList],
   collections: [Index, Media, Pages, Services, Doctors, Posts, Reviews],
