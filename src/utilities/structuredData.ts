@@ -1,5 +1,6 @@
 import type { BusinessHour, Contact, Doctor, Media, Post, Review, Service } from "@/payload-types"
 
+import { coordinatesFromMapsUrl, parseHungarianAddress } from "@/utilities/localSeo"
 import { isMediaObject } from "@/utilities/media"
 
 type Locale = "hu" | "en"
@@ -133,6 +134,22 @@ function buildReviews(reviews: Review[] | undefined, siteUrl: string) {
   }))
 }
 
+function buildGeo(contact: Contact) {
+  const coords =
+    typeof contact.latitude === "number" && typeof contact.longitude === "number"
+      ? { latitude: contact.latitude, longitude: contact.longitude }
+      : coordinatesFromMapsUrl(contact.googleMapsUrl)
+  return coords ? { "@type": "GeoCoordinates", ...coords } : undefined
+}
+
+function buildSameAs(contact: Contact, extra: (string | null | undefined)[] = []) {
+  const links = [...(contact.profileLinks ?? []).map((p) => p.url), ...extra]
+    .map((url) => url?.trim())
+    .filter((url): url is string => !!url && /^https?:\/\//.test(url))
+  const unique = [...new Set(links)]
+  return unique.length ? unique : undefined
+}
+
 export function buildVeterinaryCareLd(args: {
   contact: Contact
   businessHours: BusinessHour | null
@@ -141,8 +158,11 @@ export function buildVeterinaryCareLd(args: {
   defaultLocale: Locale
   siteUrl: string
   logoUrl?: string
+  /** More profile links to list in sameAs, e.g. the Top Bar's social media link. */
+  extraSameAs?: (string | null | undefined)[]
 }) {
-  const { contact, businessHours, reviews, locale, defaultLocale, siteUrl, logoUrl } = args
+  const { contact, businessHours, reviews, locale, defaultLocale, siteUrl, logoUrl, extraSameAs } =
+    args
   const homePath = localizedPath(locale, defaultLocale, "/")
   const url = absoluteUrl(siteUrl, homePath)
 
@@ -156,16 +176,24 @@ export function buildVeterinaryCareLd(args: {
     email: contact.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: contact.address,
+      ...parseHungarianAddress(contact.address),
       addressCountry: "HU",
     },
+    geo: buildGeo(contact),
     hasMap: contact.googleMapsUrl || undefined,
+    sameAs: buildSameAs(contact, extraSameAs),
+    foundingDate: contact.foundingYear ? String(contact.foundingYear) : undefined,
     image: logoUrl,
     logo: logoUrl,
     openingHoursSpecification: buildOpeningHours(businessHours),
     aggregateRating: buildAggregateRating(reviews),
     review: buildReviews(reviews, siteUrl),
-    areaServed: "HU",
+    // The district matters for local searches such as "állatorvos 13. kerület";
+    // "HU" told Google the clinic serves the whole country.
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Budapest XIII. kerülete" },
+      { "@type": "City", name: "Budapest" },
+    ],
     inLanguage: locale,
   }
 

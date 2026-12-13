@@ -110,7 +110,7 @@ export async function generateMetadata({ params }: ServicePageProps): Promise<Me
   assertLocale(locale)
   const service = await queryServiceBySlug({ slug, locale })
 
-  return generateMeta({ doc: service, locale })
+  return generateMeta({ doc: service, locale, kind: "service" })
 }
 
 export async function queryServiceBySlug({ slug, locale }: { slug: string; locale: string }) {

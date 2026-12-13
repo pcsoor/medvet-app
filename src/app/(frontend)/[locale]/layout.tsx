@@ -20,6 +20,7 @@ import { Locale, routing } from "@/i18n/routing"
 import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { QueryProvider } from "@/providers/QueryProviders"
 import { getServerSideURL } from "@/utilities/getURL"
+import { buildDefaultDescription, buildDefaultTitle, toSeoLocale } from "@/utilities/localSeo"
 import { buildVeterinaryCareLd } from "@/utilities/structuredData"
 
 const poppins = Poppins({
@@ -60,10 +61,14 @@ export async function generateMetadata(props: {
     locale: locale as TypedLocale,
   })
 
+  const companyName = contact.companyName || "Med.Vet. Állatorvosi Rendelő"
+  const seoLocale = toSeoLocale(locale)
+
+  // Fallback for pages that don't set their own metadata.
   return {
     metadataBase: new URL(getServerSideURL()),
-    description: contact.companyName || "Med.Vet. Állatorvosi Rendelő",
-    title: contact.companyName || "Med.Vet. Állatorvosi Rendelő",
+    description: buildDefaultDescription(companyName, seoLocale),
+    title: buildDefaultTitle({ kind: "home", companyName, locale: seoLocale }),
   }
 }
 
@@ -82,9 +87,10 @@ export default async function RootLayout(props: {
   const messages = await getMessages()
 
   const payload = await getPayload({ config: configPromise })
-  const [contact, businessHours, reviewsResult] = await Promise.all([
+  const [contact, businessHours, topBar, reviewsResult] = await Promise.all([
     getCachedGlobal({ slug: "contact", locale: validLocale as TypedLocale }),
     getCachedGlobal({ slug: "business-hours", locale: validLocale as TypedLocale }),
+    getCachedGlobal({ slug: "top-bar", locale: validLocale as TypedLocale }),
     payload.find({
       collection: "reviews",
       locale: validLocale as TypedLocale,
@@ -101,6 +107,7 @@ export default async function RootLayout(props: {
     locale: validLocale as "hu" | "en",
     defaultLocale: localization.defaultLocale as "hu" | "en",
     siteUrl: getServerSideURL(),
+    extraSameAs: [topBar.socialLink?.url],
   })
 
   return (
