@@ -1,20 +1,13 @@
 import { lexicalEditor } from "@payloadcms/richtext-lexical"
 import { CollectionConfig, slugField } from "payload"
-import slugify from "slugify"
 
 import { Hero } from "@/payload/blocks/HeroBlock"
+import { normalizeSlug, slugifyField } from "@/utilities/toSlug"
 
 export const Services: CollectionConfig = {
   slug: "services",
   hooks: {
-    beforeChange: [
-      ({ data }) => {
-        if (data?.slug) {
-          data.slug = slugify(data.slug, { locale: "hu", lower: true, strict: true })
-        }
-        return data
-      },
-    ],
+    beforeChange: [normalizeSlug],
   },
   labels: {
     singular: "Szolgáltatás",
@@ -44,7 +37,7 @@ export const Services: CollectionConfig = {
               required: true,
               localized: true,
             },
-            slugField({ localized: true }),
+            slugField({ localized: true, slugify: slugifyField }),
             {
               type: "row",
               fields: [

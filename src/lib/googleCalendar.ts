@@ -174,32 +174,78 @@ async function fetchCalendarEventsByDateRange(
   })
 }
 
-const CACHE_TTL_MS = 300_000
-const eventCache = new Map<string, { data: CalendarEvent[]; expiresAt: number }>()
+/** After this, the next request triggers a background refresh. */
+const FRESH_MS = 5 * 60_000
+/**
+ * Up to this age, cached events are still served immediately while the
+ * refresh runs in the background. Older entries are fetched before responding.
+ */
+const MAX_STALE_MS = 6 * 60 * 60_000
+
+type CacheEntry = { data: CalendarEvent[]; fetchedAt: number }
+
+const eventCache = new Map<string, CacheEntry>()
+/** Requests to Google already in progress, so concurrent visitors share one call. */
+const inFlight = new Map<string, Promise<CalendarEvent[]>>()
 
 function evictExpiredEntries() {
   const now = Date.now()
   for (const [key, entry] of eventCache) {
-    if (now >= entry.expiresAt) {
+    if (now - entry.fetchedAt >= MAX_STALE_MS) {
       eventCache.delete(key)
     }
   }
 }
 
-export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<CalendarEvent[]> {
+function getWeekCacheKey(weekOffset: number) {
   const { start, end } = getWeekRange(weekOffset)
-  const cacheKey = `${formatLocalDate(start)}/${formatLocalDate(end)}`
+  return { start, end, cacheKey: `${formatLocalDate(start)}/${formatLocalDate(end)}` }
+}
 
+function refreshWeek(cacheKey: string, start: Date, end: Date): Promise<CalendarEvent[]> {
+  const pending = inFlight.get(cacheKey)
+  if (pending) return pending
+
+  const request = fetchCalendarEventsByDateRange(start.toISOString(), end.toISOString())
+    .then((data) => {
+      eventCache.set(cacheKey, { data, fetchedAt: Date.now() })
+      return data
+    })
+    .finally(() => {
+      inFlight.delete(cacheKey)
+    })
+
+  inFlight.set(cacheKey, request)
+  return request
+}
+
+/**
+ * Returns the week's events using stale-while-revalidate caching.
+ *
+ * Google Calendar takes ~0.8 s per call. Previously the 5-minute cache had
+ * usually expired between visits, so most /api/calendar requests waited for
+ * Google. Now a stale entry (up to MAX_STALE_MS old) is returned at once and
+ * refreshed in the background, so shift changes still appear within about
+ * FRESH_MS of the next visit.
+ */
+export async function getCalendarEventsForWeek(weekOffset: number = 0): Promise<CalendarEvent[]> {
+  const { start, end, cacheKey } = getWeekCacheKey(weekOffset)
   const cached = eventCache.get(cacheKey)
-  if (cached && Date.now() < cached.expiresAt) {
+  const age = cached ? Date.now() - cached.fetchedAt : Infinity
+
+  if (cached && age < FRESH_MS) {
+    return cached.data
+  }
+
+  if (cached && age < MAX_STALE_MS) {
+    refreshWeek(cacheKey, start, end).catch((error) => {
+      console.error("Background calendar refresh failed:", error)
+    })
     return cached.data
   }
 
   evictExpiredEntries()
-
-  const data = await fetchCalendarEventsByDateRange(start.toISOString(), end.toISOString())
-  eventCache.set(cacheKey, { data, expiresAt: Date.now() + CACHE_TTL_MS })
-  return data
+  return refreshWeek(cacheKey, start, end)
 }
 
 export function prefetchAdjacentWeeks(currentOffset: number): void {
@@ -210,10 +256,9 @@ export function prefetchAdjacentWeeks(currentOffset: number): void {
   )
 
   for (const offset of offsets) {
-    const { start, end } = getWeekRange(offset)
-    const cacheKey = `${formatLocalDate(start)}/${formatLocalDate(end)}`
+    const { cacheKey } = getWeekCacheKey(offset)
     const cached = eventCache.get(cacheKey)
-    if (cached && Date.now() < cached.expiresAt) continue
+    if (cached && Date.now() - cached.fetchedAt < FRESH_MS) continue
 
     // Fire-and-forget — don't block the current render
     getCalendarEventsForWeek(offset).catch(() => {})

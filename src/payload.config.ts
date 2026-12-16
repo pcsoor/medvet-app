@@ -5,7 +5,7 @@ import { mongooseAdapter } from "@payloadcms/db-mongodb"
 import { seoPlugin } from "@payloadcms/plugin-seo"
 import { BlocksFeature, lexicalEditor } from "@payloadcms/richtext-lexical"
 import { s3Storage } from "@payloadcms/storage-s3"
-import { buildConfig, LocalizationConfig } from "payload"
+import { buildConfig, LocalizationConfig, type Payload, type TypedLocale } from "payload"
 import sharp from "sharp"
 
 import { Pages } from "./payload/collections/Pages"
@@ -25,6 +25,16 @@ import { Header } from "@/payload/globals/Header"
 import { PriceList } from "@/payload/globals/PriceList"
 import { SiteLabels } from "@/payload/globals/SiteLabels"
 import { TopBar } from "@/payload/globals/TopBar"
+import { buildDefaultDescription, buildDefaultTitle, toSeoLocale } from "@/utilities/localSeo"
+
+async function getCompanyName(payload: Payload, locale: string | undefined): Promise<string> {
+  const contact = await payload.findGlobal({
+    slug: "contact",
+    locale: (locale ?? localization.defaultLocale) as TypedLocale,
+    depth: 0,
+  })
+  return contact.companyName || "Med.Vet. Állatorvosi Rendelő"
+}
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -34,6 +44,13 @@ export default buildConfig({
     user: Index.slug,
     importMap: {
       baseDir: path.resolve(dirname),
+    },
+    // Show the clinic's icon in the admin's browser tab instead of Payload's.
+    meta: {
+      icons: [
+        { rel: "icon", type: "image/png", url: "/icon.png" },
+        { rel: "apple-touch-icon", type: "image/png", url: "/apple-icon.png" },
+      ],
     },
   },
   globals: [TopBar, Header, Footer, Contact, BusinessHours, SiteLabels, PriceList],
@@ -66,16 +83,22 @@ export default buildConfig({
       uploadsCollection: "media",
       tabbedUI: true,
 
-      generateTitle: ({ doc }) => {
-        const title = doc.title || ""
-        if (title === "Kezdőlap" || title === "Home") {
-          return "Med.Vet. Állatorvosi Rendelő | Szívvel az állatokért"
-        }
-        return `${title} | Med.Vet. Állatorvosi Rendelő`
+      // Same defaults as the website (see generateMeta), so the admin's
+      // "Generate" buttons suggest titles that fit and mention the district.
+      generateTitle: async ({ doc, collectionSlug, locale, req }) => {
+        const companyName = await getCompanyName(req.payload, locale)
+        const isHome = doc?.slug === "home" || doc?.title === "Kezdőlap" || doc?.title === "Home"
+        return buildDefaultTitle({
+          kind: isHome ? "home" : collectionSlug === "services" ? "service" : "page",
+          title: doc?.title,
+          companyName,
+          locale: toSeoLocale(locale),
+        })
       },
 
-      generateDescription: () => {
-        return "Tapasztalt állatorvosaink modern eszközökkel és nagy szeretettel várják kedvencét a Med.Vet. Állatorvosi Rendelőben a 13. kerületben."
+      generateDescription: async ({ locale, req }) => {
+        const companyName = await getCompanyName(req.payload, locale)
+        return buildDefaultDescription(companyName, toSeoLocale(locale))
       },
     }),
     s3Storage({

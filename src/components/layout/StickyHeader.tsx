@@ -9,6 +9,21 @@ interface StickyHeaderProps {
 
 const STICK_THRESHOLD = 50
 const UNSTICK_THRESHOLD = 10
+const STUCK_CLASS = "sticky-header-wrapper--stuck"
+
+// The wrapper is position: sticky, so its height is part of the page layout.
+// The stuck state shrinks the header; if the wrapper shrank with it, everything
+// below would jump up (reported by Sentry as layout shift on the footer and nav).
+// Keep the wrapper at its full height while stuck and only shrink the header itself.
+function stick(wrapper: HTMLDivElement) {
+  wrapper.style.height = `${wrapper.offsetHeight}px`
+  wrapper.classList.add(STUCK_CLASS)
+}
+
+function unstick(wrapper: HTMLDivElement) {
+  wrapper.classList.remove(STUCK_CLASS)
+  wrapper.style.height = ""
+}
 
 export function StickyHeader({ children }: StickyHeaderProps) {
   const wrapperRef = useRef<HTMLDivElement>(null)
@@ -25,10 +40,10 @@ export function StickyHeader({ children }: StickyHeaderProps) {
 
       if (!stuck && y > STICK_THRESHOLD) {
         isStickyRef.current = true
-        wrapper.classList.add("sticky-header-wrapper--stuck")
+        stick(wrapper)
       } else if (stuck && y < UNSTICK_THRESHOLD) {
         isStickyRef.current = false
-        wrapper.classList.remove("sticky-header-wrapper--stuck")
+        unstick(wrapper)
       }
     }
 
@@ -42,7 +57,7 @@ export function StickyHeader({ children }: StickyHeaderProps) {
     const wrapper = wrapperRef.current
     if (!wrapper) return
     isStickyRef.current = false
-    wrapper.classList.remove("sticky-header-wrapper--stuck")
+    unstick(wrapper)
   }, [pathname])
 
   return (

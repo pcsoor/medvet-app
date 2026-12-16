@@ -56,6 +56,73 @@ export const Contact: GlobalConfig = {
       },
     },
     {
+      type: "collapsible",
+      label: "Google és keresőoptimalizálás (SEO)",
+      admin: {
+        initCollapsed: true,
+        description:
+          "Ezeket az adatokat a Google olvassa ki a weboldalból. Segítenek, hogy a rendelő a helyi keresésekben (pl. „állatorvos 13. kerület”) megjelenjen.",
+      },
+      fields: [
+        {
+          name: "profileLinks",
+          type: "array",
+          label: "Online profilok",
+          labels: { singular: "Profil", plural: "Profilok" },
+          admin: {
+            description:
+              "A rendelő Google cégprofilja (Google Térkép → a rendelő → Megosztás → Link másolása), Facebook, Instagram stb. Így a Google tudja, hogy ezek ugyanahhoz a rendelőhöz tartoznak.",
+          },
+          fields: [
+            {
+              name: "url",
+              type: "text",
+              label: "Link",
+              required: true,
+              validate: (value: string | null | undefined) =>
+                !value || /^https?:\/\/\S+$/.test(value)
+                  ? true
+                  : "Teljes linket adj meg, https://-sel kezdve.",
+            },
+          ],
+        },
+        {
+          type: "row",
+          fields: [
+            {
+              name: "latitude",
+              type: "number",
+              label: "Szélesség (latitude)",
+              admin: {
+                width: "33%",
+                step: 0.000001,
+                description:
+                  "Google Térképen jobb klikk a rendelő bejáratára: az első sor két száma közül az első (pl. 47.5170).",
+              },
+            },
+            {
+              name: "longitude",
+              type: "number",
+              label: "Hosszúság (longitude)",
+              admin: {
+                width: "33%",
+                step: 0.000001,
+                description: "Ugyanabból a sorból a második szám (pl. 19.0530).",
+              },
+            },
+            {
+              name: "foundingYear",
+              type: "number",
+              label: "Alapítás éve",
+              min: 1900,
+              max: 2100,
+              admin: { width: "33%" },
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: "developerLinkClicks",
       type: "number",
       label: "Developer Link Clicks",

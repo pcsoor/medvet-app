@@ -1,8 +1,14 @@
-import configPromise from "@payload-config"
-import { getPayload, TypedLocale } from "payload"
+import { TypedLocale } from "payload"
 
 import type { Metadata } from "next"
 
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
+import {
+  buildDefaultDescription,
+  buildDefaultTitle,
+  toSeoLocale,
+  type TitleKind,
+} from "@/utilities/localSeo"
 import { mergeOpenGraph } from "@/utilities/mergeOpenGraph"
 
 type Doc = {
@@ -19,11 +25,13 @@ type Doc = {
 export const generateMeta = async (args: {
   doc: Doc | null
   locale: string
+  /** "service" adds the district to the default title. */
+  kind?: Exclude<TitleKind, "home">
 }): Promise<Metadata> => {
-  const { doc, locale } = args
+  const { doc, locale, kind = "page" } = args
+  const seoLocale = toSeoLocale(locale)
 
-  const payload = await getPayload({ config: configPromise })
-  const contact = await payload.findGlobal({
+  const contact = await getCachedGlobal({
     slug: "contact",
     locale: locale as TypedLocale,
   })
@@ -33,22 +41,26 @@ export const generateMeta = async (args: {
   const isHomePage = slug === "home" || slug === "index" || slug === "/"
   const url = slug === "home" ? "/" : `/${slug}`
 
-  const docTitle = doc?.meta?.title || doc?.title || doc?.name || doc?.fullName
+  // An SEO title set in the admin is used exactly as written (the admin's
+  // 50–60 character counter refers to the whole title). Previously the clinic
+  // name was appended to it again on every page except the homepage.
+  const title =
+    doc?.meta?.title?.trim() ||
+    buildDefaultTitle({
+      kind: isHomePage ? "home" : kind,
+      title: doc?.title || doc?.name || doc?.fullName,
+      companyName,
+      locale: seoLocale,
+    })
 
-  let title = companyName
-
-  if (isHomePage) {
-    title = doc?.meta?.title ? doc.meta.title : `${companyName} | Szívvel az állatokért`
-  } else if (docTitle) {
-    title = `${docTitle} | ${companyName}`
-  }
-
-  const description = doc?.meta?.description || title
+  const description =
+    doc?.meta?.description?.trim() || buildDefaultDescription(companyName, seoLocale)
 
   return {
-    description: description,
+    description,
     openGraph: mergeOpenGraph({
-      description: description,
+      description,
+      siteName: companyName,
       title,
       url,
     }),

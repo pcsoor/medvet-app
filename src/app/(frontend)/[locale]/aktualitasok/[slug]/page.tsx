@@ -5,7 +5,10 @@ import { getPayload, TypedLocale } from "payload"
 
 import { JsonLd } from "@/components/seo/JsonLd"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
+import { assertLocale } from "@/i18n/assertLocale"
 import localization from "@/i18n/localization"
+import { permanentRedirect } from "@/i18n/routing"
+import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { getServerSideURL } from "@/utilities/getURL"
@@ -18,6 +21,7 @@ type BlogPageProps = {
 
 export default async function BlogPage({ params }: BlogPageProps) {
   const { slug, locale } = await params
+  assertLocale(locale)
   const payload = await getPayload({ config: configPromise })
 
   const result = await payload.find({
@@ -45,9 +49,30 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   const post = result.docs[0]
 
-  if (!post) return notFound()
+  if (!post) {
+    // The slug may have been renamed in the admin: send old links to the new URL.
+    const moved = await payload.find({
+      collection: "posts",
+      depth: 0,
+      limit: 1,
+      locale,
+      select: { slug: true },
+      where: {
+        previousSlugs: { in: [slug] },
+        or: [{ isVisible: { equals: true } }, { isVisible: { exists: false } }],
+      },
+    })
+    const newSlug = moved.docs[0]?.slug
+    if (newSlug && newSlug !== slug) {
+      permanentRedirect({
+        href: { pathname: "/aktualitasok/[slug]", params: { slug: newSlug } },
+        locale,
+      })
+    }
+    return notFound()
+  }
 
-  const contact = await payload.findGlobal({ slug: "contact", locale })
+  const contact = await getCachedGlobal({ slug: "contact", locale })
 
   const articleLd = buildBlogPostingLd({
     post,
