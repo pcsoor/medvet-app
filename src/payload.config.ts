@@ -25,6 +25,10 @@ import { Header } from "@/payload/globals/Header"
 import { PriceList } from "@/payload/globals/PriceList"
 import { SiteLabels } from "@/payload/globals/SiteLabels"
 import { TopBar } from "@/payload/globals/TopBar"
+import {
+  withCollectionCacheRevalidation,
+  withGlobalCacheRevalidation,
+} from "@/payload/hooks/revalidateContentCache"
 import { buildDefaultDescription, buildDefaultTitle, toSeoLocale } from "@/utilities/localSeo"
 
 async function getCompanyName(payload: Payload, locale: string | undefined): Promise<string> {
@@ -53,8 +57,15 @@ export default buildConfig({
       ],
     },
   },
-  globals: [TopBar, Header, Footer, Contact, BusinessHours, SiteLabels, PriceList],
-  collections: [Index, Media, Pages, Services, Doctors, Posts, Reviews],
+  // Saving content clears the site's content cache (see revalidateContentCache).
+  // Users are left out, so admin logins don't clear it.
+  globals: [TopBar, Header, Footer, Contact, BusinessHours, SiteLabels, PriceList].map(
+    withGlobalCacheRevalidation,
+  ),
+  collections: [
+    Index,
+    ...[Media, Pages, Services, Doctors, Posts, Reviews].map(withCollectionCacheRevalidation),
+  ],
   editor: lexicalEditor({
     features: ({ rootFeatures }) => {
       return [
