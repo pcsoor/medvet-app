@@ -222,6 +222,10 @@ export interface Page {
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * Régi webcímek, amelyek automatikusan erre az oldalra irányítanak. Ha módosítod a fenti URL-t (Feloldás → átírás → mentés), a régi magától ide kerül. Korábbi címet kézzel is felvehetsz: elég a végét beírni vagy a teljes linket bemásolni.
+   */
+  previousSlugs?: string[] | null;
   hero: {
     type: 'none' | 'lowImpact' | 'highImpact';
     heading?: string | null;
@@ -404,6 +408,10 @@ export interface Service {
    */
   generateSlug?: boolean | null;
   slug: string;
+  /**
+   * Régi webcímek, amelyek automatikusan erre az oldalra irányítanak. Ha módosítod a fenti URL-t (Feloldás → átírás → mentés), a régi magától ide kerül. Korábbi címet kézzel is felvehetsz: elég a végét beírni vagy a teljes linket bemásolni.
+   */
+  previousSlugs?: string[] | null;
   /**
    * Kisebb szám = előrébb jelenik meg
    */
@@ -592,7 +600,7 @@ export interface Post {
   generateSlug?: boolean | null;
   slug: string;
   /**
-   * Az URL módosításához kattints a fenti „Feloldás” gombra, írd át, majd mentsd. A „Generálás” gomb a címből készít újat. A régi címek itt jelennek meg, és automatikusan az új címre irányítanak.
+   * Régi webcímek, amelyek automatikusan erre az oldalra irányítanak. Ha módosítod a fenti URL-t (Feloldás → átírás → mentés), a régi magától ide kerül. Korábbi címet kézzel is felvehetsz: elég a végét beírni vagy a teljes linket bemásolni.
    */
   previousSlugs?: string[] | null;
   /**
@@ -820,6 +828,7 @@ export interface PagesSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;
+  previousSlugs?: T;
   hero?:
     | T
     | {
@@ -952,6 +961,7 @@ export interface ServicesSelect<T extends boolean = true> {
   title?: T;
   generateSlug?: T;
   slug?: T;
+  previousSlugs?: T;
   sortOrder?: T;
   isVisible?: T;
   icon?: T;

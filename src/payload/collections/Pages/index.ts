@@ -9,12 +9,14 @@ import { ImageText } from "@/payload/blocks/ImageTextBlock"
 import { List } from "@/payload/blocks/ListBlock"
 import { PriceListBlock } from "@/payload/blocks/PriceListBlock"
 import { ReviewsBlock } from "@/payload/blocks/ReviewsBlock"
+import { previousSlugsField, rememberPreviousSlug } from "@/payload/fields/previousSlugs"
 import { normalizeSlug, slugifyField } from "@/utilities/toSlug"
 
 export const Pages: CollectionConfig = {
   slug: "pages",
   hooks: {
-    beforeChange: [normalizeSlug],
+    // Order matters: normalize first, then compare with the saved slug.
+    beforeChange: [normalizeSlug, rememberPreviousSlug],
   },
   labels: {
     singular: "Oldal",
@@ -40,6 +42,7 @@ export const Pages: CollectionConfig = {
           },
         },
         slugField({ localized: true, slugify: slugifyField }),
+        previousSlugsField({ localized: true }),
       ],
     },
     Hero,

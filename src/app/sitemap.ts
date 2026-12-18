@@ -5,6 +5,10 @@ import type { MetadataRoute } from "next"
 
 import { getServerSideURL } from "@/utilities/getURL"
 
+// Without this, Next.js builds the sitemap once per deploy, so renamed or new
+// pages only appeared after the next deploy. Regenerate it at most hourly.
+export const revalidate = 3600
+
 const LOCALES: { code: TypedLocale; prefix: string }[] = [
   { code: "hu", prefix: "" },
   { code: "en", prefix: "/en" },

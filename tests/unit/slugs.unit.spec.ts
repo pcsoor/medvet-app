@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest"
 
-import { rememberPreviousSlug } from "@/payload/collections/Posts/rememberPreviousSlug"
+import { normalizePreviousSlug, rememberPreviousSlug } from "@/payload/fields/previousSlugs"
 import { normalizeSlug, slugifyField, toSlug } from "@/utilities/toSlug"
 
 describe("toSlug", () => {
@@ -88,5 +88,41 @@ describe("rememberPreviousSlug", () => {
 
   it("does nothing on create", () => {
     expect(run("create", { slug: "a" }).previousSlugs).toBeUndefined()
+  })
+})
+
+describe("normalizePreviousSlug", () => {
+  it.each([
+    ["szrvizsglatok", "szrvizsglatok"],
+    ["  Szrvizsglatok ", "szrvizsglatok"],
+    ["https://medvet.hu/szolgaltatasok/szrvizsglatok", "szrvizsglatok"],
+    ["https://medvet.hu/szolgaltatasok/szrvizsglatok/?utm_source=x#top", "szrvizsglatok"],
+    ["/szolgaltatasok/ltalnos-sebszet-fogszati-ellts-", "ltalnos-sebszet-fogszati-ellts-"],
+    ["https://medvet.hu/en/services/old%C3%A1s", "oldás"],
+  ])("%s → %s", (input, expected) => {
+    expect(normalizePreviousSlug(input)).toBe(expected)
+  })
+})
+
+describe("rememberPreviousSlug with hand-entered addresses", () => {
+  it("keeps and cleans up old addresses typed into the field", () => {
+    const data = run(
+      "update",
+      {
+        slug: "szurovizsgalatok",
+        previousSlugs: ["https://medvet.hu/szolgaltatasok/szrvizsglatok", " ", "SZRVIZSGLATOK"],
+      },
+      { slug: "szurovizsgalatok" },
+    )
+    expect(data.previousSlugs).toEqual(["szrvizsglatok"])
+  })
+
+  it("adds the old slug next to hand-entered ones when the slug changes", () => {
+    const data = run(
+      "update",
+      { slug: "vedooltasok", previousSlugs: ["vdoltsok"] },
+      { slug: "vedooltas", previousSlugs: [] },
+    )
+    expect(data.previousSlugs).toEqual(["vdoltsok", "vedooltas"])
   })
 })

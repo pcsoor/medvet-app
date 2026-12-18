@@ -11,6 +11,8 @@ import { JsonLd } from "@/components/seo/JsonLd"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
 import { assertLocale } from "@/i18n/assertLocale"
 import localization from "@/i18n/localization"
+import { permanentRedirect } from "@/i18n/routing"
+import { findMovedSlug } from "@/lib/findMovedSlug"
 import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import { generateMeta } from "@/utilities/generateMeta"
@@ -28,7 +30,17 @@ export default async function ServicePage({ params }: ServicePageProps) {
 
   const service = await queryServiceBySlug({ slug, locale })
 
-  if (!service) return notFound()
+  if (!service) {
+    // The slug may have been renamed in the admin: send old links to the new URL.
+    const newSlug = await findMovedSlug({ collection: "services", slug, locale, onlyVisible: true })
+    if (newSlug) {
+      permanentRedirect({
+        href: { pathname: "/szolgaltatasok/[slug]", params: { slug: newSlug } },
+        locale,
+      })
+    }
+    return notFound()
+  }
 
   const contact = await getCachedGlobal({ slug: "contact", locale })
 
