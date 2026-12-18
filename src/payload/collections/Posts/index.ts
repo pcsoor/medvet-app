@@ -1,9 +1,8 @@
 import { lexicalEditor } from "@payloadcms/richtext-lexical"
 import { CollectionConfig, slugField } from "payload"
 
-import { rememberPreviousSlug } from "./rememberPreviousSlug"
-
 import { Hero } from "@/payload/blocks/HeroBlock"
+import { previousSlugsField, rememberPreviousSlug } from "@/payload/fields/previousSlugs"
 import { normalizeSlug, slugifyField } from "@/utilities/toSlug"
 
 export const Posts: CollectionConfig = {
@@ -47,19 +46,7 @@ export const Posts: CollectionConfig = {
                 return row
               },
             }),
-            {
-              name: "previousSlugs",
-              type: "text",
-              hasMany: true,
-              index: true,
-              label: "Korábbi URL-ek",
-              admin: {
-                position: "sidebar",
-                readOnly: true,
-                description:
-                  "Az URL módosításához kattints a fenti „Feloldás” gombra, írd át, majd mentsd. A „Generálás” gomb a címből készít újat. A régi címek itt jelennek meg, és automatikusan az új címre irányítanak.",
-              },
-            },
+            previousSlugsField(),
             {
               type: "row",
               fields: [

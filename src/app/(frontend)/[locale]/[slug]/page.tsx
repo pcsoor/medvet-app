@@ -9,6 +9,8 @@ import { PageHeader } from "@/components/layout/PageHeader"
 import { RenderBlocks } from "@/components/layout/RenderBlocks"
 import { SetAlternateLocales } from "@/contexts/AlternateLocales"
 import { assertLocale } from "@/i18n/assertLocale"
+import { permanentRedirect } from "@/i18n/routing"
+import { findMovedSlug } from "@/lib/findMovedSlug"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
 import { generateMeta } from "@/utilities/generateMeta"
@@ -35,6 +37,18 @@ export default async function Page({ params, searchParams: searchParamsPromise }
   })
 
   if (!page) {
+    // The slug may have been renamed in the admin: send old links to the new URL.
+    const newSlug =
+      decodedSlug === "home"
+        ? undefined
+        : await findMovedSlug({ collection: "pages", slug: decodedSlug, locale })
+    if (newSlug) {
+      permanentRedirect(
+        newSlug === "home"
+          ? { href: "/", locale }
+          : { href: { pathname: "/[slug]", params: { slug: newSlug } }, locale },
+      )
+    }
     notFound()
   }
 

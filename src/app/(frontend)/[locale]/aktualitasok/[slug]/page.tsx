@@ -8,6 +8,7 @@ import { SetAlternateLocales } from "@/contexts/AlternateLocales"
 import { assertLocale } from "@/i18n/assertLocale"
 import localization from "@/i18n/localization"
 import { permanentRedirect } from "@/i18n/routing"
+import { findMovedSlug } from "@/lib/findMovedSlug"
 import { getCachedGlobal } from "@/lib/getCachedGlobal"
 import { getDocAlternates } from "@/lib/getDocAlternates"
 import { RenderHero } from "@/payload/blocks/HeroBlock/RenderHero"
@@ -51,19 +52,8 @@ export default async function BlogPage({ params }: BlogPageProps) {
 
   if (!post) {
     // The slug may have been renamed in the admin: send old links to the new URL.
-    const moved = await payload.find({
-      collection: "posts",
-      depth: 0,
-      limit: 1,
-      locale,
-      select: { slug: true },
-      where: {
-        previousSlugs: { in: [slug] },
-        or: [{ isVisible: { equals: true } }, { isVisible: { exists: false } }],
-      },
-    })
-    const newSlug = moved.docs[0]?.slug
-    if (newSlug && newSlug !== slug) {
+    const newSlug = await findMovedSlug({ collection: "posts", slug, locale, onlyVisible: true })
+    if (newSlug) {
       permanentRedirect({
         href: { pathname: "/aktualitasok/[slug]", params: { slug: newSlug } },
         locale,
